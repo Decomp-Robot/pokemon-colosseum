@@ -8,15 +8,15 @@ struct FloorCommandEntry;
 struct MenuWindow;
 
 typedef struct DbgMenuLogEntry {
-    char *moveName;
-    char *typeName;
+    const u16 *moveName;
+    const u16 *typeName;
     u16 typeIconId;
     u8 maxPP;
     u8 currentPP;
 } DbgMenuLogEntry;
 
 typedef struct DbgMenuLog {
-    char *pokemonName;
+    const u16 *pokemonName;
     DbgMenuLogEntry moves[4];
     u8 unk_34[12];
     struct BattlePokemon *battler;

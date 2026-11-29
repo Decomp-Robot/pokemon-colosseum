@@ -9,14 +9,18 @@
  */
 typedef enum MessageId {
     MESSAGE_ID_NONE = 0,
+    MESSAGE_ID_INSERT_TEXT = 207,
+    MESSAGE_ID_INSERT_NUMBER = 210,
     MESSAGE_ID_NUMBER_TEMPLATE = 222,
     MESSAGE_ID_STRING_TEMPLATE = 231,
     MESSAGE_ID_SLASH = 407,
+    MESSAGE_ID_PP = 420,
     MESSAGE_ID_FLOOR_READ_GENDER_MALE = 3431,
     MESSAGE_ID_FLOOR_READ_GENDER_FEMALE = 3432,
     MESSAGE_ID_PC_WHICH_TO_ACCESS = 7002,
     MESSAGE_ID_PC_WHAT_TO_DO = 7009,
     MESSAGE_ID_FLOOR_READ_LEVEL = 7042,
+    MESSAGE_ID_THREE_DASHES = 11234,
     MESSAGE_ID_ITEM_CANNOT_USE = 16993,
     MESSAGE_ID_ITEM_CANNOT_GIVE = 16994,
 } MessageId;
@@ -130,6 +134,13 @@ u32 measureMessageText(MessageId messageId);
 s32 drawMessageWindow(s32 x, s32 y, s32 color, MessageId messageId);
 s32 drawMessageWithVariables(s32 x, s32 y, s32 textX, s32 textY, s32 color, MessageId messageId);
 void setMessageVariable(MessageVariable variable, u32 value);
+s32 messageDrawRightAligned(s32 x, s32 y, s16 width, s16 height, u32 color,
+                            MessageId messageId);
+
+static inline void setMessageTextVariable(const u16 *text)
+{
+    setMessageVariable(MESSAGE_VARIABLE_STRING, (u32)text);
+}
 
 #ifdef __cplusplus
 }

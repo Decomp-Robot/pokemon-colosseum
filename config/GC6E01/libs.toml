@@ -26,6 +26,12 @@ extra_cflags = ["-opt nopeephole"]
 completed = true
 
 [[lib.object]]
+name = "dbgMenuFightWaza.c"
+mw_version = "GC/2.6"
+extra_cflags = ["-opt nopeephole", "-use_lmw_stmw on"]
+completed = true
+
+[[lib.object]]
 name = "dbgMenuHero.c"
 mw_version = "GC/2.6"
 extra_cflags = ["-opt nopeephole"]

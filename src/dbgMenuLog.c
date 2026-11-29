@@ -101,7 +101,7 @@ void dbgMenuLogShow(MenuWindow *window, FloorCommandEntry *entry)
     case SCREEN_ELEMENT_DBG_MENU_LOG_MOVE_NAME_SLOT_1:
     case SCREEN_ELEMENT_DBG_MENU_LOG_MOVE_NAME_SLOT_2:
     case SCREEN_ELEMENT_DBG_MENU_LOG_MOVE_NAME_SLOT_3:
-        setMessageVariable(MESSAGE_VARIABLE_STRING, (u32)logData->moves[slot].moveName);
+        setMessageTextVariable(logData->moves[slot].moveName);
         drawMessageWindow(0, 0, color, MESSAGE_ID_STRING_TEMPLATE);
         break;
     }

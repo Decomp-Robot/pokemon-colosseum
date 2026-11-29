@@ -1,9 +1,10 @@
 #ifndef POKEMON_BATTLEPOKEMON_H
 #define POKEMON_BATTLEPOKEMON_H
 
-#include <dolphin/types.h>
+#include "pokemon/types.h"
 
 typedef struct BattlePokemon BattlePokemon;
+typedef struct Pokemon Pokemon;
 
 typedef enum BattlePokemonValue {
     BATTLE_POKEMON_VALUE_NONE,
@@ -393,7 +394,8 @@ typedef enum StatusDescriptor {
 extern "C" {
 #endif
 
-s32 battlePokemonGetValue(BattlePokemon *pokemon, u16 species, BattlePokemonValue value, u32 index);
+Pokemon *battlePokemonGetRecord(BattlePokemon *pokemon);
+s32 battlePokemonGetValue(void *data, u16 species, BattlePokemonValue value, u16 index);
 u8 battlePokemonHasStatus(BattlePokemon *pokemon, StatusDescriptor status);
 
 #ifdef __cplusplus
