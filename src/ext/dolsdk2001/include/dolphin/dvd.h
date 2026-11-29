@@ -162,10 +162,20 @@ s32 DVDGetTransferredSize(DVDFileInfo* fileinfo);
 #define DVDReadAsync(fileInfo, addr, length, offset, callback) \
     DVDReadAsyncPrio((fileInfo), (addr), (length), (offset), (callback), 2)
 
-#define DVD_RESULT_GOOD        0
-#define DVD_RESULT_FATAL_ERROR -1
-#define DVD_RESULT_IGNORED     -2
-#define DVD_RESULT_CANCELED    -6
+typedef enum DVDResult {
+    DVD_RESULT_GOOD = 0,
+    DVD_RESULT_FATAL_ERROR = -1,
+    DVD_RESULT_IGNORED = -2,
+    DVD_RESULT_CANCELED = -3,
+    DVD_RESULT_COVER_CLOSED_ABORT = -4,
+} DVDResult;
+
+typedef enum DVDPriority {
+    DVD_PRIO_HIGHEST,
+    DVD_PRIO_HIGH,
+    DVD_PRIO_NORMAL,
+    DVD_PRIO_LOW,
+} DVDPriority;
 
 #define DVD_STATE_FATAL_ERROR   -1
 #define DVD_STATE_END            0
@@ -183,11 +193,13 @@ s32 DVDGetTransferredSize(DVDFileInfo* fileinfo);
 
 #define DVD_MIN_TRANSFER_SIZE    32
 
-// could be bitfields
-#define DVD_INTTYPE_TC 1
-#define DVD_INTTYPE_DE 2
-// unk type 3
-#define DVD_INTTYPE_CVR 4
+typedef enum DVDInterruptType {
+    DVD_INTTYPE_TC = 0x01,
+    DVD_INTTYPE_DE = 0x02,
+    DVD_INTTYPE_CVR = 0x04,
+    DVD_INTTYPE_BREAK = 0x08,
+    DVD_INTTYPE_TIMEOUT = 0x10,
+} DVDInterruptType;
 
 // DVD Commands
 

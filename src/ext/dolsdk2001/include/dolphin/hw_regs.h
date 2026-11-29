@@ -97,6 +97,19 @@ volatile u32 __AIRegs[8]      : 0xCC006C00;
 #define MI_FAULT_ADDR_HIGH (18) // protection fault address, high 10 bits
 #define MI_MEM_CONFIG      (20) // configured memory size
 
+typedef enum DIRegister {
+    DI_REG_STATUS,
+    DI_REG_COVER,
+    DI_REG_COMMAND_0,
+    DI_REG_COMMAND_1,
+    DI_REG_COMMAND_2,
+    DI_REG_DMA_ADDRESS,
+    DI_REG_DMA_LENGTH,
+    DI_REG_CONTROL,
+    DI_REG_IMMEDIATE_RESULT,
+    DI_REG_CONFIG,
+} DIRegister;
+
 // offsets for __EXIRegs[i]
 typedef enum {
     EXI_REG_CSR,

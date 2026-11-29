@@ -1017,6 +1017,10 @@ progress_category = "sdk"
 name = "ext/dolsdk2001/dvd/dvdlow.c"
 extra_cflags = ["-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/os", "-i src/ext/dolsdk2001/include/libc", "-i src/ext/dolsdk2001/dvd"]
 completed = true
+[[lib.object]]
+name = "ext/dolsdk2001/dvd/dvd.c"
+extra_cflags = ["-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/os", "-i src/ext/dolsdk2001/include/libc", "-i src/ext/dolsdk2001/dvd"]
+completed = true
 # dvdqueue.o is the DVD wait-queue member of dvd.a from the same Sep  5 2002
 # Dolphin SDK drop as dvdlow.o/dvdfs.o (os-library settings: GC/1.2.5n, base
 # preset). Binary evidence for the split: its text is the contiguous 0x1F8-byte

@@ -3,10 +3,6 @@
 #include "__dvd.h"
 #include "__os.h"
 
-// Software markers from the DVD command engine. They reserve the top two
-// values of the extended-SRAM error byte.
-#define DVD_FATAL_ERROR_CODE 0x01234567
-#define DVD_TIMEOUT_ERROR_CODE 0x01234568
 #define DVD_SRAM_FATAL_ERROR 0xFF
 #define DVD_SRAM_TIMEOUT_ERROR 254
 
@@ -63,8 +59,8 @@ static inline u8 Convert(u32 error) {
     u32 errorCode;
     u8 errorNum;
 
-    if (error == DVD_FATAL_ERROR_CODE) return DVD_SRAM_FATAL_ERROR;
-    if (error == DVD_TIMEOUT_ERROR_CODE) return DVD_SRAM_TIMEOUT_ERROR;
+    if (error == DVD_ERROR_STORE_DRIVE_ERROR) return DVD_SRAM_FATAL_ERROR;
+    if (error == DVD_ERROR_STORE_TIMEOUT) return DVD_SRAM_TIMEOUT_ERROR;
     statusCode = error >> DVD_ERROR_STATUS_SHIFT;
     errorCode = error & DVD_ERROR_CODE_MASK;
     errorNum = ErrorCode2Num(errorCode);
