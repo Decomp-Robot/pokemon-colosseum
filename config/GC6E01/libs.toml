@@ -296,7 +296,37 @@ cflags_preset = "runtime"
 progress_category = "sdk"
 [[lib.object]]
 name = "ext/dolsdk2001/base/PPCArch.c"
-extra_cflags = ["-i src/ext/dolsdk2001/include"]
+mw_version = "GC/1.2.5n"
+cflags = [
+    "-nodefaults",
+    "-proc gekko",
+    "-align powerpc",
+    "-enum int",
+    "-fp hardware",
+    "-Cpp_exceptions off",
+    "-w error",
+    "-O4,p",
+    "-inline auto",
+    "-pragma \"cats off\"",
+    "-pragma \"warn_notinlined off\"",
+    "-maxerrors 1",
+    "-nosyspath",
+    "-RTTI off",
+    "-fp_contract on",
+    "-str reuse",
+    "-multibyte",
+    "-i include",
+    "-i build/GC6E01/include",
+    "-DBUILD_VERSION=0",
+    "-DVERSION_GC6E01",
+    "-DNDEBUG=1",
+    "-use_lmw_stmw on",
+    "-str reuse,pool,readonly",
+    "-common off",
+    "-lang=c",
+    "-i src/ext/dolsdk2001/include",
+    "-i src/ext/dolsdk2001/include/libc",
+]
 completed = true
 [[lib.object]]
 name = "ext/dolsdk2001/base/PPCPm.c"

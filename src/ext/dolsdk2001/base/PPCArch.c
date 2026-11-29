@@ -218,4 +218,14 @@ asm void PPCMtdmaL(register u32 newdmal) {
     blr
 }
 
+void PPCDisableSpeculation() {
+    PPCMthid0(PPCMfhid0() | HID0_SPD);
+}
+
+asm void PPCSetFpNonIEEEMode() {
+    nofralloc
+    mtfsb1 FPSCR_NI_BIT
+    blr
+}
+
 // UNUSED: the game never calls this; dead-stripped at link.
