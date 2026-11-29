@@ -101,14 +101,14 @@ ext/dolsdk2001/os/OSExi.c:
 	.bss        start:0x803FB3C8 end:0x803FB488
 
 ext/dolsdk2001/os/OS.c:
-	.text       start:0x80099790 end:0x8009A23C
+	.text       start:0x80099790 end:0x8009A27C
 	.data       start:0x8030FFA0 end:0x80310198
 	.bss        start:0x803FB4A0 end:0x803FB4F0
-	.sdata      start:0x80478970 end:0x8047897C
+	.sdata      start:0x80478970 end:0x80478980
 	.sbss       start:0x8047A6A0 end:0x8047A6E0
 
 ext/dolsdk2001/os/OSAddress.c:
-	.text       start:0x8009A23C end:0x8009A23C
+	.text       start:0x8009A27C end:0x8009A27C
 
 ext/dolsdk2001/os/OSAlarm.c:
 	.text       start:0x8009A27C end:0x8009A92C

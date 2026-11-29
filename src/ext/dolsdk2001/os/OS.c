@@ -622,3 +622,14 @@ void __OSPSInit(void) {
         mtspr   GQR7, r3
     }
 }
+
+u32 __OSGetDIConfig(void) {
+    const u32 DI_CONFIG_REGISTER = 9;
+    const u32 DI_CONFIG_MASK = 0xFF;
+
+    return __DIRegs[DI_CONFIG_REGISTER] & DI_CONFIG_MASK;
+}
+
+void OSRegisterVersion(const char* id) {
+    OSReport("%s\n", id);
+}
