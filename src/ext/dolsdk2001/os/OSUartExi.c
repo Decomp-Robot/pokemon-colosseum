@@ -1,17 +1,11 @@
 #include <dolphin/exi.h>
 #include <dolphin/os.h>
+#include <dolphin/os/OSUartExi.h>
 
 static u32 serDev;
 static u32 serChan;
 static u32 serEnabled;
 static u32 serInitialized;
-
-// None of the functions in this file are declared in a public header; the
-// serial console is only reachable through the OS exec/message machinery.
-int InitializeUART();
-// UNUSED: the game never calls this; dead-stripped at link.
-int ReadUARTN();
-int WriteUARTN(void* buf, u32 len);
 
 static inline int QueueLength(void) {
     unsigned long cmd;
@@ -28,41 +22,40 @@ static inline int QueueLength(void) {
     return 0x10 - (cmd >> 0x18);
 }
 
-int InitializeUART() {
+UARTError InitializeUART(u32 baudRate) {
     if (serInitialized == 0xA5FF005A) {
-        return 0;
+        return kUARTNoError;
     }
-    if (!(OSGetConsoleType() & 0x10000000)) {
+    if (!(OSGetConsoleType() & OS_CONSOLE_DEVELOPMENT)) {
         serEnabled = 0;
-        return 2;
+        return kUARTConfigurationError;
     }
     serEnabled = 0xA5FF005A;
     serDev = 0;
     serChan = 1;
-    return 0;
+    return kUARTNoError;
 }
 
-// UNUSED: the game never calls this; dead-stripped at link.
-int ReadUARTN() {
-    return 4;
+UARTError ReadUARTN(void* buffer, u32 length) {
+    return kUARTNoData;
 }
 
-int WriteUARTN(void* buf, u32 len) {
+UARTError WriteUARTN(void* buf, u32 len) {
     unsigned long cmd;
     long xLen;
     BOOL enabled;
     int qLen;
     char* ptr;
-    int error;
+    UARTError error;
 
     if (serEnabled != 0xA5FF005A) {
-        return 2;
+        return kUARTConfigurationError;
     }
 
     enabled = OSDisableInterrupts();
     if (EXILock(serDev, serChan, 0) == 0) {
         OSRestoreInterrupts(enabled);
-        return 0;
+        return kUARTNoError;
     }
     else {
         ptr = (char*)buf;
@@ -74,19 +67,19 @@ int WriteUARTN(void* buf, u32 len) {
         }
         ptr++;
     }
-    error = 0;
+    error = kUARTNoError;
     cmd = 0xA0010000;
 
     while (len != 0) {
         qLen = QueueLength();
         if (qLen < 0) {
-            error = 3;
+            error = kUARTBufferOverflow;
             break;
         }
 
         if ((qLen >= 0xC) || (qLen >= len)) {
             if (EXISelect(serDev, serChan, 3) == 0) {
-                error = 3;
+                error = kUARTBufferOverflow;
                 break;
             }
 
