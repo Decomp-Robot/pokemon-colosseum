@@ -37,4 +37,12 @@ static inline BOOL HSD_ObjUnref(HSD_Obj* obj)
 
 extern HSD_ClassInfo hsd_ObjInfo;
 
+static inline void HSD_ObjDelete(void* obj)
+{
+    if (obj != NULL) {
+        HSD_OBJ(obj)->class_info->release(obj);
+        HSD_OBJ(obj)->class_info->destroy(obj);
+    }
+}
+
 #endif
