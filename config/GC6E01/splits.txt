@@ -217,6 +217,10 @@ ext/dolsdk2001/os/__start.c:
 	.init       start:0x80003100 end:0x80003400
 	.sbss       start:0x8047A770 end:0x8047A778
 
+ext/dolsdk2001/os/__ppc_eabi_init.c:
+	.init       start:0x80003400 end:0x80003458
+	.text       start:0x800A2B9C end:0x800A2C30
+
 ext/dolsdk2001/db/db.c:
 	.text       start:0x800A2C30 end:0x800A2D38
 	.data       start:0x803118D8 end:0x803118F0
@@ -1092,9 +1096,6 @@ app/recovery/recoveryEvent.c:
 
 app/mail/mail.c:
 	.text       start:0x802569B4 end:0x80256BCC
-
-ext/dolsdk2001/os/__ppc_eabi_init.c:
-	.init       start:0x80003400 end:0x80003458
 
 ext/metrotrk/mem_TRK.c:
 	.init       start:0x80003458 end:0x800034AC

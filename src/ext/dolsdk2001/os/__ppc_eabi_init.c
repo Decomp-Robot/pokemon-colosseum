@@ -33,3 +33,19 @@ _loop:
     isync
     blr
 }
+
+void __init_user(void) {
+    __init_cpp();
+}
+
+void __init_cpp(void) {
+    void (**ctor)(void);
+
+    for (ctor = _ctors; *ctor != NULL; ctor++) {
+        (*ctor)();
+    }
+}
+
+void _ExitProcess(void) {
+    PPCHalt();
+}

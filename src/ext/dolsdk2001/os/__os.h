@@ -104,6 +104,7 @@ long long __OSGetSystemTime();
 void __OSSetTick(register unsigned long newTicks);
 
 // ppc_eabi_init.c
+extern void (*_ctors[])(void);
 __declspec(section ".init") asm void __init_hardware(void);
 __declspec(section ".init") asm void __flush_cache(void *address, unsigned int size);
 void __init_user(void);
