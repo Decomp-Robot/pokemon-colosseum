@@ -17,12 +17,11 @@
 #include <dolphin/vi.h>
 #include <dolphin/mtx.h>
 #include <libc/string.h>
+#include "app/pad/padInput.h"
 #include "GSAPI/GSdebug.h"
 #include "GSAPI/GSgfx/GSgfx.h"
-#include "app/pad/padInput.h"
-
-/* Opaque game thread object used by the play clock. */
-typedef struct GSthread GSthread;
+#include "GSAPI/GSmem/GSmem.h"
+#include "GSAPI/GSthread/GSthread.h"
 
 /* Callbacks and helpers defined in this file. */
 void runGame(void);
@@ -57,9 +56,6 @@ extern u8 lbl_80478820[8];
 
 /* Block bounds table used by the periodic memory clear. */
 extern u32 lbl_802663A0[];
-
-/* Format string used to report the available memory. */
-extern char lbl_80266420[];
 
 extern void zz_80006250_(void);
 extern void zz_800E3568_(u32 arg0, void *start, void *end);
@@ -138,7 +134,6 @@ extern s32 zz_800F7758_(u32 count);
 extern void zz_800366A8_(void);
 extern s32 zz_800FE834_(u32 type, u8 priority, u32 data, void (*callback)());
 extern void zz_800FC528_(u32 arg0, u32 arg1);
-extern u32 zz_800E0DDC_(void);
 extern void zz_800F7DE4_(u32 port, u32 value);
 extern void zz_800FE9B0_(u32 arg0, u32 arg1);
 extern void zz_800F9670_(u32 arg0);
@@ -156,7 +151,6 @@ extern void zz_801C47D0_(void);
 extern void zz_80168638_(u32 arg0);
 extern void zz_80130CE0_(u32 arg0);
 extern void zz_Script_register_and_relocate(void *table);
-extern void zz_800F07A8_(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, void (*callback)(void));
 extern void zz_800FE7A0_(void);
 extern void zz_80166E44_(void);
 extern void *zz_8025DBD4_(u32 id);
@@ -349,8 +343,8 @@ void runGame(void)
     zz_801C47D0_();
     zz_80168638_(8);
     zz_80130CE0_(32);
-    GSdebugPrintfNoFloat(lbl_80266420, zz_800E0DDC_());
-    zz_800F07A8_(0, 1000, GAME_THREAD_STACK_SIZE, 1, 1, initGameThread);
+    GSdebugPrintfNoFloat("OS avail memory: %d\n", GSmemGetOSAvailableMemory());
+    GSthreadCreate(0, 1000, GAME_THREAD_STACK_SIZE, 1, 1, (GSthreadEntry)initGameThread);
     while (1) {
         zz_800FE7A0_();
     }

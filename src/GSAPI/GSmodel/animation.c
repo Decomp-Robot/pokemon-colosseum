@@ -1,5 +1,9 @@
 #include "GSAPI/GSmodel/GSmodel.h"
 
+struct GSmodel {
+    GSmodelFlag flags;
+};
+
 void GSmodelLinkTexAnimToAnim(GSmodel *model, u8 link)
 {
     if (link != 0) {

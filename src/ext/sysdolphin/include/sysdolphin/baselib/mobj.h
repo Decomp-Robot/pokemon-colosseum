@@ -40,6 +40,31 @@ typedef struct _HSD_MObjInfo {
     void (*unset)(HSD_MObj* mobj, u32 flags);
 } HSD_MObjInfo;
 
+typedef enum _HSD_PEFlags {
+    HSD_PE_COLOR_UPDATE = 0x01,
+    HSD_PE_ALPHA_UPDATE = 0x02,
+    HSD_PE_DST_ALPHA_ENABLE = 0x04,
+    HSD_PE_Z_COMPARE_BEFORE_TEX = 0x08,
+    HSD_PE_Z_TEST_ENABLE = 0x10,
+    HSD_PE_Z_WRITE_ENABLE = 0x20,
+    HSD_PE_DITHER = 0x40
+} HSD_PEFlags;
+
+typedef struct _HSD_PEDesc {
+    u8 flags;
+    u8 ref0;
+    u8 ref1;
+    u8 dstAlpha;
+    u8 blendMode;
+    u8 srcFactor;
+    u8 dstFactor;
+    u8 logicOp;
+    u8 zComp;
+    u8 alphaComp0;
+    u8 alphaOp;
+    u8 alphaComp1;
+} HSD_PEDesc;
+
 struct _HSD_MObjAnimDesc {
     HSD_MObjAnimDesc* next;
     HSD_AObjDesc* aobj_desc;

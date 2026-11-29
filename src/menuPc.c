@@ -189,8 +189,8 @@ void pcMenuLoop(void)
 
         case PC_MENU_STATE_SAVE:
             menuModelInit(&pcMenuOptionModel.model,
-                screenElements[SCREEN_ELEMENT_PC_MENU].width +
-                    PC_MENU_MODEL_EXTRA_WIDTH,
+                (s16)(screenElements[SCREEN_ELEMENT_PC_MENU].width +
+                    PC_MENU_MODEL_EXTRA_WIDTH),
                 screenElements[SCREEN_ELEMENT_PC_MENU].height);
             menuModelSetResource(&pcMenuOptionModel.model, MODEL_ID_PC_MENU);
             getModelMotion(findModelInfo(MODEL_ID_PC_MENU),

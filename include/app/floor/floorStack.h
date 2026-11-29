@@ -4,5 +4,6 @@
 #include "pokemon/types.h"
 
 u8 floorStackIsNested(void);
+u32 floorStackGetThreadGroupID(void);
 
 #endif
