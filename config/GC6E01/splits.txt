@@ -268,6 +268,9 @@ ext/dolsdk2001/dvd/dvderror.c:
 	.text       start:0x800A7FE0 end:0x800A8178
 	.data       start:0x80311C00 end:0x80311C48
 
+ext/dolsdk2001/dvd/dvdidutils.c:
+	.text       start:0x800A8178 end:0x800A8270
+
 ext/dolsdk2001/dvd/dvdFatal.c:
 	.text       start:0x800A8270 end:0x800A839C
 	.rodata     start:0x8026F5F8 end:0x8026F610

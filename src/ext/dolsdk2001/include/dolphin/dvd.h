@@ -125,6 +125,7 @@ void __DVDPrepareResetAsync(DVDCBCallback callback);
 #ifdef __cplusplus
 extern "C" {
 #endif
+BOOL DVDCompareDiskID(DVDDiskID *id1, DVDDiskID *id2);
 BOOL DVDSetAutoFatalMessaging(BOOL enable);
 #ifdef __cplusplus
 }

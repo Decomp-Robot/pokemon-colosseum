@@ -1010,6 +1010,10 @@ completed = true
 name = "ext/dolsdk2001/dvd/dvderror.c"
 extra_cflags = ["-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/os", "-i src/ext/dolsdk2001/include/libc", "-i src/ext/dolsdk2001/dvd"]
 completed = true
+[[lib.object]]
+name = "ext/dolsdk2001/dvd/dvdidutils.c"
+extra_cflags = ["-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/os", "-i src/ext/dolsdk2001/include/libc", "-i src/ext/dolsdk2001/dvd"]
+completed = true
 # Automatic fatal-error message member of dvd.a.
 [[lib.object]]
 name = "ext/dolsdk2001/dvd/dvdFatal.c"
