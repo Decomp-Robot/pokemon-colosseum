@@ -5089,6 +5089,10 @@ name = "ext/metrotrk/nubevent.c"
 extra_cflags = ["-i src/ext/metrotrk", "-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc"]
 completed = true
 [[lib.object]]
+name = "ext/metrotrk/msgbuf.c"
+extra_cflags = ["-i src/ext/metrotrk", "-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc", "-rostr", "-sdatathreshold=0"]
+completed = true
+[[lib.object]]
 name = "ext/metrotrk/dolphin_trk.c"
 extra_cflags = ["-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc"]
 completed = true
