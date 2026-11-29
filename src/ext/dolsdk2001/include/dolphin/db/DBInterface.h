@@ -18,7 +18,17 @@ typedef struct DBInterface
 extern DBInterface* __DBInterface;
 
 void DBInit(void);
-void DBInitComm(int* inputFlagPtr, int* mtrCallback);
+
+typedef void (*MTRCallbackType)(int);
+
+void DBInitComm(u8** inputFlagPtr, MTRCallbackType mtrCallback);
+void DBInitInterrupts(void);
+u32 DBQueryData(void);
+BOOL DBRead(u32* buffer, s32 count);
+BOOL DBWrite(void* buffer, u32 size);
+void DBOpen(void);
+void DBClose(void);
+
 void __DBExceptionDestination(void);
 void __DBExceptionDestinationAux(void);
 BOOL __DBIsExceptionMarked(__OSException exception);
