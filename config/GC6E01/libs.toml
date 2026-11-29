@@ -819,6 +819,10 @@ progress_category = "sdk"
 name = "Runtime.PPCEABI.H/__mem.c"
 extra_cflags = ["-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc"]
 completed = true
+[[lib.object]]
+name = "Runtime.PPCEABI.H/runtime.c"
+extra_cflags = ["-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc"]
+completed = true
 
 # Nothing from support.a survives in the retail DOL: all 6 HTable.o functions,
 # plus every member of the sibling List.o (DSInitList, DSInsertListObject,
