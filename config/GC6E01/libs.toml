@@ -5047,6 +5047,11 @@ cflags_extra = ["-use_lmw_stmw on", "-common off", "-inline auto"]
 progress_category = "sdk"
 [[lib.object]]
 name = "ext/metrotrk/mem_TRK.c"
+extra_cflags = ["-i src/ext/metrotrk"]
+completed = true
+[[lib.object]]
+name = "ext/metrotrk/nubevent.c"
+extra_cflags = ["-i src/ext/metrotrk", "-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc"]
 completed = true
 [[lib.object]]
 name = "ext/metrotrk/dolphin_trk.c"

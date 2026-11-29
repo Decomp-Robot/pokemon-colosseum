@@ -1,4 +1,4 @@
-void TRK_fill_mem(void* dest, int val, unsigned int length);
+#include "mem_TRK.h"
 
 __declspec(section ".init") void* TRK_memset(void* dest, int val, unsigned int length) {
     TRK_fill_mem(dest, val, length);
