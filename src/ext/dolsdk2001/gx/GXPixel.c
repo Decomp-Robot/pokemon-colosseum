@@ -6,14 +6,149 @@
 #include "__gx.h"
 
 // Bit fields of the raster registers are merged into the target word in place.
-// The retail binary emits a lone `rlwimi` for every field merge (for example
-// `rlwimi r6, r3, 3, 28, 28` in GXSetColorUpdate), i.e. the destination word is
-// read from the register that already holds the previous fields.  Spelling the
-// merge out as `(reg & ~mask) | (val << shift)` makes the vendored compilers
-// keep a redundant `rlwinm` destination clear in front of every merge, so the
-// merges are written with the rotate-and-mask intrinsic instead.
 #define MERGE_FIELD(reg, val, size, shift) \
     ((reg) = __rlwimi((u32)(reg), (u32)(val), (shift), 32 - ((shift) + (size)), 31 - (shift)))
+
+void GXSetFog(GXFogType type, f32 startz, f32 endz, f32 nearz, f32 farz, GXColor color)
+{
+    u32 fogclr;
+    u32 fog0;
+    u32 fog1;
+    u32 fog2;
+    u32 fog3;
+    f32 A;
+    f32 B;
+    f32 B_mant;
+    f32 C;
+    f32 a;
+    f32 c;
+    u32 B_expn;
+    u32 b_m;
+    u32 b_s;
+    u32 a_hex;
+    u32 c_hex;
+    u32 fsel;
+    u32 proj;
+    const f32 bMagnitudeScale = 8388638.0f;
+
+    fogclr = 0;
+    fog0 = 0;
+    fog1 = 0;
+    fog2 = 0;
+    fog3 = 0;
+
+    CHECK_GXBEGIN(69, "GXSetFog");
+
+    ASSERTMSGLINE(71, farz >= 0.0f, "GXSetFog: The farz should be positive value");
+    ASSERTMSGLINE(72, farz >= nearz, "GXSetFog: The farz should be larger than nearz");
+
+    fsel = type & 7;
+    proj = (type >> 3) & 1;
+
+    if (proj) {
+        if (farz == nearz || endz == startz) {
+            a = 0.0f;
+            c = 0.0f;
+        } else {
+            A = 1.0f / (endz - startz);
+            a = A * (farz - nearz);
+            c = A * (startz - nearz);
+        }
+    } else {
+        if (farz == nearz || endz == startz) {
+            A = 0.0f;
+            B = 0.5f;
+            C = 0.0f;
+        } else {
+            A = (farz * nearz) / ((farz - nearz) * (endz - startz));
+            B = farz / (farz - nearz);
+            C = startz / (endz - startz);
+        }
+
+        B_mant = B;
+        B_expn = 0;
+        while (B_mant > 1.0) {
+            B_mant /= 2.0f;
+            B_expn++;
+        }
+        while (B_mant > 0.0f && B_mant < 0.5) {
+            B_mant *= 2.0f;
+            B_expn--;
+        }
+
+        a = A / (f32)(1 << (B_expn + 1));
+        b_m = bMagnitudeScale * B_mant;
+        b_s = B_expn + 1;
+        c = C;
+
+        SET_REG_FIELD(129, fog1, 24, 0, b_m);
+        SET_REG_FIELD(129, fog1, 8, 24, GX_BP_FOG_B_MAGNITUDE);
+
+        SET_REG_FIELD(132, fog2, 5, 0, b_s);
+        SET_REG_FIELD(132, fog2, 8, 24, GX_BP_FOG_B_EXPONENT);
+    }
+
+    a_hex = *(u32 *)&a;
+    c_hex = *(u32 *)&c;
+
+    SET_REG_FIELD(140, fog0, 11, 0, (a_hex >> 12) & 0x7FF);
+    SET_REG_FIELD(141, fog0, 8, 11, (a_hex >> 23) & 0xFF);
+    SET_REG_FIELD(142, fog0, 1, 19, (a_hex >> 31));
+    SET_REG_FIELD(142, fog0, 8, 24, GX_BP_FOG_PARAM0);
+
+    SET_REG_FIELD(145, fog3, 11, 0, (c_hex >> 12) & 0x7FF);
+    SET_REG_FIELD(146, fog3, 8, 11, (c_hex >> 23) & 0xFF);
+    SET_REG_FIELD(147, fog3, 1, 19, (c_hex >> 31));
+
+    SET_REG_FIELD(148, fog3, 1, 20, proj);
+    SET_REG_FIELD(149, fog3, 3, 21, fsel);
+    SET_REG_FIELD(149, fog3, 8, 24, GX_BP_FOG_PARAM3);
+
+    SET_REG_FIELD(153, fogclr, 8, 0, color.b);
+    SET_REG_FIELD(153, fogclr, 8, 8, color.g);
+    SET_REG_FIELD(153, fogclr, 8, 16, color.r);
+    SET_REG_FIELD(153, fogclr, 8, 24, GX_BP_FOG_COLOR);
+
+    GX_WRITE_RAS_REG(fog0);
+    GX_WRITE_RAS_REG(fog1);
+    GX_WRITE_RAS_REG(fog2);
+    GX_WRITE_RAS_REG(fog3);
+    GX_WRITE_RAS_REG(fogclr);
+
+    gx->bpSent = 0;
+}
+
+void GXInitFogAdjTable(GXFogAdjTable *table, u16 width, f32 projmtx[4][4])
+{
+    f32 xi;
+    f32 iw;
+    f32 rangeVal;
+    f32 nearZ;
+    f32 sideX;
+    u32 i;
+    const f32 rangeAdjFixedPointScale = 256.0f;
+
+    CHECK_GXBEGIN(206, "GXInitFogAdjTable");
+    ASSERTMSGLINE(207, table != NULL, "GXInitFogAdjTable: table pointer is null");
+    ASSERTMSGLINE(208, width <= 640, "GXInitFogAdjTable: invalid width value");
+
+    if (0.0 == projmtx[3][3]) {
+        nearZ = projmtx[2][3] / (projmtx[2][2] - 1.0f);
+        sideX = nearZ * (1.0f + projmtx[0][2]) / projmtx[0][0];
+    } else {
+        nearZ = (1.0f + projmtx[2][3]) / projmtx[2][2];
+        sideX = -(projmtx[0][3] - 1.0f) / projmtx[0][0];
+    }
+
+    iw = 2.0f / width;
+    for (i = 0; i < 10; i++) {
+        xi = (i + 1) << 5;
+        xi *= iw;
+        xi *= sideX;
+        rangeVal = sqrtf(1.0f + ((xi * xi) / (nearZ * nearZ)));
+        table->r[i] = (u32)(rangeAdjFixedPointScale * rangeVal) & 0xFFF;
+    }
+}
 
 void GXSetFogRangeAdj(GXBool enable, u16 center, GXFogAdjTable *table)
 {

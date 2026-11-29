@@ -435,8 +435,9 @@ ext/dolsdk2001/gx/GXTev.c:
 	.data       start:0x80313590 end:0x80313608
 
 ext/dolsdk2001/gx/GXPixel.c:
-	.text       start:0x800BCCDC end:0x800BD0F8
+	.text       start:0x800BC8F8 end:0x800BD0F8
 	.data       start:0x80313608 end:0x80313628
+	.sdata2     start:0x8047C388 end:0x8047C3E0
 
 ext/dolsdk2001/gx/GXStubs.c:
 	.text       start:0x800BD0F8 end:0x800BD0FC

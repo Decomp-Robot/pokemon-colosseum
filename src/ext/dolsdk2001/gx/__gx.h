@@ -92,6 +92,14 @@ do { \
 } while (0)
 #endif
 
+typedef enum GXBPRegister {
+    GX_BP_FOG_PARAM0 = 0xEE,
+    GX_BP_FOG_B_MAGNITUDE = 0xEF,
+    GX_BP_FOG_B_EXPONENT = 0xF0,
+    GX_BP_FOG_PARAM3 = 0xF1,
+    GX_BP_FOG_COLOR = 0xF2
+} GXBPRegister;
+
 #define GX_WRITE_RAS_REG(value) \
 do { \
     GX_WRITE_U8(0x61); \
