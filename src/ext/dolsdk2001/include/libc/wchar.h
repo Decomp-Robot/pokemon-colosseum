@@ -3,8 +3,14 @@
 
 #include <stdio.h>
 
-typedef unsigned short wchar_t;
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 int fwide(FILE *stream, int mode);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

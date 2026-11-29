@@ -1,6 +1,29 @@
 #ifndef _DOLPHIN_LIBC_CTYPE_H_
 #define _DOLPHIN_LIBC_CTYPE_H_
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+extern unsigned char ctype_map[];
+
+enum ctype_flags {
+    __digit = 0x10,
+    __upper_case = 0x80
+};
+
+static inline int isdigit(int c) {
+    return ctype_map[(unsigned char)c] & __digit;
+}
+
+static inline int isupper(int c) {
+    return ctype_map[(unsigned char)c] & __upper_case;
+}
+
 int tolower(int c);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif // _DOLPHIN_LIBC_CTYPE_H_

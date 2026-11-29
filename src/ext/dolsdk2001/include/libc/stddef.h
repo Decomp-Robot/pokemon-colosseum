@@ -5,6 +5,10 @@
 
 typedef unsigned int size_t;
 
+#ifndef __cplusplus
+typedef unsigned short wchar_t;
+#endif
+
 #ifndef NULL
 #define NULL 0L
 #endif

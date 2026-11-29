@@ -1,7 +1,7 @@
 #ifndef METROTRK_MSLSUPP_H
 #define METROTRK_MSLSUPP_H
 
-#include "../msl_c/ansi_files.h"
+#include <ansi_files.h>
 
 #ifdef __cplusplus
 extern "C" {

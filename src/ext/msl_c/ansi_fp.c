@@ -1,11 +1,5 @@
-/*
- * Decimal floating-point conversion for the EABI numeric I/O layer.  Binary
- * values are split into a power of two and a significand; the power of two is
- * formatted from a table of short decimal expansions and the two parts are
- * multiplied digit by digit.
- */
+#include "ansi_fp.h"
 
-#define SIGDIGLEN 36
 #define CHAR_BIT 8
 #define DBL_MANT_DIG 53
 
@@ -14,23 +8,6 @@
 #define FP_ZERO      3
 #define FP_NORMAL    4
 #define FP_SUBNORMAL 5
-
-typedef struct decimal {
-    char sign;
-    char unused;
-    short exp;
-    struct {
-        unsigned char length;
-        unsigned char text[SIGDIGLEN];
-        unsigned char unused;
-    } sig;
-} decimal;
-
-typedef struct decform {
-    char style;
-    char unused;
-    short digits;
-} decform;
 
 extern double frexp(double, int *);
 extern double ldexp(double, int);
@@ -288,9 +265,6 @@ static inline void __str2dec(decimal *d, const char *s, short exp)
     }
 }
 
-/*
- * Convert a decimal record back to its floating-point value.
- */
 double __dec2num(const decimal *d)
 {
     decimal max;
