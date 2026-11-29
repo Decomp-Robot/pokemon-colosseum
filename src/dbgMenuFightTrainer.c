@@ -5,7 +5,7 @@
 
 void dbgMenuFightTrainerSetAvailable(MenuWindow *window, FloorCommandEntry *entry)
 {
-    int available = 1;
+    u8 available = 1;
 
     if (window->id != MENU_WINDOW_FIGHT_TRAINER_DATA &&
         window->id == MENU_WINDOW_FIGHT_TRAINER_SELECT &&

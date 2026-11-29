@@ -3,16 +3,15 @@
 
 #include "pokemon/types.h"
 
-/*
- * Ids of the messages in the shared archive, grouped by the screen that
- * shows them. Id 0 selects no message.
- */
 typedef enum MessageId {
     MESSAGE_ID_NONE = 0,
+    MESSAGE_ID_POCKET_COUNT = 202,
     MESSAGE_ID_INSERT_TEXT = 207,
     MESSAGE_ID_INSERT_NUMBER = 210,
     MESSAGE_ID_NUMBER_TEMPLATE = 222,
     MESSAGE_ID_STRING_TEMPLATE = 231,
+    MESSAGE_ID_POCKET_STACK_LIMIT = 302,
+    MESSAGE_ID_CANCEL = 308,
     MESSAGE_ID_SLASH = 407,
     MESSAGE_ID_PP = 420,
     MESSAGE_ID_FLOOR_READ_GENDER_MALE = 3431,
@@ -130,8 +129,6 @@ extern "C" {
 
 int displayMessage(int kind, int messageId, int arg1, int arg2);
 void closeMessageWindow(int wait);
-u32 measureMessageText(MessageId messageId);
-s32 drawMessageWindow(s32 x, s32 y, s32 color, MessageId messageId);
 s32 drawMessageWithVariables(s32 x, s32 y, s32 textX, s32 textY, s32 color, MessageId messageId);
 void setMessageVariable(MessageVariable variable, u32 value);
 s32 messageDrawRightAligned(s32 x, s32 y, s16 width, s16 height, u32 color,
@@ -141,6 +138,9 @@ static inline void setMessageTextVariable(const u16 *text)
 {
     setMessageVariable(MESSAGE_VARIABLE_STRING, (u32)text);
 }
+char *getMessageString(u32 messageId);
+u32 measureMessage(MessageId messageId);
+s32 drawMessage(s32 x, s32 y, s32 color, MessageId messageId);
 
 #ifdef __cplusplus
 }

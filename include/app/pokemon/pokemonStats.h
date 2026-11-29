@@ -3,14 +3,21 @@
 
 #include "pokemon/types.h"
 
-/*
- * A species' stats block. Only the evolution records that the accessors below
- * read are declared; the rest of the block is private to the stats module.
- */
 typedef struct PokemonStats PokemonStats;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+PokemonStats *getPokemonStatsBySpecies(u16 speciesId);
+u32 getPokemonSpeciesNameMessage(const PokemonStats *stats);
 
 u16 pokemonStats_GetSpeciesEvolutionWithIndex(const PokemonStats *stats, u16 index);
 u16 pokemonStats_GetConditionEvolutionWithIndex(const PokemonStats *stats, u16 index);
 u8 pokemonStats_GetMethodEvolutionWithIndex(const PokemonStats *stats, u16 index);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

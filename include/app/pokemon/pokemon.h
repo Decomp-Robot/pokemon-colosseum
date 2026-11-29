@@ -20,4 +20,25 @@ typedef struct Pokemon {
     u8 data[312];
 } Pokemon;
 
+typedef enum PokemonMarking {
+    POKEMON_MARKING_CIRCLE = 1 << 0,
+    POKEMON_MARKING_SQUARE = 1 << 1,
+    POKEMON_MARKING_TRIANGLE = 1 << 2,
+    POKEMON_MARKING_HEART = 1 << 3,
+} PokemonMarking;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+u16 getPokemonSpeciesId(Pokemon *pokemon);
+u8 getPokemonLevel(Pokemon *pokemon);
+u8 getPokemonGender(Pokemon *pokemon);
+u16 getPokemonHeldItemId(Pokemon *pokemon);
+u8 getPokemonMarkings(Pokemon *pokemon);
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif

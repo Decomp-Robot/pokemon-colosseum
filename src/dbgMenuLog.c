@@ -87,10 +87,10 @@ void dbgMenuLogShow(MenuWindow *window, FloorCommandEntry *entry)
     case SCREEN_ELEMENT_DBG_MENU_LOG_PP_SLOT_1:
     case SCREEN_ELEMENT_DBG_MENU_LOG_PP_SLOT_2:
     case SCREEN_ELEMENT_DBG_MENU_LOG_PP_SLOT_3: {
-        s16 slashWidth = measureMessageText(MESSAGE_ID_SLASH) >> 16;
+        s16 slashWidth = measureMessage(MESSAGE_ID_SLASH) >> 16;
         s16 slashX;
 
-        drawMessageWindow(slashX = (entry->textX - slashWidth) / 2, 0, color, MESSAGE_ID_SLASH);
+        drawMessage(slashX = (entry->textX - slashWidth) / 2, 0, color, MESSAGE_ID_SLASH);
         setMessageVariable(MESSAGE_VARIABLE_NUMBER, logData->moves[slot].currentPP);
         drawMessageWithVariables(0, 0, slashX, entry->textY, color, MESSAGE_ID_NUMBER_TEMPLATE);
         setMessageVariable(MESSAGE_VARIABLE_NUMBER, logData->moves[slot].maxPP);
@@ -102,7 +102,7 @@ void dbgMenuLogShow(MenuWindow *window, FloorCommandEntry *entry)
     case SCREEN_ELEMENT_DBG_MENU_LOG_MOVE_NAME_SLOT_2:
     case SCREEN_ELEMENT_DBG_MENU_LOG_MOVE_NAME_SLOT_3:
         setMessageTextVariable(logData->moves[slot].moveName);
-        drawMessageWindow(0, 0, color, MESSAGE_ID_STRING_TEMPLATE);
+        drawMessage(0, 0, color, MESSAGE_ID_STRING_TEMPLATE);
         break;
     }
 }

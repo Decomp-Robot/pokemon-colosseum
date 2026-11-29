@@ -8,7 +8,7 @@
 
 typedef struct PocketItem {
     u16 itemId;
-    u8 rest[2];
+    u16 count;
 } PocketItem;
 
 typedef struct PocketDescriptor {
@@ -36,10 +36,11 @@ extern u32 selectedFieldIndex;
 extern u32 pocketItemResult;
 extern PocketDescriptor pocketDescriptors[];
 
-PocketItem *getTrainerPocket(Trainer *trainer, u8 kind, u16 *count, u16 *stackLimit, u8 *flagA, u8 *flagB);
+PocketItem *getTrainerPocket(Trainer *trainer, int kind, u16 *count, u16 *stackLimit, u8 *flagA, u8 *flagB);
 PocketItem *getDefaultPocket(Trainer *trainer, u16 *count, u16 *stackLimit, u8 *flagA, u8 *flagB);
 u8 isPocketItemValid(PocketItem *item);
 u16 getPocketItemId(PocketItem *item);
+u16 getPocketItemCount(const PocketItem *item);
 
 int menuPokemonOpenItemGive(u8 item, u8 from, u16 count, u32 data);
 int closeItemMenu(void);

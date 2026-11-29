@@ -1,31 +1,20 @@
 #include "app/floor/floorCommand.h"
+#include "app/menu/menuTop.h"
+#include "app/menu/menuWindow.h"
 #include "app/message/message.h"
 #include "app/pokemon/pokemon.h"
 #include "app/pokemon/pokemonStats.h"
-#include "pokemon/types.h"
 
-/* Levels from 100 up need a third digit in the level line. */
-#define LEVEL_THIRD_DIGIT_MIN 100
+static const int kThreeDigitLevel = 100;
+static const int kLevelDigitWidth = 15;
 
-/* Pixel width of one digit of the message font. */
-#define MESSAGE_DIGIT_WIDTH 15
-
-extern Pokemon *zz_80057270_(void);
-extern u16 zz_801230E0_(Pokemon *pokemon);
-extern u8 zz_8001DA60_(Pokemon *pokemon);
-extern u16 zz_8011F5C8_(Pokemon *pokemon);
-extern u8 zz_8011F4A8_(Pokemon *pokemon);
-extern PokemonStats *zz_pokemon_stats_get_stats_for_species_with_id(u16 species);
-extern u32 zz_8011E760_(const PokemonStats *stats);
-extern char *zz_get_string_with_msg_id(u32 msgId);
-
-int floorReadSetAvailable(void *menu, FloorCommandEntry *entry)
+int floorReadSetAvailable(MenuWindow *window, FloorCommandEntry *entry)
 {
-    u8 available = 0;
-    Pokemon *pokemon = zz_80057270_();
+    int available = 0;
+    Pokemon *pokemon = menuTopGetSelectedPokemon();
 
     if (pokemon != 0) {
-        if (zz_801230E0_(pokemon) != 0) {
+        if (getPokemonHeldItemId(pokemon) != 0) {
             available = 1;
         }
     }
@@ -33,13 +22,13 @@ int floorReadSetAvailable(void *menu, FloorCommandEntry *entry)
     return 0;
 }
 
-int floorReadSetGenderMessage(void *menu, FloorCommandEntry *entry)
+int floorReadSetGenderMessage(MenuWindow *window, FloorCommandEntry *entry)
 {
     MessageId messageId = MESSAGE_ID_NONE;
-    Pokemon *pokemon = zz_80057270_();
+    Pokemon *pokemon = menuTopGetSelectedPokemon();
 
     if (pokemon != 0) {
-        switch (zz_8001DA60_(pokemon)) {
+        switch (getPokemonGender(pokemon)) {
         case POKEMON_GENDER_MALE:
             messageId = MESSAGE_ID_FLOOR_READ_GENDER_MALE;
             break;
@@ -54,38 +43,39 @@ int floorReadSetGenderMessage(void *menu, FloorCommandEntry *entry)
     return 0;
 }
 
-int floorReadShowSpeciesName(void *menu, FloorCommandEntry *entry)
+int floorReadShowSpeciesName(MenuWindow *window, FloorCommandEntry *entry)
 {
-    Pokemon *pokemon = zz_80057270_();
+    Pokemon *pokemon = menuTopGetSelectedPokemon();
 
     if (pokemon != 0) {
+        const PokemonStats *stats = getPokemonStatsBySpecies(getPokemonSpeciesId(pokemon));
+
         setMessageVariable(MESSAGE_VARIABLE_STRING,
-                       (u32)zz_get_string_with_msg_id(zz_8011E760_(
-                           zz_pokemon_stats_get_stats_for_species_with_id(zz_8011F5C8_(pokemon)))));
-        drawMessageWindow(0, 0, -1, MESSAGE_ID_STRING_TEMPLATE);
+                           (u32)getMessageString(getPokemonSpeciesNameMessage(stats)));
+        drawMessage(0, 0, -1, MESSAGE_ID_STRING_TEMPLATE);
     }
     entry->messageId = MESSAGE_ID_NONE;
     return 0;
 }
 
-int floorReadShowLevel(void *menu, FloorCommandEntry *entry)
+int floorReadShowLevel(MenuWindow *window, FloorCommandEntry *entry)
 {
     int level;
     int digits;
     s32 offset;
     MessageId messageId = MESSAGE_ID_NONE;
-    Pokemon *pokemon = zz_80057270_();
+    Pokemon *pokemon = menuTopGetSelectedPokemon();
 
     if (pokemon != 0) {
-        level = zz_8011F4A8_(pokemon);
-        if (level < LEVEL_THIRD_DIGIT_MIN) {
+        level = getPokemonLevel(pokemon);
+        if (level < kThreeDigitLevel) {
             digits = 2;
         } else {
             digits = 3;
         }
-        offset = measureMessageText(MESSAGE_ID_FLOOR_READ_LEVEL) >> 16;
-        drawMessageWindow(entry->textX - digits * MESSAGE_DIGIT_WIDTH - offset, 0, -1,
-                           MESSAGE_ID_FLOOR_READ_LEVEL);
+        offset = measureMessage(MESSAGE_ID_FLOOR_READ_LEVEL) >> 16;
+        drawMessage(entry->textX - digits * kLevelDigitWidth - offset, 0, -1,
+                    MESSAGE_ID_FLOOR_READ_LEVEL);
         setMessageVariable(MESSAGE_VARIABLE_NUMBER, level);
         messageId = MESSAGE_ID_NUMBER_TEMPLATE;
     }

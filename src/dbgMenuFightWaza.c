@@ -102,14 +102,14 @@ void dbgMenuFightWaza(MenuWindow *window, FloorCommandEntry *entry)
         break;
     case SCREEN_ELEMENT_FIGHT_WAZA_NAME:
         setMessageTextVariable(record->moves[*selectedMoveIndex].moveName);
-        drawMessageWindow(0, 0, color, MESSAGE_ID_INSERT_TEXT);
+        drawMessage(0, 0, color, MESSAGE_ID_INSERT_TEXT);
         break;
     case SCREEN_ELEMENT_FIGHT_WAZA_PP:
-        ppLabelWidth = measureMessageText(MESSAGE_ID_PP) >> 16;
+        ppLabelWidth = measureMessage(MESSAGE_ID_PP) >> 16;
         ppRowWidth = entry->textX - ppLabelWidth;
-        drawMessageWindow(0, 0, color, MESSAGE_ID_PP);
-        currentPpWidth = (ppRowWidth - (s16)(measureMessageText(MESSAGE_ID_SLASH) >> 16)) / 2;
-        drawMessageWindow(ppLabelWidth + currentPpWidth, 0, color, MESSAGE_ID_SLASH);
+        drawMessage(0, 0, color, MESSAGE_ID_PP);
+        currentPpWidth = (ppRowWidth - (s16)(measureMessage(MESSAGE_ID_SLASH) >> 16)) / 2;
+        drawMessage(ppLabelWidth + currentPpWidth, 0, color, MESSAGE_ID_SLASH);
         setMessageVariable(MESSAGE_VARIABLE_NUMBER, record->moves[*selectedMoveIndex].currentPP);
         drawMessageWithVariables(ppLabelWidth, 0, currentPpWidth, entry->textY, color,
                                  MESSAGE_ID_NUMBER_TEMPLATE);

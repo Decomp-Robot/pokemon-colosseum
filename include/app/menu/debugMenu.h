@@ -57,18 +57,22 @@ typedef enum DbgMenuButton {
 typedef struct DbgMenuInput {
     u8 reserved0[4];
     u16 pressed;
-    u8 reserved1[20];
+    u16 held;
+    u8 reserved1[18];
 } DbgMenuInput;
 
 typedef struct DbgMenuItem {
     u8 reserved0;
     s8 mode;
-    u8 reserved1[2];
+    s8 actionDone;
+    u8 reserved1;
     u32 itemId;
     u8 reserved2[88];
     void *args[8];
     DbgMenuEvolveResult result;
-    u8 reserved3[20];
+    u8 reserved3[17];
+    s8 selection;
+    u8 reserved3Tail[2];
     u8 changed;
     u8 refreshPending;
     u8 reserved4[18];
