@@ -2,7 +2,7 @@
 #define APP_MENU_WORLDMAP_H
 
 #include "app/floor/floorCommand.h"
-#include "app/menu/debugMenu.h"
+#include "app/menu/menuWindow.h"
 #include "app/menu/pocket.h"
 #include "app/menu/screenElement.h"
 #include "gamedata/gamedatasaveBios.h"
@@ -51,13 +51,13 @@ u16 setWorldMapFieldSelection(PocketFieldMode mode, s32 *resultOut, GamedataSave
 u8 getWorldMapFieldMode(void);
 s32 takeWorldMapSlotValue(s32 id);
 void addWorldMapSlotValue(s32 id, s32 value);
-int refreshWorldMapCommandAlpha(DbgMenuItem *item, FloorCommandEntry *entry);
-int refreshWorldMapCommandAvailability(DbgMenuItem *item, FloorCommandEntry *entry);
-int showWorldMapPocketItemCount(DbgMenuItem *item, FloorCommandEntry *entry);
-int storeWorldMapFieldSelection(DbgMenuItem *item, FloorCommandEntry *entry);
-int adjustWorldMapCommandOffsets(DbgMenuItem *item, FloorCommandEntry *entry);
-int handleWorldMapSelectionInput(DbgMenuItem *item);
-int updateWorldMapSelectionEffect(DbgMenuItem *item);
+int refreshWorldMapCommandAlpha(MenuWindow *window, FloorCommandEntry *entry);
+int refreshWorldMapCommandAvailability(MenuWindow *window, FloorCommandEntry *entry);
+int showWorldMapPocketItemCount(MenuWindow *window, FloorCommandEntry *entry);
+int storeWorldMapFieldSelection(MenuWindow *window, FloorCommandEntry *entry);
+int adjustWorldMapCommandOffsets(MenuWindow *window, FloorCommandEntry *entry);
+int handleWorldMapSelectionInput(MenuWindow *window);
+int updateWorldMapSelectionEffect(MenuWindow *window);
 
 #ifdef __cplusplus
 }

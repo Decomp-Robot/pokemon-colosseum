@@ -4,12 +4,12 @@
 
 #define DBG_MENU_RELIVE_RECORD_SIZE 24
 
-int dbgMenuReliveItemCreate(DbgMenuItem *item)
+int dbgMenuReliveItemCreate(MenuWindow *window)
 {
-    if (item->mode == DBG_MENU_ITEM_MODE_CREATE) {
-        void *record = dbgMenuAllocateRecord(item, DBG_MENU_RELIVE_RECORD_SIZE);
+    if (window->mode == MENU_WINDOW_MODE_CREATE) {
+        void *record = dbgMenuAllocateRecord(window, DBG_MENU_RELIVE_RECORD_SIZE);
         if (record != 0) {
-            memcpy(record, item->args[0], DBG_MENU_RELIVE_RECORD_SIZE);
+            memcpy(record, window->values[MENU_VALUE_SLOT_0].pointer, DBG_MENU_RELIVE_RECORD_SIZE);
         }
     }
     return 0;

@@ -7,14 +7,14 @@
 
 void dbgMenuLogShow(MenuWindow *window, FloorCommandEntry *entry)
 {
-    DbgMenuItem *subject;
+    MenuWindow *subject;
     const DbgMenuLog *logData;
     s32 slot;
     s32 color;
 
     slot = -1;
 
-    subject = findDebugMenuSubject(menuValueGet(window, MENU_VALUE_DBG_MENU_LOG_SUBJECT_ID));
+    subject = menuWindowGetById(menuValueGet(window, MENU_VALUE_DBG_MENU_LOG_SUBJECT_ID));
     if (subject == 0) {
         return;
     }

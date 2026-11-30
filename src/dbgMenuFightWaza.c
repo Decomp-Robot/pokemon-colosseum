@@ -10,8 +10,8 @@
 
 void dbgMenuFightWaza(MenuWindow *window, FloorCommandEntry *entry)
 {
-    s32 itemId;
-    DbgMenuItem *item;
+    MenuWindowId subjectId;
+    MenuWindow *subject;
     const DbgMenuLog *record;
     const s32 *selectedMoveIndex;
     Pokemon *pokemon;
@@ -25,12 +25,12 @@ void dbgMenuFightWaza(MenuWindow *window, FloorCommandEntry *entry)
     u16 moveId;
     s32 indicatorIndex = -1;
 
-    itemId = menuValueGet(window, MENU_VALUE_SLOT_0);
-    item = findDebugMenuSubject(itemId);
-    if (item == 0) {
+    subjectId = menuValueGet(window, MENU_VALUE_SLOT_0);
+    subject = menuWindowGetById(subjectId);
+    if (subject == 0) {
         return;
     }
-    record = dbgMenuGetRecord(item);
+    record = dbgMenuGetRecord(subject);
     if (record == 0) {
         return;
     }

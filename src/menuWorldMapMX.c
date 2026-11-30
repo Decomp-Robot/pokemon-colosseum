@@ -1,4 +1,5 @@
 #include "app/floor/floor.h"
+#include "app/menu/debugMenu.h"
 #include "app/menu/pocket.h"
 #include "app/menu/screenElement.h"
 #include "app/menu/screenObject.h"
@@ -47,9 +48,9 @@ static inline WorldMapFieldCommands getWorldMapHighlightCommands(void)
     return commands;
 }
 
-static inline WorldMapFieldList *getFieldList(DbgMenuItem *item)
+static inline WorldMapFieldList *getFieldList(MenuWindow *window)
 {
-    return (WorldMapFieldList *)item->args[0];
+    return window->values[MENU_VALUE_SLOT_0].pointer;
 }
 
 u32 GetModelID__8WorldMapFl(u32 modelId)
@@ -135,12 +136,12 @@ void addWorldMapSlotValue(s32 id, s32 value)
     }
 }
 
-int refreshWorldMapCommandAlpha(DbgMenuItem *item, FloorCommandEntry *entry)
+int refreshWorldMapCommandAlpha(MenuWindow *window, FloorCommandEntry *entry)
 {
-    WorldMapFieldList *list = getFieldList(item);
+    WorldMapFieldList *list = getFieldList(window);
     s32 index;
     u8 available;
-    s32 selection = item->selection;
+    s32 selection = window->cursor.pos.row;
     s32 count = list->count;
     WorldMapFieldCommands commands = getWorldMapHighlightCommands();
     index = selection + (WORLD_MAP_CHOICE_COUNT - count);
@@ -161,13 +162,13 @@ int refreshWorldMapCommandAlpha(DbgMenuItem *item, FloorCommandEntry *entry)
     return 0;
 }
 
-int refreshWorldMapCommandAvailability(DbgMenuItem *item, FloorCommandEntry *entry)
+int refreshWorldMapCommandAvailability(MenuWindow *window, FloorCommandEntry *entry)
 {
     WorldMapFieldCommands commands = getWorldMapCursorCommands();
     s32 index;
     u8 available;
 
-    index = item->selection + (WORLD_MAP_CHOICE_COUNT - getFieldList(item)->count);
+    index = window->cursor.pos.row + (WORLD_MAP_CHOICE_COUNT - getFieldList(window)->count);
 
     if (index < 0 || index >= WORLD_MAP_CHOICE_COUNT) {
         return 0;
@@ -182,9 +183,9 @@ int refreshWorldMapCommandAvailability(DbgMenuItem *item, FloorCommandEntry *ent
     return 0;
 }
 
-int showWorldMapPocketItemCount(DbgMenuItem *item, FloorCommandEntry *entry)
+int showWorldMapPocketItemCount(MenuWindow *window, FloorCommandEntry *entry)
 {
-    WorldMapFieldList *list = getFieldList(item);
+    WorldMapFieldList *list = getFieldList(window);
     ScreenElementId commands[WORLD_MAP_CHOICE_COUNT];
     s32 position;
     MessageId messageId;
@@ -247,15 +248,15 @@ int showWorldMapPocketItemCount(DbgMenuItem *item, FloorCommandEntry *entry)
     return 0;
 }
 
-int storeWorldMapFieldSelection(DbgMenuItem *item, FloorCommandEntry *entry)
+int storeWorldMapFieldSelection(MenuWindow *window, FloorCommandEntry *entry)
 {
-    entry->data.value = getFieldList(item)->selectedField;
+    entry->data.value = getFieldList(window)->selectedField;
     return 0;
 }
 
-int adjustWorldMapCommandOffsets(DbgMenuItem *item, FloorCommandEntry *entry)
+int adjustWorldMapCommandOffsets(MenuWindow *window, FloorCommandEntry *entry)
 {
-    WorldMapFieldList *list = getFieldList(item);
+    WorldMapFieldList *list = getFieldList(window);
     s32 i;
     s32 count;
     s32 shift;
@@ -284,50 +285,50 @@ int adjustWorldMapCommandOffsets(DbgMenuItem *item, FloorCommandEntry *entry)
     return 0;
 }
 
-int handleWorldMapSelectionInput(DbgMenuItem *item)
+int handleWorldMapSelectionInput(MenuWindow *window)
 {
-    WorldMapFieldList *list = getFieldList(item);
+    WorldMapFieldList *list = getFieldList(window);
     const DbgMenuInput *input = dbgMenuGetInput();
     s32 count = list->count;
     s32 next;
 
     if ((input->held & DBG_MENU_BUTTON_DOWN) != 0) {
-        next = item->selection + 1;
+        next = window->cursor.pos.row + 1;
         if (next >= count) {
             next = count - 1;
         }
-        item->selection = next;
+        window->cursor.pos.row = next;
     }
     if ((input->held & DBG_MENU_BUTTON_UP) != 0) {
-        next = item->selection - 1;
+        next = window->cursor.pos.row - 1;
         if (next < 0) {
             next = 0;
         }
-        item->selection = next;
+        window->cursor.pos.row = next;
     }
     return 0;
 }
 
-int updateWorldMapSelectionEffect(DbgMenuItem *item)
+int updateWorldMapSelectionEffect(MenuWindow *window)
 {
-    switch (item->mode) {
-    case DBG_MENU_ITEM_MODE_CREATE:
-        if (item->actionDone == 0) {
+    switch (window->mode) {
+    case MENU_WINDOW_MODE_CREATE:
+        if (window->actionDone == 0) {
             setScreenObjectMotion(SCREEN_OBJECT_WORLD_MAP_SELECTION, SCREEN_MOTION_MENU_SLIDE_IN);
             worldMapSelectionEffectPhase = 0.0f;
-            item->actionDone = 1;
+            window->actionDone = 1;
         }
         break;
-    case DBG_MENU_ITEM_MODE_ACTIVE:
+    case MENU_WINDOW_MODE_ACTIVE:
         worldMapSelectionEffectPhase += 1.0f / 30.0f;
         if (worldMapSelectionEffectPhase > 1.0f) {
             worldMapSelectionEffectPhase = 0.0f;
         }
         break;
-    case DBG_MENU_ITEM_MODE_SUBMENU:
-        if (item->actionDone == 0) {
+    case MENU_WINDOW_MODE_SUBMENU:
+        if (window->actionDone == 0) {
             setScreenObjectMotion(SCREEN_OBJECT_WORLD_MAP_SELECTION, SCREEN_MOTION_MENU_SLIDE_OUT);
-            item->actionDone = 1;
+            window->actionDone = 1;
         }
         break;
     }

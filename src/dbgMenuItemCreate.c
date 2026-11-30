@@ -5,15 +5,15 @@
 
 #define DBG_MENU_EVOLVE_RECORD_SIZE 72
 
-int dbgMenuEvolveItemCreate(DbgMenuItem *item)
+int dbgMenuEvolveItemCreate(MenuWindow *window)
 {
-    if (item->mode == DBG_MENU_ITEM_MODE_CREATE) {
-        void *record = dbgMenuAllocateRecord(item, DBG_MENU_EVOLVE_RECORD_SIZE);
+    if (window->mode == MENU_WINDOW_MODE_CREATE) {
+        void *record = dbgMenuAllocateRecord(window, DBG_MENU_EVOLVE_RECORD_SIZE);
         if (record != 0) {
-            memcpy(record, item->args[0], DBG_MENU_EVOLVE_RECORD_SIZE);
+            memcpy(record, window->values[MENU_VALUE_SLOT_0].pointer, DBG_MENU_EVOLVE_RECORD_SIZE);
         }
     }
-    dbgMenuGetRecord(item);
+    dbgMenuGetRecord(window);
     return 0;
 }
 
@@ -30,7 +30,7 @@ static inline u8 dbgMenuEvolveItemCheck(void)
     return 0;
 }
 
-void dbgMenuEvolveItemUpdate(DbgMenuItem *item)
+void dbgMenuEvolveItemUpdate(MenuWindow *window)
 {
     DbgMenuButton buttons = dbgMenuGetInput()->pressed;
     DbgMenuEvolveResult result = DBG_MENU_EVOLVE_RESULT_NONE;
@@ -42,18 +42,18 @@ void dbgMenuEvolveItemUpdate(DbgMenuItem *item)
     } else if (buttons & DBG_MENU_BUTTON_START) {
         result = DBG_MENU_EVOLVE_RESULT_EXIT;
     } else if (buttons & DBG_MENU_BUTTON_L) {
-        item->changed = 1;
-        item->refreshPending = 1;
-        item->result = DBG_MENU_EVOLVE_RESULT_NONE;
+        window->changed = 1;
+        window->refreshPending = 1;
+        window->fixedSelection = DBG_MENU_EVOLVE_RESULT_NONE;
     }
 
     if (result >= DBG_MENU_EVOLVE_RESULT_SELECT) {
-        item->changed = 1;
-        item->result = result;
+        window->changed = 1;
+        window->fixedSelection = result;
     }
 
     if (dbgMenuEvolveItemCheck() != 0) {
-        item->changed = 1;
-        item->refreshPending = 1;
+        window->changed = 1;
+        window->refreshPending = 1;
     }
 }

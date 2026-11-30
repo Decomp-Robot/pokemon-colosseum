@@ -148,6 +148,12 @@ completed = true
 extra_cflags = ["-opt nopeephole"]
 
 [[lib.object]]
+name = "menuWindow.c"
+mw_version = "GC/2.6"
+extra_cflags = ["-opt nopeephole", "-rostr", "-use_lmw_stmw on", "-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc"]
+completed = true
+
+[[lib.object]]
 name = "menuOrreColosseum.c"
 mw_version = "GC/2.6"
 completed = true

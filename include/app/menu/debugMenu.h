@@ -1,11 +1,10 @@
 #ifndef APP_MENU_DEBUGMENU_H
 #define APP_MENU_DEBUGMENU_H
 
-#include "pokemon/types.h"
+#include "app/menu/menuWindow.h"
 
 struct BattlePokemon;
 struct FloorCommandEntry;
-struct MenuWindow;
 
 typedef struct DbgMenuLogEntry {
     const u16 *moveName;
@@ -22,15 +21,6 @@ typedef struct DbgMenuLog {
     struct BattlePokemon *battler;
     u8 canEvolve;
 } DbgMenuLog;
-
-typedef enum DbgMenuItemMode {
-    DBG_MENU_ITEM_MODE_CREATE,
-    DBG_MENU_ITEM_MODE_PENDING,
-    DBG_MENU_ITEM_MODE_ACTIVE,
-    DBG_MENU_ITEM_MODE_SUBMENU,
-    DBG_MENU_ITEM_MODE_DELEGATE,
-    DBG_MENU_ITEM_MODE_FINALIZE,
-} DbgMenuItemMode;
 
 typedef enum DbgMenuEvolveResult {
     DBG_MENU_EVOLVE_RESULT_NONE = -1,
@@ -61,40 +51,19 @@ typedef struct DbgMenuInput {
     u8 reserved1[18];
 } DbgMenuInput;
 
-typedef struct DbgMenuItem {
-    u8 reserved0;
-    s8 mode;
-    s8 actionDone;
-    u8 reserved1;
-    u32 itemId;
-    u8 reserved2[88];
-    void *args[8];
-    DbgMenuEvolveResult result;
-    u8 reserved3[17];
-    s8 selection;
-    u8 reserved3Tail[2];
-    u8 changed;
-    u8 refreshPending;
-    u8 reserved4[18];
-    u16 recordHandle;
-    void *record;
-} DbgMenuItem;
-
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void *dbgMenuAllocateRecord(DbgMenuItem *item, int size);
-void *dbgMenuGetRecord(DbgMenuItem *item);
+void *dbgMenuAllocateRecord(MenuWindow *window, int size);
+void *dbgMenuGetRecord(MenuWindow *window);
 const DbgMenuInput *dbgMenuGetInput(void);
 
-int dbgMenuEvolveItemCreate(DbgMenuItem *item);
-void dbgMenuEvolveItemUpdate(DbgMenuItem *item);
-int dbgMenuReliveItemCreate(DbgMenuItem *item);
+int dbgMenuEvolveItemCreate(MenuWindow *window);
+void dbgMenuEvolveItemUpdate(MenuWindow *window);
+int dbgMenuReliveItemCreate(MenuWindow *window);
 
-void dbgMenuLogShow(struct MenuWindow *window, struct FloorCommandEntry *entry);
-
-DbgMenuItem *findDebugMenuSubject(s32 subjectId);
+void dbgMenuLogShow(MenuWindow *window, struct FloorCommandEntry *entry);
 
 #ifdef __cplusplus
 }

@@ -280,12 +280,24 @@ typedef enum MenuWindowId {
 
 typedef enum MenuWindowCloseMode {
     MENU_WINDOW_CLOSE_ALL = 0,
+    MENU_WINDOW_CLOSE_PARENTS_ONLY = 1,
+    MENU_WINDOW_CLOSE_SELF_ONLY = 2,
+    MENU_WINDOW_CLOSE_KEEP_RESIDENT = 4,
 } MenuWindowCloseMode;
 
 typedef enum MenuWindowCloseWait {
     MENU_WINDOW_DONT_WAIT_FOR_CLOSE,
     MENU_WINDOW_WAIT_FOR_CLOSE,
 } MenuWindowCloseWait;
+
+typedef enum MenuWindowMode {
+    MENU_WINDOW_MODE_CREATE,
+    MENU_WINDOW_MODE_PENDING,
+    MENU_WINDOW_MODE_ACTIVE,
+    MENU_WINDOW_MODE_SUBMENU,
+    MENU_WINDOW_MODE_DELEGATE,
+    MENU_WINDOW_MODE_FINALIZE,
+} MenuWindowMode;
 
 typedef enum MenuValueIndex {
     MENU_VALUE_SLOT_0,
@@ -296,16 +308,61 @@ typedef enum MenuValueIndex {
     MENU_VALUE_SLOT_5,
     MENU_VALUE_SLOT_6,
     MENU_VALUE_SLOT_7,
+    MENU_VALUE_SLOT_COUNT,
     MENU_VALUE_FIGHT_TRAINER_DATA = MENU_VALUE_SLOT_0,
     MENU_VALUE_FIGHT_TRAINER_DATA_EDIT = MENU_VALUE_SLOT_1,
     MENU_VALUE_FIGHT_TRAINER_DATA_AVAILABLE = MENU_VALUE_SLOT_2,
     MENU_VALUE_DBG_MENU_LOG_SUBJECT_ID = MENU_VALUE_SLOT_0,
 } MenuValueIndex;
 
+typedef union MenuValue {
+    s32 number;
+    void *pointer;
+} MenuValue;
+
+typedef union MenuCursor {
+    struct {
+        s8 top;
+        s8 row;
+    } pos;
+    u16 raw;
+} MenuCursor;
+
+typedef struct MenuWindowData {
+    u8 reserved0[3];
+    u8 cursorSlot;
+    u8 reserved1[24];
+} MenuWindowData;
+
 typedef struct MenuWindow {
-    u8 unk_00[4];
+    u8 reserved0;
+    s8 mode;
+    s8 actionDone;
+    u8 reserved1;
     MenuWindowId id;
+    u8 reserved2[2];
+    u8 closePending;
+    u8 reserved3;
+    struct MenuWindow *child;
+    struct MenuWindow *next;
+    u8 reserved4[4];
+    u8 stateFlag;
+    u8 reserved5[71];
+    MenuValue values[MENU_VALUE_SLOT_COUNT];
+    s32 fixedSelection;
+    u16 posX;
+    u16 posY;
+    u8 reserved6[12];
+    MenuCursor cursor;
+    u8 reserved7[2];
+    u8 changed;
+    u8 refreshPending;
+    u8 reserved8[18];
+    u16 recordHandle;
+    void *record;
 } MenuWindow;
+
+#define MENU_WINDOW_FLAG_AUTO_CLOSE 1UL
 
 struct FloorCommandEntry;
 
@@ -313,12 +370,17 @@ struct FloorCommandEntry;
 extern "C" {
 #endif
 
-int menuWindowOpen(int windowId, int waitForSelection);
-int menuWindowClose(int windowId, int closeMode, int waitUntilClosed);
-void menuWindowCloseSingle(int windowId);
-u8 menuWindowIsOpen(int windowId);
-int menuWindowOpenEx(int windowId, ...);
-void menuWindowSetPosition(int windowId, int posX, int posY);
+MenuWindow *menuWindowGetById(MenuWindowId windowId);
+int menuCloseSync(MenuWindowId windowId, u8 waitUntilClosed);
+void menuWindowReleaseForFloorTransition(void);
+void menuWindowReleaseForModeCleanup(int unused);
+int menuWindowOpen(MenuWindowId windowId, u8 waitForSelection);
+int menuWindowClose(MenuWindowId windowId, MenuWindowCloseMode closeMode, u8 waitUntilClosed);
+void menuWindowCloseSingle(MenuWindowId windowId);
+u8 menuWindowIsOpen(MenuWindowId windowId);
+int menuWindowOpenEx(MenuWindowId windowId, MenuWindowId parentId, int *selectionOut, u32 flags,
+                     u8 waitForSelection, int valueCount, ...);
+void menuWindowSetPosition(MenuWindowId windowId, u16 posX, u16 posY);
 s32 menuValueGet(MenuWindow *window, MenuValueIndex index);
 s32 getMenuEntryColor(MenuWindow *window, struct FloorCommandEntry *entry);
 void showMenuMessage(s32 x, s32 y, MenuWindow *window, u16 elementId, u32 flags);
