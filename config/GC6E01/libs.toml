@@ -1,299 +1,233 @@
 [[lib]]
-name = "main"
-mw_version = ""
+name = "main_nopeephole_1"
+mw_version = "GC/2.6"
 cflags_preset = "game"
 progress_category = "game"
+cflags_extra = ["-opt nopeephole"]
+
+[[lib.object]]
+name = "main.c"
+completed = true
+extra_cflags = ["-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/os", "-i src/ext/dolsdk2001/include/libc", "-use_lmw_stmw", "on", "-rostr"]
+
+[[lib.object]]
+name = "dbgMenuFight.c"
+completed = true
+
+[[lib.object]]
+name = "dbgMenuFightTrainer.c"
+completed = true
+
+[[lib.object]]
+name = "dbgMenuFightWaza.c"
+completed = true
+extra_cflags = ["-use_lmw_stmw", "on"]
+
+[[lib.object]]
+name = "dbgMenuHero.c"
+completed = true
+
+[[lib.object]]
+name = "dbgMenuFloor.c"
+completed = true
+extra_cflags = ["-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc", "-rostr"]
+
+[[lib.object]]
+name = "dbgMenuGSgfx.c"
+completed = true
+
+[[lib.object]]
+name = "dbgMenuGSvtr.c"
+completed = true
+
+[[lib.object]]
+name = "dbgMenuMemcard.c"
+completed = true
+
+[[lib.object]]
+name = "dbgMenuMsg.c"
+completed = true
+
+[[lib.object]]
+name = "dbgMenuPeople.c"
+completed = true
+
+[[lib.object]]
+name = "dbgMenuSoundTest.c"
+completed = true
+
+[[lib.object]]
+name = "dbgMenuLog.c"
+completed = true
+extra_cflags = ["-use_lmw_stmw", "on"]
+
+[[lib.object]]
+name = "dbgMenuItemCreate.c"
+completed = true
+extra_cflags = ["-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc"]
+
+[[lib.object]]
+name = "dbgMenuRelive.c"
+completed = true
+extra_cflags = ["-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc"]
+
+[[lib.object]]
+name = "menuPocketBattleDisk.cpp"
+completed = true
+extra_cflags = ["-lang=c++", "-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc", "-use_lmw_stmw", "on"]
+
+[[lib.object]]
+name = "menuPc.c"
+completed = true
+extra_cflags = ["-lang=c++", "-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc", "-use_lmw_stmw", "on"]
+
+[[lib.object]]
+name = "menuPokemon.c"
+completed = true
+
+[[lib.object]]
+name = "menuPdaMailList.c"
+completed = true
+extra_cflags = ["-lang=c++"]
+
+[[lib.object]]
+name = "menuWorldMapMX.c"
+completed = true
+extra_cflags = ["-opt", "peephole"]
+
+[[lib.object]]
+name = "agbCommunication.c"
+completed = true
+
+[[lib.object]]
+name = "floorRead.c"
+completed = true
+
+[[lib]]
+name = "main"
+mw_version = "GC/2.6"
+cflags_preset = "game"
+progress_category = "game"
+cflags_extra = []
+
 [[lib.object]]
 name = "orig/GC6E01/sys/main.dol"
 completed = false
 
 [[lib.object]]
-name = "main.c"
-mw_version = "GC/2.6"
-extra_cflags = ["-opt nopeephole", "-use_lmw_stmw on", "-rostr", "-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/os", "-i src/ext/dolsdk2001/include/libc"]
-completed = true
-
-[[lib.object]]
-name = "dbgMenuFight.c"
-mw_version = "GC/2.6"
-extra_cflags = ["-opt nopeephole"]
-completed = true
-
-[[lib.object]]
-name = "dbgMenuFightTrainer.c"
-mw_version = "GC/2.6"
-extra_cflags = ["-opt nopeephole"]
-completed = true
-
-[[lib.object]]
-name = "dbgMenuFightWaza.c"
-mw_version = "GC/2.6"
-extra_cflags = ["-opt nopeephole", "-use_lmw_stmw on"]
-completed = true
-
-[[lib.object]]
-name = "dbgMenuHero.c"
-mw_version = "GC/2.6"
-extra_cflags = ["-opt nopeephole"]
-completed = true
-
-[[lib.object]]
-name = "dbgMenuFloor.c"
-mw_version = "GC/2.6"
-extra_cflags = ["-opt nopeephole", "-rostr", "-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc"]
-completed = true
-
-[[lib.object]]
-name = "dbgMenuGSgfx.c"
-mw_version = "GC/2.6"
-extra_cflags = ["-opt nopeephole"]
-completed = true
-
-[[lib.object]]
-name = "dbgMenuGSvtr.c"
-mw_version = "GC/2.6"
-extra_cflags = ["-opt nopeephole"]
-completed = true
-
-[[lib.object]]
-name = "dbgMenuMemcard.c"
-mw_version = "GC/2.6"
-completed = true
-extra_cflags = ["-opt nopeephole"]
-
-[[lib.object]]
-name = "dbgMenuMsg.c"
-mw_version = "GC/2.6"
-extra_cflags = ["-opt nopeephole"]
-completed = true
-
-[[lib.object]]
-name = "dbgMenuPeople.c"
-mw_version = "GC/2.6"
-extra_cflags = ["-opt nopeephole"]
-completed = true
-
-[[lib.object]]
-name = "dbgMenuSoundTest.c"
-mw_version = "GC/2.6"
-completed = true
-extra_cflags = ["-opt nopeephole"]
-
-[[lib.object]]
-name = "dbgMenuLog.c"
-mw_version = "GC/2.6"
-extra_cflags = ["-opt nopeephole", "-use_lmw_stmw on"]
-completed = true
-
-[[lib.object]]
-name = "dbgMenuItemCreate.c"
-mw_version = "GC/2.6"
-completed = true
-extra_cflags = [
-    "-opt nopeephole",
-    "-i src/ext/dolsdk2001/include",
-    "-i src/ext/dolsdk2001/include/libc",
-]
-
-[[lib.object]]
-name = "dbgMenuRelive.c"
-mw_version = "GC/2.6"
-completed = true
-extra_cflags = [
-    "-opt nopeephole",
-    "-i src/ext/dolsdk2001/include",
-    "-i src/ext/dolsdk2001/include/libc",
-]
-
-[[lib.object]]
 name = "floorManager.c"
-mw_version = "GC/2.6"
 completed = true
 
 [[lib.object]]
 name = "app/msgctrl/msgctrl.c"
-mw_version = "GC/2.6"
-completed = true
-
-[[lib.object]]
-name = "menuPocketBattleDisk.cpp"
-mw_version = "GC/2.6"
-extra_cflags = ["-opt nopeephole", "-use_lmw_stmw on", "-lang=c++", "-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc"]
-completed = true
-
-[[lib.object]]
-name = "menuPc.c"
-mw_version = "GC/2.6"
-extra_cflags = ["-opt nopeephole", "-use_lmw_stmw on", "-lang=c++", "-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc"]
 completed = true
 
 [[lib.object]]
 name = "menuModel.c"
-mw_version = "GC/2.6"
-extra_cflags = [
-    "-opt nopeephole",
-    "-use_lmw_stmw on",
-    "-rostr",
-    "-inline auto,deferred",
-    "-i src/ext/dolsdk2001/include",
-    "-i src/ext/dolsdk2001/include/libc",
-    "-i src/ext/sysdolphin/include",
-]
 completed = true
-
-[[lib.object]]
-name = "menuPokemon.c"
-mw_version = "GC/2.6"
-completed = true
-extra_cflags = ["-opt nopeephole"]
+extra_cflags = ["-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc", "-i src/ext/sysdolphin/include", "-inline", "auto", "-inline", "auto,deferred", "-opt", "nopeephole", "-use_lmw_stmw", "on", "-rostr"]
 
 [[lib.object]]
 name = "menuWindow.c"
-mw_version = "GC/2.6"
-extra_cflags = ["-opt nopeephole", "-rostr", "-use_lmw_stmw on", "-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc"]
 completed = true
+extra_cflags = ["-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc", "-opt", "nopeephole", "-rostr", "-use_lmw_stmw", "on"]
 
 [[lib.object]]
 name = "menuOrreColosseum.c"
-mw_version = "GC/2.6"
 completed = true
 
 [[lib.object]]
 name = "app/gamedata/gamedataBios.c"
-mw_version = "GC/2.6"
 completed = true
 
 [[lib.object]]
 name = "app/item/itemBios.c"
-mw_version = "GC/2.6"
 completed = true
 
 [[lib.object]]
 name = "app/item/itemDB.c"
-mw_version = "GC/2.6"
 completed = true
 
 [[lib.object]]
 name = "app/item/itemFightItem.c"
-mw_version = "GC/2.6"
 completed = true
 
 [[lib.object]]
 name = "app/battle/battleInfo.c"
-mw_version = "GC/2.6"
 completed = true
 
 [[lib.object]]
 name = "app/pokemon/pokemonStats.c"
-mw_version = "GC/2.6"
 completed = true
 
 [[lib.object]]
 name = "app/battle/moveEffects.c"
-mw_version = "GC/2.6"
 completed = true
-extra_cflags = ["-use_lmw_stmw on"]
+extra_cflags = ["-use_lmw_stmw", "on"]
 
 [[lib.object]]
 name = "app/memcard/memcard.c"
-mw_version = "GC/2.6"
 completed = true
 
 [[lib.object]]
 name = "app/recovery/recoveryEvent.c"
-mw_version = "GC/2.6"
 completed = true
-extra_cflags = ["-lang=c++", "-O4,s"]
+extra_cflags = ["-lang=c++", "-O4,p", "-O4,s"]
 
 [[lib.object]]
 name = "app/mail/mail.c"
-mw_version = "GC/2.6"
 completed = true
-extra_cflags = ["-O4,s", "-use_lmw_stmw on"]
+extra_cflags = ["-O4,p", "-O4,s", "-use_lmw_stmw", "on"]
 
 [[lib.object]]
 name = "app/pokemon/pokemonDB.c"
-mw_version = "GC/2.6"
 completed = true
 
 [[lib.object]]
 name = "app/pokemon/trainerPokemon.c"
-mw_version = "GC/2.6"
 completed = true
 
 [[lib.object]]
 name = "app/waza/wazaBios.c"
-mw_version = "GC/2.6"
 completed = true
-
-[[lib.object]]
-name = "menuPdaMailList.c"
-mw_version = "GC/2.6"
-completed = true
-extra_cflags = ["-lang=c++", "-opt nopeephole"]
 
 [[lib.object]]
 name = "menuDataBios.c"
-mw_version = "GC/2.6"
-extra_cflags = ["-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc"]
 completed = true
+extra_cflags = ["-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc"]
 
 [[lib.object]]
 name = "script.c"
-mw_version = "GC/2.6"
 completed = true
-extra_cflags = ["-use_lmw_stmw on", "-rostr", "-i src/ext/dolsdk2001/include/libc"]
+extra_cflags = ["-i src/ext/dolsdk2001/include/libc", "-use_lmw_stmw", "on", "-rostr"]
 
 [[lib.object]]
 name = "pokemon/type_data.c"
-mw_version = "GC/2.6"
 completed = true
-extra_cflags = ["-use_lmw_stmw on"]
-
-[[lib.object]]
-name = "menuWorldMapMX.c"
-mw_version = "GC/2.6"
-completed = true
+extra_cflags = ["-use_lmw_stmw", "on"]
 
 [[lib.object]]
 name = "menuCB_Rule.c"
-mw_version = "GC/2.6"
-completed = true
-
-[[lib.object]]
-name = "agbCommunication.c"
-mw_version = "GC/2.6"
-extra_cflags = ["-opt nopeephole"]
-completed = true
-
-[[lib.object]]
-name = "floorRead.c"
-mw_version = "GC/2.6"
-extra_cflags = ["-opt nopeephole"]
 completed = true
 
 [[lib.object]]
 name = "app/gamedata/gamedatasaveBios.c"
-mw_version = "GC/2.6"
 completed = true
 
 [[lib.object]]
 name = "app/floor/floorCharacterBios.c"
-mw_version = "GC/2.6"
-extra_cflags = ["-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc"]
 completed = true
+extra_cflags = ["-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc"]
 
 [[lib.object]]
 name = "app/floor/floorEvent.c"
-mw_version = "GC/2.6"
-extra_cflags = ["-use_lmw_stmw on", "-lang=c++"]
 completed = true
+extra_cflags = ["-lang=c++", "-use_lmw_stmw", "on"]
 
 [[lib.object]]
 name = "GSAPI/GSmodel/animation.c"
-mw_version = "GC/2.6"
-extra_cflags = ["-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc"]
 completed = true
+extra_cflags = ["-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc"]
 
 [[lib]]
 name = "base"
@@ -338,6 +272,7 @@ completed = true
 name = "ext/dolsdk2001/base/PPCPm.c"
 extra_cflags = ["-i src/ext/dolsdk2001/include"]
 completed = true
+
 
 [[lib]]
 name = "mtx"
@@ -416,6 +351,7 @@ completed = true
 # and no DSPUnhalt body - `li r,-0xAD; and` - exists anywhere in the DOL, and
 # DSPAssertTask calls DSPAssertInt), so the original link dead-stripped them and
 # they are marked UNUSED in the source.
+
 [[lib]]
 name = "dsp"
 mw_version = "GC/1.2.5n"
@@ -472,6 +408,7 @@ completed = true
 name = "ext/dolsdk2001/dsp/dsp_task.c"
 extra_cflags = ["-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/os", "-i src/ext/dolsdk2001/include/libc", "-i src/ext/dolsdk2001/dsp"]
 completed = true
+
 
 [[lib]]
 name = "os"
@@ -628,6 +565,7 @@ completed = true
 # Linking this object would therefore be a 51-way duplicate-definition error plus
 # 0x11C bytes of stub text the DOL does not contain. The source is kept at the
 # dolsdk2001 revision and every definition carries an "// UNUSED:" mark.
+
 [[lib]]
 name = "stub"
 mw_version = "GC/1.2.5n"
@@ -659,6 +597,7 @@ completed = false
 # by default); the bodies contain no prologue or char access, so the
 # -use_lmw_stmw/-common settings are inert here and are kept consistent with the
 # os entries of the same SDK release.
+
 [[lib]]
 name = "amcstubs"
 mw_version = "GC/2.6"
@@ -669,6 +608,7 @@ progress_category = "sdk"
 name = "ext/dolsdk2001/amcstubs/AmcExi2Stubs.c"
 extra_cflags = ["-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc"]
 completed = true
+
 
 [[lib]]
 name = "odenotstub"
@@ -681,6 +621,7 @@ name = "ext/dolsdk2001/odenotstub/odenotstub.c"
 extra_cflags = ["-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc"]
 completed = true
 
+
 [[lib]]
 name = "odemuexi2"
 mw_version = "GC/1.2.5n"
@@ -691,6 +632,7 @@ progress_category = "sdk"
 name = "ext/dolsdk2001/OdemuExi2/DebuggerDriver.c"
 extra_cflags = ["-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc"]
 completed = true
+
 
 [[lib]]
 name = "msl_c"
@@ -884,6 +826,7 @@ mw_version = "GC/2.6"
 extra_cflags = ["-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc"]
 completed = true
 
+
 [[lib]]
 name = "runtime_ppceabi_h"
 mw_version = "GC/2.6"
@@ -923,6 +866,7 @@ completed = true
 # stw r0,4(rX); blr` link-clearing tail exists only once, in the unrelated
 # two-word memset helper at 0x8009A2C8. mwldeppc links a member as a unit, so
 # DSInitList's absence means the whole List.o member was dropped.
+
 [[lib]]
 name = "support"
 mw_version = "GC/1.2.5n"
@@ -1040,6 +984,7 @@ completed = true
 # `0x383` in DVDSeekAsyncPrio) are 0x10 lower in the dolsdk2001 copy, i.e. the
 # retail member is a shorter revision, so those four definitions were removed
 # from the source instead of being kept.
+
 [[lib]]
 name = "dvd"
 mw_version = "GC/1.2.5n"
@@ -1173,6 +1118,7 @@ completed = true
 # Keep the pristine object registered with the VI archive's GC/1.2.5n
 # settings, but do not assign it a DOL split range (the game never extracts
 # this unreferenced archive member).
+
 [[lib]]
 name = "vi"
 mw_version = "GC/1.2.5n"
@@ -1220,6 +1166,7 @@ completed = true
 # retained in the image. The corresponding small-data/BSS ranges are recorded
 # in splits.txt. The PAD release banner identifies the Sep 5 2002 SDK; build
 # it with the same GC/1.2.5n archive settings as the neighboring OS/AI members.
+
 [[lib]]
 name = "pad"
 mw_version = "GC/1.2.5n"
@@ -1241,6 +1188,7 @@ name = "ext/dolsdk2001/pad/Padclamp.c"
 extra_cflags = ["-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/os", "-i src/ext/dolsdk2001/include/libc"]
 completed = true
 
+
 [[lib]]
 name = "si"
 mw_version = "GC/1.2.5n"
@@ -1256,6 +1204,7 @@ name = "ext/dolsdk2001/si/SISamplingRate.c"
 extra_cflags = ["-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/os", "-i src/ext/dolsdk2001/include/libc"]
 completed = true
 
+
 [[lib]]
 name = "ai"
 mw_version = "GC/1.2.5n"
@@ -1266,6 +1215,7 @@ progress_category = "sdk"
 name = "ext/dolsdk2001/ai/ai.c"
 extra_cflags = ["-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/os", "-i src/ext/dolsdk2001/include/libc", "-i src/ext/dolsdk2001/gx"]
 completed = true
+
 
 [[lib]]
 name = "ar"
@@ -1296,6 +1246,7 @@ completed = true
 # __CARDWakeup and __CARDSyncCallback have no body anywhere in the image and
 # were dead-stripped by the original link; they are kept in the source marked
 # UNUSED.
+
 [[lib]]
 name = "card"
 mw_version = "GC/1.2.5n"
@@ -1534,6 +1485,7 @@ name = "ext/dolsdk2001/card/CARDStatEx.c"
 extra_cflags = ["-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/os", "-i src/ext/dolsdk2001/include/libc", "-i src/ext/dolsdk2001/card", "-i src/ext/dolsdk2001"]
 completed = true
 
+
 [[lib]]
 name = "db"
 mw_version = "GC/1.2.5n"
@@ -1562,6 +1514,7 @@ completed = true
 # DOCacheInitialized anywhere in the disassembly or symbols. So the whole
 # member is dead-stripped; every function stays in the source marked UNUSED,
 # like HTable.o/List.o, and the link strips it again.
+
 [[lib]]
 name = "fileCache"
 mw_version = "GC/1.2.5n"
@@ -1601,6 +1554,7 @@ completed = true
 # (DBPrintf, memcpy, DCFlushRange, ICFlashInvalidate, ICSync) all resolve
 # against already-integrated completed objects, so no symbols.txt entry is
 # needed for this unit.
+
 [[lib]]
 name = "dolformat"
 mw_version = "GC/1.2.5n"
@@ -1619,6 +1573,7 @@ completed = true
 # GXGetVtxDesc, GXGetVtxDescv, GXGetVtxAttrFmt and GXGetVtxAttrFmtv are never
 # called by the game, so the original link dead-stripped them and they are
 # marked UNUSED in the source.
+
 [[lib]]
 name = "gx"
 mw_version = "GC/1.2.5n"
@@ -2106,6 +2061,7 @@ completed = true
 # zero-length slot at 0x800CF708 shared by the other dropped members. The
 # library settings mirror the sibling dolsdk2001 archives (gx.a, support.a);
 # the compiler choice is checksum-neutral here because no byte of G2D.o links.
+
 [[lib]]
 name = "G2D"
 mw_version = "GC/1.2.5n"
@@ -2155,6 +2111,7 @@ completed = true
 # __OSCurrHeap, OSAllocFromHeap, OSFreeToHeap, OSPanic, GXInitTexObj,
 # GXInitTexObjCI, GXInitTexObjLOD, GXInitTlutObj) is either defined by an
 # already-linked unit or only reachable from the stripped bodies.
+
 [[lib]]
 name = "texPalette"
 mw_version = "GC/1.2.5n"
@@ -2204,6 +2161,7 @@ completed = true
 # __AXOutInit and the matching Quit functions) live in ax.a members that the
 # original link never pulled in, so they are reachable only from the stripped
 # bodies.
+
 [[lib]]
 name = "ax"
 mw_version = "GC/1.2.5n"
@@ -2685,6 +2643,7 @@ completed = true
 # The HIO member has no binary compiler fingerprint because it is absent from
 # the DOL. Use the established dolsdk2001 OS-library baseline (GC/1.2.5n and
 # its base flags), rather than inventing a game-specific optimization override.
+
 [[lib]]
 name = "hio"
 mw_version = "GC/1.2.5n"
@@ -2705,6 +2664,7 @@ completed = true
 # SDK text slot at 0x800CF708. Neither client has target text or client-specific
 # diagnostics; tty.c's channel labels (DISCONNECT/HOST_OPEN/TARGET_OPEN/etc.)
 # are absent from main.dol. Preserve the complete pristine SDK implementations.
+
 [[lib]]
 name = "mcc"
 mw_version = "GC/1.2.5n"
@@ -2732,6 +2692,7 @@ completed = true
 # this member is present in the retail link. Keep the pristine data definition
 # and account for the absent target data rather than fabricating or deleting
 # the SDK asset. Use the established dolsdk2001 release base compiler setup.
+
 [[lib]]
 name = "demo"
 mw_version = "GC/1.2.5n"
@@ -2818,6 +2779,7 @@ completed = true
 # with its archive-wide release recipe: compiler 1.2.5 and -O4,p -inline auto.
 # The project base preset already supplies those release options; do not add
 # neighboring game-specific overrides to this SDK archive member.
+
 [[lib]]
 name = "perf"
 mw_version = "GC/1.2.5"
@@ -2827,6 +2789,7 @@ progress_category = "sdk"
 name = "ext/dolsdk2001/perf/perfdraw.c"
 extra_cflags = ["-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/os", "-i src/ext/dolsdk2001/include/libc", "-i src/ext/dolsdk2001/gx", "-i src/ext/dolsdk2001/perf"]
 completed = true
+
 
 [[lib]]
 name = "axfx"
@@ -2992,6 +2955,7 @@ completed = true
 # "// UNUSED:" lines), each marked with the single "// UNUSED:" line; no
 # symbols.txt entries are added because nothing references the SYN exports,
 # so the linker strips the member again.
+
 [[lib]]
 name = "syn"
 mw_version = "GC/1.2.5n"
@@ -3488,6 +3452,7 @@ completed = true
 # their pristine form because nothing references them either, so the linker
 # strips them as well. No symbols.txt entries are added because nothing
 # references the SEQ exports, so the linker strips the member again.
+
 [[lib]]
 name = "seq"
 mw_version = "GC/1.2.5n"
@@ -3558,6 +3523,7 @@ completed = true
 # them either, so the linker strips them as well. No symbols.txt entries are
 # added because nothing references the MIX exports, so the linker strips the
 # member again.
+
 [[lib]]
 name = "mix"
 mw_version = "GC/1.2.5n"
@@ -3631,6 +3597,7 @@ completed = true
 # references them either, so the linker strips them as well. No symbols.txt
 # entries are added because nothing references the DTK exports, so the linker
 # strips the member again.
+
 [[lib]]
 name = "dtk"
 mw_version = "GC/1.2.5n"
@@ -3644,6 +3611,7 @@ completed = true
 
 # MusyX runtime DSP microcode import: the 2.0.0-default DSP payload is byte-identical
 # to the DOL at 0x8036A520-0x8036BF00; its exported length word is in .sdata.
+
 [[lib]]
 name = "runtime"
 mw_version = "GC/2.6"
@@ -4919,6 +4887,7 @@ completed = true
 # Compiler: GC/2.6, the MusyX archive default shared with the runtime.a members;
 # nothing in the unit is compiled for this target, so no emitted code and no
 # referenced data can distinguish further settings.
+
 [[lib]]
 name = "debugger"
 mw_version = "GC/2.6"
@@ -4990,6 +4959,7 @@ completed = true
 # debugger.a members; the archive's include tree (musyx headers and the
 # dolsdk2001 include tree plus its libc) and MUSY_TARGET_DOLPHIN with
 # MUSY_VERSION 1.5.3 follow the sibling MusyX members.
+
 [[lib]]
 name = "txwin"
 mw_version = "GC/2.6"
@@ -5001,6 +4971,7 @@ extra_cflags = ["-i src/ext/musyx_sdk/include", "-i src/ext/dolsdk2001/include",
 completed = true
 
 # THP movie audio decoder.
+
 [[lib]]
 name = "thp"
 mw_version = "GC/1.2.5n"
@@ -5019,6 +4990,7 @@ completed = true
 
 # SysDolphin base-library object ID table and entry pool.
 # SysDolphin base-library singly linked list nodes and their allocation pools.
+
 [[lib]]
 name = "hsdbase_gs"
 mw_version = "GC/2.6"
@@ -5085,6 +5057,7 @@ completed = true
 
 # MetroTRK, the target-resident debugger library. The retail DOL keeps its
 # Portable/mem_TRK.o member in the always-linked .init region.
+
 [[lib]]
 name = "metrotrk"
 mw_version = "GC/2.6"
