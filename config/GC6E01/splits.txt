@@ -488,9 +488,17 @@ ext/dolsdk2001/gx/GXPerf.c:
 	.text       start:0x800BD91C end:0x800BE348
 	.data       start:0x80313628 end:0x80313770
 
+ext/metrotrk/mainloop.c:
+	.text       start:0x800BE348 end:0x800BE440
+
 ext/metrotrk/nubevent.c:
 	.text       start:0x800BE440 end:0x800BE668
 	.bss        start:0x803FCDD8 end:0x803FCE00
+
+ext/metrotrk/nubinit.c:
+	.text       start:0x800BE668 end:0x800BE800
+	.rodata     start:0x8026F610 end:0x8026F640
+	.bss        start:0x803FCE00 end:0x803FCE08
 
 ext/metrotrk/msgbuf.c:
 	.text       start:0x800BE844 end:0x800BF080

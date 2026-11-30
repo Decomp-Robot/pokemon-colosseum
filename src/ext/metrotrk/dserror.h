@@ -4,6 +4,7 @@
 typedef enum DSError {
     kUARTError = -1,
     kNoError,
+    kInternalError,
     kEventQueueFull = 256,
     kNoMessageBuffersAvailable = 768,
     kMessageBufferFull,
