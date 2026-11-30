@@ -3,9 +3,33 @@
 
 #include <dolphin/os/OSUartExi.h>
 
+#include "dserror.h"
+#include "msgbuf.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
+
+DSError TRKDoConnect(TRKBuffer* buffer);
+DSError TRKDoDisconnect(TRKBuffer* buffer);
+DSError TRKDoReset(TRKBuffer* buffer);
+DSError TRKDoOverride(TRKBuffer* buffer);
+DSError TRKDoVersions(TRKBuffer* buffer);
+DSError TRKDoSupportMask(TRKBuffer* buffer);
+DSError TRKDoReadMemory(TRKBuffer* buffer);
+DSError TRKDoWriteMemory(TRKBuffer* buffer);
+DSError TRKDoReadRegisters(TRKBuffer* buffer);
+DSError TRKDoWriteRegisters(TRKBuffer* buffer);
+DSError TRKDoContinue(TRKBuffer* buffer);
+DSError TRKDoStep(TRKBuffer* buffer);
+DSError TRKDoStop(TRKBuffer* buffer);
+DSError TRKDoSetOption(TRKBuffer* buffer);
+
+UARTError TRKWriteUARTN(const void* data, u32 length);
+UARTError TRKReadUARTN(void* buffer, u32 length);
+int TRKInputPending(void);
+BOOL TRKGetConnected(void);
+void TRKSetConnected(BOOL connected);
 
 void InitializeProgramEndTrap(void);
 void TRK_board_display(char* text);

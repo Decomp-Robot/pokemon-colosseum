@@ -8,7 +8,8 @@ typedef enum DSError {
     kEventQueueFull = 256,
     kNoMessageBuffersAvailable = 768,
     kMessageBufferFull,
-    kMessageBufferEmpty
+    kMessageBufferEmpty,
+    kDispatchError = 1280
 } DSError;
 
 #endif

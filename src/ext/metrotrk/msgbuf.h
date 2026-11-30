@@ -25,6 +25,7 @@ typedef struct TRKBuffer {
 void TRKReleaseBuffer(MessageBufferID bufferID);
 TRKBuffer* TRKGetBuffer(MessageBufferID bufferID);
 DSError TRKGetFreeBuffer(MessageBufferID* bufferID, TRKBuffer** buffer);
+DSError TRKMessageSend(TRKBuffer* buffer);
 DSError TRKInitializeMessageBuffers(void);
 DSError TRKSetBufferPosition(TRKBuffer* buffer, u32 position);
 void TRKResetBuffer(TRKBuffer* buffer, int keepData);

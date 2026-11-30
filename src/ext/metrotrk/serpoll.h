@@ -4,6 +4,7 @@
 #include <dolphin/types.h>
 
 #include "dserror.h"
+#include "msgbuf.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -14,6 +15,8 @@ extern volatile u8* gTRKInputPendingPtr;
 DSError TRKInitializeSerialHandler(void);
 DSError TRKTerminateSerialHandler(void);
 void TRKGetInput(void);
+void TRKProcessInput(MessageBufferID bufferID);
+MessageBufferID TRKTestForPacket(void);
 
 #ifdef __cplusplus
 }
