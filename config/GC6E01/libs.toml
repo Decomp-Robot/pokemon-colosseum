@@ -5096,7 +5096,7 @@ name = "app_floor"
 mw_version = "GC/2.6"
 cflags_preset = "game"
 progress_category = "game"
-cflags_extra = ["-use_lmw_stmw on", "-O4,s"]
+cflags_extra = ["-use_lmw_stmw on", "-O4,s", "-str reuse,readonly"]
 [[lib.object]]
 name = "floorManager.c"
 completed = true
