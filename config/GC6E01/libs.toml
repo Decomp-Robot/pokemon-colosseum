@@ -5029,7 +5029,7 @@ extra_cflags = ["-lang=c++"]
 
 [[lib.object]]
 name = "menuWorldMapMX.c"
-completed = false
+completed = true
 
 [[lib.object]]
 name = "agbCommunication.c"

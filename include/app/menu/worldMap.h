@@ -46,7 +46,7 @@ extern float worldMapSelectionEffectPhase;
 extern WorldMapCommandOffset worldMapCommandOffsets[WORLD_MAP_COMMAND_OFFSET_COUNT];
 extern WorldMapSlotTable worldMapSlotValues;
 
-u32 runWorldMapSelection(void);
+u16 runWorldMapSelection(void);
 u16 setWorldMapFieldSelection(PocketFieldMode mode, s32 *resultOut, GamedataSaveBios *fieldData);
 u8 getWorldMapFieldMode(void);
 s32 takeWorldMapSlotValue(s32 id);

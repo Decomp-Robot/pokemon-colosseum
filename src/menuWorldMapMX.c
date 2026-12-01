@@ -53,15 +53,15 @@ static inline WorldMapFieldList *getFieldList(MenuWindow *window)
     return window->values[MENU_VALUE_SLOT_0].pointer;
 }
 
-u32 GetModelID__8WorldMapFl(u32 modelId)
+u16 GetModelID__8WorldMapFl(u32 modelId)
 {
-    u32 model = runWorldMapSelection();
+    u16 model = runWorldMapSelection();
 
     worldMapSelectionResult = model;
     return model;
 }
 
-u32 GetNpcID__8WorldMapFl(u32 fieldId, u32 npcId, Trainer *trainer)
+u16 GetNpcID__8WorldMapFl(u32 fieldId, u32 npcId, Trainer *trainer)
 {
     selectedFieldIndex = fieldId;
     selectedTrainer = trainer;
@@ -69,8 +69,6 @@ u32 GetNpcID__8WorldMapFl(u32 fieldId, u32 npcId, Trainer *trainer)
     worldMapNpcId = npcId;
     return runWorldMapSelection();
 }
-
-#pragma peephole off
 
 u16 setWorldMapFieldSelection(PocketFieldMode mode, s32 *resultOut, GamedataSaveBios *fieldData)
 {
