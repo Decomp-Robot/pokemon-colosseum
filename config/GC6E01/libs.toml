@@ -5039,12 +5039,6 @@ completed = true
 name = "floorRead.c"
 completed = true
 
-[[lib]]
-name = "app"
-mw_version = "GC/2.6"
-cflags_preset = "game"
-progress_category = "game"
-cflags_extra = ["-use_lmw_stmw on", "-str reuse,readonly"]
 [[lib.object]]
 name = "menuModel.c"
 completed = false
@@ -5055,6 +5049,12 @@ name = "menuWindow.c"
 completed = false
 extra_cflags = ["-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc"]
 
+[[lib]]
+name = "app"
+mw_version = "GC/2.6"
+cflags_preset = "game"
+progress_category = "game"
+cflags_extra = ["-use_lmw_stmw on", "-str reuse,readonly"]
 [[lib.object]]
 name = "menuOrreColosseum.c"
 completed = true
