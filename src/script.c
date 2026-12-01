@@ -7,8 +7,6 @@
 #include <stdio.h>
 #include <string.h>
 
-extern s32 scriptDefaultOperand;
-
 const char scriptStackOverflowMessage[] = "Stack overflow.\n";
 
 static inline void ScriptPushInt(ScriptState *self, s32 value);

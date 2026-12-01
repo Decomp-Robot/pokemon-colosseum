@@ -120,6 +120,7 @@ typedef struct ScriptState {
 } ScriptState;
 
 extern ScriptOpcode scriptOpcodeHandlers[SCRIPT_OPCODE_COUNT];
+extern s32 scriptDefaultOperand;
 
 typedef s32 (*ScriptStdFunctionPtr)();
 
