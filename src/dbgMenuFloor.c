@@ -174,7 +174,7 @@ static FloorWarpRecord dbgMenuFloorRoomTable[] = {
     { FLOOR_SELECT_START_DOWN, ROOM_M4_BOTTOM_1F }, /* M4_bottom_1F: down */
 };
 
-int dbgMenuFloorChange(int floorId)
+int dbgMenuFloorChange(enum FloorSelect floorId)
 {
     u32 entrance = ROOM_ENTRANCE_DEFAULT;
     int i;
