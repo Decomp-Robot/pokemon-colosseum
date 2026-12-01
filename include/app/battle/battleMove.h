@@ -1,7 +1,8 @@
 #ifndef APP_BATTLE_BATTLEMOVE_H
 #define APP_BATTLE_BATTLEMOVE_H
 
-#include "pokemon/types.h"
+#include "app/pokemon/battleDisk.h"
+#include "pokemon/battlePokemon.h"
 
 typedef struct BattleMoveContext BattleMoveContext;
 
@@ -63,20 +64,17 @@ typedef enum MoveAttribute {
 
 u32 moveGetAttribute(BattleMoveContext *context, u16 moveId, MoveAttribute attribute, u16 index);
 
-/*
- * Move values the battle modules share.  The adjusted type is the type a
- * move really has once battle effects have changed it; the match-up of that
- * type against the defender is reported as a TypeEffectiveness code.
- */
-u16 zz_move_get_adjusted_type(void *battle, u16 move, void *pokemon);
-s16 zz_80239500_(void *battle, u16 move);
-u16 zz_8023793C_(void *battle, void *defender, u16 moveType, s16 power);
+u16 battleMoveGetAdjustedType(BattleDiskFieldData *fieldData, u16 moveId, BattlePokemon *attacker);
+s16 battleMoveGetBasePower(BattleDiskFieldData *fieldData, u16 moveId);
+u16 battleMoveGetTypeEffectiveness(BattleDiskFieldData *fieldData, BattlePokemon *defender, u16 moveType, s16 power);
 
-/*
- * Checks whether the battle allows the attacker to use the move against the
- * defender.  It reports -1, 0 or 1, and the callers treat 0 as forbidden and
- * both other results as usable.
- */
-s32 zz_8025C264_(void *battle, void *attacker, u16 move, void *defender, s32 flags);
+typedef enum MoveUseResult {
+    MOVE_USE_SURE_HIT = -1,
+    MOVE_USE_BLOCKED,
+    MOVE_USE_ALLOWED,
+} MoveUseResult;
+
+MoveUseResult battleMoveCheckUse(BattleDiskFieldData *fieldData, BattlePokemon *attacker, u16 moveId,
+                                BattlePokemon *defender, s32 checkMode);
 
 #endif
