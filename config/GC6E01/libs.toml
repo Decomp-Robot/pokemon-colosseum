@@ -5028,6 +5028,10 @@ completed = true
 extra_cflags = ["-lang=c++"]
 
 [[lib.object]]
+name = "menuReliveHall.cpp"
+completed = true
+
+[[lib.object]]
 name = "menuWorldMapMX.c"
 completed = true
 

@@ -381,6 +381,7 @@ u8 menuWindowIsOpen(MenuWindowId windowId);
 int menuWindowOpenEx(MenuWindowId windowId, MenuWindowId parentId, int *selectionOut, u32 flags,
                      u8 waitForSelection, int valueCount, ...);
 void menuWindowSetPosition(MenuWindowId windowId, u16 posX, u16 posY);
+void menuWindowSetChanged(MenuWindow *window);
 s32 menuValueGet(MenuWindow *window, MenuValueIndex index);
 s32 getMenuEntryColor(MenuWindow *window, struct FloorCommandEntry *entry);
 void showMenuMessage(s32 x, s32 y, MenuWindow *window, u16 elementId, u32 flags);

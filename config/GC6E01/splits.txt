@@ -90,6 +90,9 @@ agbCommunication.c:
 floorRead.c:
 	.text       start:0x80053C84 end:0x80053E7C
 
+menuReliveHall.cpp:
+	.text       start:0x8006FE64 end:0x8006FEE4
+
 menuPdaMailList.c:
 	.text       start:0x80077B60 end:0x80077BD0
 
