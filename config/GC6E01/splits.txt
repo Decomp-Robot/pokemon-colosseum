@@ -526,6 +526,10 @@ ext/metrotrk/dispatch.c:
 	.rodata     start:0x8026F818 end:0x8026F858
 	.data       start:0x80313770 end:0x803137E0
 
+ext/metrotrk/mem_TRK.c:
+	.init       start:0x80003458 end:0x800034AC
+	.text       start:0x800C0DA8 end:0x800C0E60
+
 menuDataBios.c:
 	.text       start:0x800C456C end:0x800C459C
 
@@ -1183,9 +1187,6 @@ app/recovery/recoveryEvent.c:
 
 app/mail/mail.c:
 	.text       start:0x802569B4 end:0x80256BCC
-
-ext/metrotrk/mem_TRK.c:
-	.init       start:0x80003458 end:0x800034AC
 
 ext/metrotrk/dolphin_trk.c:
 	.init       start:0x800053E0 end:0x8000540C
