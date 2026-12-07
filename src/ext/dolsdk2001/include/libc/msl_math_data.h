@@ -3,5 +3,6 @@
 
 extern float quiet_nan[];
 extern float MinNormalFloat[];
+extern float __float_epsilon[];
 
 #endif

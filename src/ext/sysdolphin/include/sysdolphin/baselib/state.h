@@ -16,6 +16,7 @@ extern GXRenderModeObj RenderMode;
 void HSD_RenderStateClear(void);
 void HSD_RenderStateUpdate(void);
 void HSD_RenderStateFlush(void);
+void HSD_StateInvalidate(u32 mask);
 HSD_RenderPass HSD_RenderPassGet(void);
 
 #endif

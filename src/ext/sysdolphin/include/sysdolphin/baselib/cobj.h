@@ -122,6 +122,11 @@ HSD_CObj* HSD_CObjGetCurrent(void);
 void HSD_CObjSetParam(void* obj, s32 type, f32* value);
 void HSD_CObjUpdateViewMtx(HSD_CObj* cobj);
 MtxPtr HSD_CObjGetViewMtx(HSD_CObj* cobj);
+
+static inline MtxPtr HSD_CObjGetViewingMtxPtrDirect(HSD_CObj* cobj)
+{
+    return cobj->view_mtx;
+}
 MtxPtr HSD_CObjGetInvViewMtx(HSD_CObj* cobj);
 void HSD_CObjCopyViewMtx(HSD_CObj* cobj, MtxPtr dst);
 s32 HSD_CObjNormalizeVec(Vec* src, Vec* dst);

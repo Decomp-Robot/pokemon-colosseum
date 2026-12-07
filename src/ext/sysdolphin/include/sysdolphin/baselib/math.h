@@ -5,6 +5,7 @@
 #include <libc/msl_math_data.h>
 #include <math.h>
 
+#define HSD_EPSILON (*__float_epsilon)
 #define HSD_PI_F 3.14159265f
 #define HSD_PI 3.141592653589793
 #define HSD_DEG_TO_RAD_F (HSD_PI_F / 180.0f)
@@ -59,8 +60,14 @@ static inline f32 HSD_Sqrtf(f32 x)
 
 static inline f32 HSD_SqrtfBits(f32 x)
 {
-    if (x > 0.0f)
-        return HSD_SqrtfPositive(x);
+    if (x > 0.0f) {
+        f64 dx = (f64) x;
+        f64 guess = __frsqrte(dx);
+        guess = 0.5 * guess * (3.0 - guess * guess * dx);
+        guess = 0.5 * guess * (3.0 - guess * guess * dx);
+        guess = 0.5 * guess * (3.0 - guess * guess * dx);
+        return (f32) (dx * guess);
+    }
     if (x < 0.0)
         return quiet_nan[0];
     if (HSD_ClassifyFloat(x) == FP_NAN)

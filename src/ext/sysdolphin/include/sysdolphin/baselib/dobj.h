@@ -13,6 +13,7 @@ typedef struct _HSD_DObj HSD_DObj;
 typedef struct _HSD_DObjDesc HSD_DObjDesc;
 
 typedef enum _HSD_DObjRenderMode {
+    HSD_DOBJ_RENDERMODE_HIDDEN = 1,
     HSD_DOBJ_RENDERMODE_OPAQUE = 2,
     HSD_DOBJ_RENDERMODE_TEXEDGE = 4,
     HSD_DOBJ_RENDERMODE_XLU = 8
@@ -28,6 +29,8 @@ typedef struct _HSD_DObjInfo {
     s32 (*load)(HSD_DObj* dobj, HSD_DObjDesc* desc);
     HSD_AObjUpdateCallback anim;
 } HSD_DObjInfo;
+
+#define HSD_DOBJ_METHOD(dobj) ((HSD_DObjInfo*) (dobj)->parent.class_info)
 
 struct _HSD_DObj {
     HSD_Class parent;
