@@ -15,6 +15,7 @@
 #include <sysdolphin/baselib/mtx.h>
 #include <sysdolphin/baselib/object.h>
 #include <sysdolphin/baselib/state.h>
+#include <sysdolphin/baselib/video.h>
 #include <sysdolphin/baselib/wobj.h>
 
 void HSD_CObjInit(void)
@@ -817,7 +818,7 @@ static inline s32 setupNormalCamera(HSD_CObj* cobj)
 
 static inline s32 setupScaledCamera(HSD_CObj* cobj)
 {
-    GXRenderModeObj* rmode = &RenderMode;
+    GXRenderModeObj* rmode = &RenderMode.setting.config.rmode;
     f64 x_scale, y_scale;
     f32 top, bottom, left, right;
     f32 width, height;
@@ -930,7 +931,7 @@ void HSD_CObjUpdateViewMtx(HSD_CObj* cobj)
 
 s32 HSD_CObjSetupClippedScissor(HSD_CObj* cobj)
 {
-    GXRenderModeObj* rmode = &RenderMode;
+    GXRenderModeObj* rmode = &RenderMode.setting.config.rmode;
     f32 top, bottom, left, right;
     f32 width, height;
     f32 ratio;
@@ -989,7 +990,7 @@ s32 HSD_CObjSetupClippedScissor(HSD_CObj* cobj)
 
 s32 HSD_CObjSetupClippedViewport(HSD_CObj* cobj)
 {
-    GXRenderModeObj* rmode = &RenderMode;
+    GXRenderModeObj* rmode = &RenderMode.setting.config.rmode;
     f32 top, bottom, left, right;
     f32 width, height;
     f32 ratio;
