@@ -9,10 +9,11 @@
  */
 #include "pokemon/types.h"
 
+#include <sysdolphin/baselib/random.h>
+
 typedef unsigned long long u64;
 
 extern u32 zz_RNG(void);
-extern float zz_801ADC7C_(void);
 extern u64 OSGetTime(void);
 extern double fmod(double value, double divisor);
 
@@ -32,7 +33,7 @@ extern float sCosineTable[];
 
 float zz_800E0BE4_(void)
 {
-    return zz_801ADC7C_();
+    return HSD_RandF();
 }
 
 u32 GetDeckPokemonPtr__8menuOrreFUs(u32 count)

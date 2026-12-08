@@ -1056,6 +1056,11 @@ ext/sysdolphin/baselib/archive.c:
 	.text       start:0x80191ECC end:0x801920E4
 	.rodata     start:0x802744A8 end:0x802744F0
 
+ext/sysdolphin/baselib/bytecode.c:
+	.text       start:0x801920E4 end:0x80193748
+	.rodata     start:0x802744F0 end:0x80274590
+	.sdata2     start:0x8047D908 end:0x8047D950
+
 ext/sysdolphin/baselib/class.c:
 	.text       start:0x80193748 end:0x80193C24
 	.rodata     start:0x80274590 end:0x80274628
