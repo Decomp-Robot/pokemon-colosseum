@@ -123,7 +123,6 @@ extern void zz_801E118C_(void);
 extern void zz_801028B0_(void);
 extern void zz_800FBF10_(void);
 extern u32 zz_801906A0_(u32 id);
-extern s32 zz_800D37CC_(void);
 extern void zz_8008AC34_(u32 port);
 extern u8 zz_8008ABA0_(u32 port);
 extern u8 zz_800F7EF8_(u32 port);
@@ -463,7 +462,7 @@ void updateFrame(void)
     thread = getPlayClockThread();
     if (thread != NULL && lbl_80478DC8 == TRUE && zz_801906A0_(PLAY_CLOCK_HOLD_FLAG) == 0) {
         clock = zz_80135C10_(thread);
-        clock += (f32)GSgetElapsedFrames() / zz_800D37CC_();
+        clock += (f32)GSgetElapsedFrames() / GSgfxGetFrameRate();
         if (clock >= PLAY_CLOCK_MAX) {
             clock = PLAY_CLOCK_MAX;
         }

@@ -19,6 +19,7 @@ extern "C" {
 #endif
 
 unsigned long GSgetElapsedFrames(void);
+signed long GSgfxGetFrameRate(void);
 void GSgfxSetRequestMode(GSgfxRequestMode mode);
 void GSgfxSetPixelFormat(GSgfxPixelFormat format);
 void GSgfxGetScissor(unsigned short *left, unsigned short *top,

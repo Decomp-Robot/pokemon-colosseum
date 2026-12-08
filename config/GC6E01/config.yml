@@ -62,5 +62,9 @@ fill_gaps: true
 # metadata only; they do not claim the script records, change their bytes, or
 # suppress the genuine fixups elsewhere in the same records.
 block_relocations:
+  # lbl_8047B7B8 is the compiler's int-to-float conversion constant. menuPokemon.c
+  # defines it from source for the Pokemon menu unit, so the unrecovered menu code
+  # that shares it addresses the same word through r2 rather than by symbol.
+  - source: 0x8001A49C
   - source: 0x803784E0
   - source: 0x80378FF4
