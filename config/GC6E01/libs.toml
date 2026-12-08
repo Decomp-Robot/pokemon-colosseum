@@ -4960,11 +4960,15 @@ name = "menu"
 mw_version = "GC/2.6"
 cflags_preset = "game"
 progress_category = "game"
-cflags_extra = ["-use_lmw_stmw on", "-opt nopeephole", "-str reuse,readonly"]
+cflags_extra = ["-use_lmw_stmw on", "-opt nopeephole", "-str reuse,readonly", "-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/os", "-i src/ext/dolsdk2001/include/libc"]
 [[lib.object]]
 name = "main.c"
 completed = true
 extra_cflags = ["-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/os", "-i src/ext/dolsdk2001/include/libc"]
+
+[[lib.object]]
+name = "error.c"
+completed = true
 
 [[lib.object]]
 name = "dbgMenuFight.c"

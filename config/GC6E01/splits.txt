@@ -16,6 +16,13 @@ main.c:
 	.rodata     start:0x80266420 end:0x80266448
 	.sdata2     start:0x8047B6A0 end:0x8047B6B8
 
+error.c:
+	.text       start:0x800060F0 end:0x80006630
+	.rodata     start:0x80266448 end:0x80266678
+	.data       start:0x802E2888 end:0x802E28D0
+	.bss        start:0x8039E700 end:0x803A19C8
+	.sdata2     start:0x8047B6B8 end:0x8047B6C8
+
 dbgMenuFight.c:
 	.text       start:0x8000765C end:0x80007848
 	.sdata      start:0x80478830 end:0x80478838

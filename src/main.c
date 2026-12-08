@@ -17,6 +17,7 @@
 #include <dolphin/vi.h>
 #include <dolphin/mtx.h>
 #include <libc/string.h>
+#include "error.h"
 #include "app/pad/padInput.h"
 #include "GSAPI/GSdebug.h"
 #include "GSAPI/GSgfx/GSgfx.h"
@@ -57,7 +58,6 @@ extern u8 lbl_80478820[8];
 /* Block bounds table used by the periodic memory clear. */
 extern u32 lbl_802663A0[];
 
-extern void zz_80006250_(void);
 extern void zz_800E3568_(u32 arg0, void *start, void *end);
 extern void zz_800E3560_(u32 arg0);
 extern void zz_800DDF54_(u32 arg0, u32 arg1);
@@ -210,7 +210,7 @@ int main(int argc, char **argv)
     void *arenaEnd;
 
     memset(LOW_MEMORY_START, 0, LOW_MEMORY_SIZE);
-    zz_80006250_();
+    OSInitDebug();
     arenaLo = OSGetArenaLo();
     OSGetArenaHi();
     arenaEnd = (void *)((u8 *)arenaLo + GAME_HEAP_SIZE);
