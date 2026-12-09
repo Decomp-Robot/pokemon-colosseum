@@ -1159,6 +1159,17 @@ ext/sysdolphin/baselib/objalloc.c:
 	.sbss       start:0x8047B2E0 end:0x8047B2E8
 	.sdata2     start:0x8047DC98 end:0x8047DCA0
 
+ext/sysdolphin/baselib/object.c:
+	.text       start:0x801AA568 end:0x801AA5AC
+	.rodata     start:0x80274EC8 end:0x80274EE0
+	.data       start:0x8036CC00 end:0x8036CC40
+	.sdata2     start:0x8047DCA0 end:0x8047DCA8
+
+ext/sysdolphin/baselib/perf.c:
+	.text       start:0x801AA5AC end:0x801AA608
+	.data       start:0x8036CC40 end:0x8036CCD0
+	.sdata2     start:0x8047DCA8 end:0x8047DCB8
+
 ext/sysdolphin/baselib/video.c:
 	.text       start:0x801BF1F0 end:0x801C0270
 	.rodata     start:0x802756F8 end:0x80275780

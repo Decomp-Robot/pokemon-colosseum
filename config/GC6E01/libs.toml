@@ -4951,6 +4951,14 @@ name = "ext/sysdolphin/baselib/objalloc.c"
 extra_cflags = ["-opt level=1", "-rostr", "-i src/ext/sysdolphin/include", "-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc"]
 completed = true
 
+[[lib.object]]
+name = "ext/sysdolphin/baselib/object.c"
+completed = true
+
+[[lib.object]]
+name = "ext/sysdolphin/baselib/perf.c"
+completed = true
+
 # MetroTRK, the target-resident debugger library. The retail DOL keeps its
 # Portable/mem_TRK.o member in the always-linked .init region.
 
