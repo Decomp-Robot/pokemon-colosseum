@@ -4802,7 +4802,7 @@ completed = true
 name = "metrotrk"
 mw_version = "GC/2.6"
 cflags_preset = "base"
-cflags_extra = ["-use_lmw_stmw on", "-common off", "-inline auto"]
+cflags_extra = ["-use_lmw_stmw on", "-common off", "-inline auto", "-i src/ext/metrotrk", "-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc"]
 progress_category = "sdk"
 [[lib.object]]
 name = "ext/metrotrk/mem_TRK.c"
@@ -4846,6 +4846,9 @@ extra_cflags = ["-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/
 completed = true
 [[lib.object]]
 name = "ext/metrotrk/UDP_Stubs.c"
+completed = true
+[[lib.object]]
+name = "ext/metrotrk/CircleBuffer.c"
 completed = true
 
 [[lib]]
