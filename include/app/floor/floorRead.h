@@ -320,4 +320,17 @@ enum RoomEntrance {
 
 void warpToRoom(u32 roomId, u32 entrance);
 
+struct MenuWindow;
+struct FloorCommandEntry;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+int floorReadShowHeldItemName(struct MenuWindow *window, struct FloorCommandEntry *entry);
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif

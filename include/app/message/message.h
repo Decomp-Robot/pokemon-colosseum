@@ -131,6 +131,9 @@ typedef enum MessageWindowCloseMode {
     MESSAGE_WINDOW_CLOSE_WAIT,
 } MessageWindowCloseMode;
 
+static const s32 MESSAGE_TEXT_COLOR_WHITE =
+    (s32)((255u << 24) | (255u << 16) | (255u << 8) | 255u);
+
 #ifdef __cplusplus
 extern "C" {
 #endif

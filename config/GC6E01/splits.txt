@@ -98,7 +98,7 @@ agbCommunication.c:
 	.text       start:0x80053A60 end:0x80053C00
 
 floorRead.c:
-	.text       start:0x80053C84 end:0x80053E7C
+	.text       start:0x80053C00 end:0x80053E7C
 
 menuReliveHall.cpp:
 	.text       start:0x8006FE64 end:0x8006FEE4
