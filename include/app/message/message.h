@@ -22,6 +22,7 @@ typedef enum MessageId {
     MESSAGE_ID_THREE_DASHES = 11234,
     MESSAGE_ID_ITEM_CANNOT_USE = 16993,
     MESSAGE_ID_ITEM_CANNOT_GIVE = 16994,
+    MESSAGE_ID_BATTLE_AI_RULE_TRACE = 60516,
 } MessageId;
 
 /* Slots of the message variable block that message text substitutes. */
@@ -129,6 +130,8 @@ extern "C" {
 
 int displayMessage(int kind, int messageId, int arg1, int arg2);
 void closeMessageWindow(int wait);
+int menuMessageOpenWithId(u32 messageId, u8 wait, u8 setDisplayArgument);
+void menuMessageClose(u8 wait);
 s32 drawMessageWithVariables(s32 x, s32 y, s32 textX, s32 textY, s32 color, MessageId messageId);
 void setMessageVariable(MessageVariable variable, u32 value);
 s32 messageDrawRightAligned(s32 x, s32 y, s16 width, s16 height, u32 color,

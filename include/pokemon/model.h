@@ -1,8 +1,10 @@
 #ifndef POKEMON_MODEL_H
 #define POKEMON_MODEL_H
 
-#include "GSAPI/GSmodel/GSmodel.h"
+#include "pokemon/types.h"
 
+struct GSmodel;
+struct Pokemon;
 typedef struct PokemonModel PokemonModel;
 
 typedef enum PokemonWzxId {
@@ -243,8 +245,10 @@ extern "C" {
 void pokemonModelPoolInit(int capacity);
 void pokemonModelPoolTerm(void);
 PokemonModel *pokemonModelCreate(u16 modelId, u32 personality, u8 shiny);
+PokemonModel *pokemonModelCreateForPokemon(struct Pokemon *pokemon);
+void pokemonModelApplyRecordEffects(struct Pokemon *pokemon, PokemonModel *model);
 void pokemonModelDestroy(PokemonModel *pokemon);
-GSmodel *pokemonModelGetInstance(PokemonModel *pokemon);
+struct GSmodel *pokemonModelGetInstance(PokemonModel *pokemon);
 PokemonModelSize pokemonModelGetSize(PokemonModel *pokemon);
 void pokemonModelGetFramingParameters(u16 species, float *distanceScale, float *yawRadians);
 u8 pokemonModelLoadAnimation(PokemonModel *pokemon, u16 animation, u16 group, u8 variant);

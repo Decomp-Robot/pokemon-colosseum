@@ -23,7 +23,6 @@ extern void zz_8005DEE8_(void);
 extern void zz_801293FC_(int trainer, int value);
 extern void zz_801294C4_(int trainer, int value);
 extern void zz_battle_pokemon_init(Pokemon *pokemon);
-extern int zz_800096B4_(Pokemon *pokemon, int, int, int, int, int);
 extern void zz_80129F20_(int trainer, Pokemon *pokemon, int, int, int);
 
 Pokemon dbgPokemonWork;
@@ -66,7 +65,7 @@ int dbgMenuHeroPokemonAdd(void)
         zz_battle_pokemon_init(&dbgPokemonWork);
         dbgPokemonWorkInit = 0;
     }
-    if (zz_800096B4_(&dbgPokemonWork, 0, 0, 0, 0, 0) < 0) {
+    if (dbgMenuEditPokemon(&dbgPokemonWork, 0, 0, 0, 0, 0) < 0) {
         return DBG_MENU_CLOSE;
     }
     zz_80129F20_(HERO_TRAINER_INDEX, &dbgPokemonWork, 0, 4, 1);
@@ -84,7 +83,7 @@ static inline int selectPokemon(int slot)
     if (pokemon == 0) {
         return DBG_MENU_CLOSE;
     }
-    return zz_800096B4_(pokemon, 0, 0, 0, 0, 0);
+    return dbgMenuEditPokemon(pokemon, 0, 0, 0, 0, 0);
 }
 
 int dbgMenuHeroPokemonSelect5(void)

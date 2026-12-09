@@ -3,6 +3,7 @@
 
 #include "GSAPI/GScamera/GScamera.h"
 #include "GSAPI/GSlight/GSlight.h"
+#include "GSAPI/GSmodel/GSmodel.h"
 #include "GSAPI/GStexture/GStexture.h"
 #include "GSAPI/GSthread/GSthread.h"
 #include "pokemon/battlePokemon.h"

@@ -2,6 +2,23 @@ object: orig/GC6E01/sys/main.dol
 hash: 870e8b9693ca780782d80f22a6a4572d8ba9458f
 force_active:
   - dbgMenuFightFightPokemonSelectCallback
+  - dbgMenuCameraReset
+  - dbgMenuCameraToggleInfo
+  - dbgMenuCameraSetMode
+  - dbgMenuFightTestTrainerSecondLossMessage
+  - dbgMenuFightTestTrainerLossMessage
+  - dbgMenuFightTestTrainerWinMessage
+  - dbgMenuFightTestTrainerIntroMessage
+  - dbgMenuFightSelectDialogueTrainer
+  - dbgMenuFightForceTimeOut
+  - dbgMenuFightForceLoss
+  - dbgMenuFightForceWin
+  - dbgMenuFightEditPartyPokemon5
+  - dbgMenuFightEditPartyPokemon4
+  - dbgMenuFightEditPartyPokemon3
+  - dbgMenuFightEditPartyPokemon2
+  - dbgMenuFightEditPartyPokemon1
+  - dbgMenuFightEditPartyPokemon0
   - dbgMenuFightFightTrainerAiDataEdit
   - dbgMenuFightFightTrainerAiAddsubCombo
   - dbgMenuFightFightTrainerAiAddsubItem
@@ -11,6 +28,13 @@ force_active:
   - dbgMenuFightFightTrainerAiAddsubIrekaeDasu
   - dbgMenuFightFightTrainerAiAddsubIrekaeModosu
   - dbgMenuFightFightTrainerAiAddsubIrekae
+  - dbgMenuFightFightTrainerAiAddsubEditValue
+  - dbgMenuFightSelectTrainer1
+  - dbgMenuFightSelectTrainer0
+  - dbgMenuFightSelectEnemySide
+  - dbgMenuFightSelectPlayerSide
+  - dbgMenuFightWeatherMenuEnabled
+  - dbgMenuFightMoveEdit
   - dbgMenuHeroCreateItem
   - dbgMenuHeroIncCoupon
   - dbgMenuHeroIncMoney

@@ -118,7 +118,7 @@ void getPocketItemValue(u16 index, u32 *valueOut, BattleDiskPokemon **slotOut)
 
     if ((s32)selectedFieldIndex == POCKET_FIELD_MODE_BATTLE_DISK) {
         slot = getBattleDiskPokemon(fieldPokemonData, (u16)index);
-        value = getBattleDiskPokemonItem(slot);
+        value = (u32)battleDiskPokemonGetRecord(slot);
     } else {
         value = getTrainerValueAtIndex(selectedTrainer, TRAINER_VALUE_PARTY_POKEMON, (int)(u16)index);
         slot = 0;

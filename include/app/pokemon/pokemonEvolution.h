@@ -10,7 +10,6 @@ extern "C" {
 u8 pokemonEvolutionCheckAvailable(void *context);
 u8 pokemonEvolutionCheckSubject(void *context);
 u8 evolutionGetRefreshStatus(void);
-u16 evolutionGetRefreshRequest(void);
 
 #ifdef __cplusplus
 }

@@ -215,7 +215,7 @@ typedef enum BattlePokemonValue {
     BATTLE_POKEMON_VALUE_PARTY_WRAPPER_STATUS,
     BATTLE_POKEMON_VALUE_UNK206,
     BATTLE_POKEMON_VALUE_UNK207,
-    BATTLE_POKEMON_VALUE_UNK208,
+    BATTLE_POKEMON_VALUE_LEVEL_UP_PENDING,
     BATTLE_POKEMON_VALUE_UNK209,
     BATTLE_POKEMON_VALUE_UNK210,
     BATTLE_POKEMON_VALUE_UNK211,
@@ -245,7 +245,7 @@ typedef enum BattlePokemonValue {
     BATTLE_POKEMON_VALUE_ACCURACY_STAGE,
     BATTLE_POKEMON_VALUE_EVASION_STAGE,
     BATTLE_POKEMON_VALUE_UNK237,
-    BATTLE_POKEMON_VALUE_UNK238,
+    BATTLE_POKEMON_VALUE_MODEL,
     BATTLE_POKEMON_VALUE_GAME_VERSION,
     BATTLE_POKEMON_VALUE_GAME_GENERATION,
     BATTLE_POKEMON_VALUE_GAME_REGION,
@@ -322,7 +322,7 @@ typedef enum StatusDescriptor {
     STATUS_DESCRIPTOR_UNK17,
     STATUS_DESCRIPTOR_UNK18,
     STATUS_DESCRIPTOR_UNK19,
-    STATUS_DESCRIPTOR_UNK20,
+    STATUS_DESCRIPTOR_SUBSTITUTE,
     STATUS_DESCRIPTOR_UNK21,
     STATUS_DESCRIPTOR_UNK22,
     STATUS_DESCRIPTOR_UNK23,
@@ -390,13 +390,26 @@ typedef enum StatusDescriptor {
     STATUS_DESCRIPTOR_UNK85,
 } StatusDescriptor;
 
+typedef enum PokemonTypeSlot {
+    POKEMON_TYPE_SLOT_PRIMARY,
+    POKEMON_TYPE_SLOT_SECONDARY,
+    POKEMON_TYPE_SLOT_COUNT,
+} PokemonTypeSlot;
+
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 Pokemon *battlePokemonGetRecord(BattlePokemon *pokemon);
 s32 battlePokemonGetValue(void *data, u16 species, BattlePokemonValue value, u16 index);
+void battlePokemonSetValue(void *data, u16 species, BattlePokemonValue value, u16 index, s32 newValue);
 u8 battlePokemonHasStatus(BattlePokemon *pokemon, StatusDescriptor status);
+void battlePokemonClearStatus(BattlePokemon *pokemon, u16 status);
+u8 battlePokemonUsesLocalRecord(BattlePokemon *pokemon);
+u16 battlePokemonGetType(BattlePokemon *pokemon, u8 index);
+void battlePokemonSetType(BattlePokemon *pokemon, u8 index, u16 type);
+u16 battlePokemonGetAbility(BattlePokemon *pokemon);
+void battlePokemonSetAbility(BattlePokemon *pokemon, u16 ability);
 
 #ifdef __cplusplus
 }

@@ -19,7 +19,6 @@
 extern void zz_801C41C8_(int mode, float seconds);
 extern void zz_801C40F0_(int wait);
 extern void zz_80105FF8_(int msgId, int unused, int wait);
-extern void zz_80106080_(int wait);
 extern void zz_80105FB0_(int dummy);
 extern void zz_801067E8_(int msgId, int wait, int flag);
 extern void zz_8001D7E4_(void);
@@ -40,14 +39,14 @@ int dbgMenuMsgTest(int menuItem, int command)
         zz_801C40F0_(1);
         break;
     case 1:
-        zz_80106080_(1);
+        menuMessageClose(1);
         zz_80105FB0_(1);
         break;
     case 2:
         waitFrame();
         waitFrame();
         waitFrame();
-        zz_80106080_(0);
+        menuMessageClose(0);
         waitFrame();
         waitFrame();
         break;

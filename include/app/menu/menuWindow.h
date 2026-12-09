@@ -1,6 +1,7 @@
 #ifndef APP_MENU_MENUWINDOW_H
 #define APP_MENU_MENUWINDOW_H
 
+#include "app/menu/screenElement.h"
 #include "pokemon/types.h"
 
 typedef enum MenuWindowId {
@@ -10,7 +11,7 @@ typedef enum MenuWindowId {
     MENU_WINDOW_UNKNOWN_3,
     MENU_WINDOW_UNKNOWN_4,
     MENU_WINDOW_UNKNOWN_5,
-    MENU_WINDOW_UNKNOWN_6,
+    MENU_WINDOW_CAMERA_INFO,
     MENU_WINDOW_UNKNOWN_7,
     MENU_WINDOW_DEBUG_GSGFX,
     MENU_WINDOW_UNKNOWN_9,
@@ -72,7 +73,7 @@ typedef enum MenuWindowId {
     MENU_WINDOW_UNKNOWN_65,
     MENU_WINDOW_UNKNOWN_66,
     MENU_WINDOW_UNKNOWN_67,
-    MENU_WINDOW_UNKNOWN_68,
+    MENU_WINDOW_YES_NO,
     MENU_WINDOW_UNKNOWN_69,
     MENU_WINDOW_UNKNOWN_70,
     MENU_WINDOW_UNKNOWN_71,
@@ -209,7 +210,7 @@ typedef enum MenuWindowId {
     MENU_WINDOW_UNKNOWN_202,
     MENU_WINDOW_UNKNOWN_203,
     MENU_WINDOW_UNKNOWN_204,
-    MENU_WINDOW_UNKNOWN_205,
+    MENU_WINDOW_BATTLE_SETUP,
     MENU_WINDOW_UNKNOWN_206,
     MENU_WINDOW_UNKNOWN_207,
     MENU_WINDOW_UNKNOWN_208,
@@ -277,6 +278,16 @@ typedef enum MenuWindowId {
     MENU_WINDOW_UNKNOWN_270,
     MENU_WINDOW_UNKNOWN_271,
 } MenuWindowId;
+
+typedef enum MenuWindowSelection {
+    MENU_WINDOW_SELECTION_CLOSE = -2,
+    MENU_WINDOW_SELECTION_CANCEL,
+} MenuWindowSelection;
+
+typedef enum MenuYesNoChoice {
+    MENU_YES_NO_YES,
+    MENU_YES_NO_NO,
+} MenuYesNoChoice;
 
 typedef enum MenuWindowCloseMode {
     MENU_WINDOW_CLOSE_ALL = 0,
@@ -382,6 +393,7 @@ int menuWindowOpenEx(MenuWindowId windowId, MenuWindowId parentId, int *selectio
                      u8 waitForSelection, int valueCount, ...);
 void menuWindowSetPosition(MenuWindowId windowId, u16 posX, u16 posY);
 void menuWindowSetChanged(MenuWindow *window);
+ScreenElementId menuWindowGetSelectedElementId(MenuWindowId windowId);
 s32 menuValueGet(MenuWindow *window, MenuValueIndex index);
 s32 getMenuEntryColor(MenuWindow *window, struct FloorCommandEntry *entry);
 void showMenuMessage(s32 x, s32 y, MenuWindow *window, u16 elementId, u32 flags);
