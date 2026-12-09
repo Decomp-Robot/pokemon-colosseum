@@ -19,7 +19,7 @@ typedef enum MenuWindowId {
     MENU_WINDOW_UNKNOWN_11,
     MENU_WINDOW_DEBUG_PEOPLE,
     MENU_WINDOW_UNKNOWN_13,
-    MENU_WINDOW_UNKNOWN_14,
+    MENU_WINDOW_DEBUG_FIGHT_OPTIONS,
     MENU_WINDOW_UNKNOWN_15,
     MENU_WINDOW_UNKNOWN_16,
     MENU_WINDOW_UNKNOWN_17,
@@ -284,6 +284,12 @@ typedef enum MenuWindowSelection {
     MENU_WINDOW_SELECTION_CANCEL,
 } MenuWindowSelection;
 
+typedef enum MenuSelectKind {
+    MENU_SELECT_FRAMED_YES_NO,
+    MENU_SELECT_COMPACT_YES_NO,
+    MENU_SELECT_DEFAULT_YES_NO = 127,
+} MenuSelectKind;
+
 typedef enum MenuYesNoChoice {
     MENU_YES_NO_YES,
     MENU_YES_NO_NO,
@@ -386,6 +392,7 @@ int menuCloseSync(MenuWindowId windowId, u8 waitUntilClosed);
 void menuWindowReleaseForFloorTransition(void);
 void menuWindowReleaseForModeCleanup(int unused);
 int menuWindowOpen(MenuWindowId windowId, u8 waitForSelection);
+s8 menuWindowOpenSelect(u8 kind, s16 x, s16 y, int initialSelection);
 int menuWindowClose(MenuWindowId windowId, MenuWindowCloseMode closeMode, u8 waitUntilClosed);
 void menuWindowCloseSingle(MenuWindowId windowId);
 u8 menuWindowIsOpen(MenuWindowId windowId);

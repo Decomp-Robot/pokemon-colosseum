@@ -1,9 +1,11 @@
+#include "GSAPI/GSthread/GSthread.h"
 #include "app/battle/battleAi.h"
 #include "app/battle/battleData.h"
 #include "app/battle/battleDisplay.h"
 #include "app/battle/battleInfo.h"
 #include "app/battle/battleMove.h"
 #include "app/floor/floorCamera.h"
+#include "app/floor/floorStack.h"
 #include "app/menu/dbgMenu.h"
 #include "app/menu/menuPokemon.h"
 #include "app/menu/menuWindow.h"
@@ -17,6 +19,24 @@
 #include "pokemon/battlePokemon.h"
 #include "pokemon/model.h"
 #include "pokemon/types.h"
+#include <dolphin/pad.h>
+
+extern u16 dbgFightDialogueTrainerId;
+extern u16 dbgFightAiValueId;
+extern BattleTrainerList *dbgFightTrainerList;
+extern BattleDiskFieldData *dbgFightTrainer;
+extern BattleDiskPokemon *dbgFightPartyPokemon;
+extern u8 dbgFightWaitStepFlag;
+extern u8 dbgFightTrainerAiLastValueReviseFlag;
+extern u8 dbgFightSoubikoukaItemFlag;
+extern u16 dbgFightYubiwohuruWazaDataId;
+extern u8 dbgFightPokeStMenuOpenFlag;
+extern u8 dbgFightPokeStMenuOpenFlagSub;
+extern u8 dbgFightSoubikoukaEffectFlag;
+
+char *_dbgMenuFightGetWazaDataIdSub(u32 index);
+char *dbgMenuFightGetTypeName(u32 index);
+char *_dbgMenuFightGetFightDeckDataIdSub(u32 index);
 
 static const u16 CAMERA_INFO_X = 20;
 static const u16 CAMERA_INFO_Y = 260;
@@ -24,8 +44,20 @@ static const u32 FIGHT_PAD_PORT = 1;
 static const int TRAINER_AI_ADDSUB_LIMIT = 200;
 
 static const int FIGHT_MOVE_SELECTION_COUNT = MOVE_ID_PSYCHO_BOOST + 1;
+static const u32 FIGHT_BATTLE_THREAD_STACK_SIZE = 16384;
+
+static const u8 FIGHT_WAIT_RATE_INDEX_MIN = 1;
+static const u8 FIGHT_WAIT_RATE_INDEX_MAX = 9;
+static const u16 FIGHT_RATE_INPUT_X = 50;
+static const u16 FIGHT_RATE_INPUT_Y = 50;
+static const s16 FIGHT_SELECT_KEEP_POSITION = -1;
 
 static const int POKEMON_SELECTION_CANCELLED = -1;
+
+u8 dbgFightRateIndex = 5;
+u16 dbgFightMoveId = 1;
+u16 dbgFightDeckDataId = 1;
+u8 dbgFightYubiwohuruWazaFlag = 1;
 
 u16 dbgFightPokemonSelectIndex = 1;
 
@@ -111,7 +143,7 @@ int dbgMenuFightTestTrainerIntroMessage(void)
     return 1;
 }
 
-static inline int selectFightTableEntry(u16 initial, char *(*getName)(u16 index), u32 *const *selectionCount)
+static inline int selectFightTableEntry(u16 initial, char *(*getName)(u32 index), u32 *const *selectionCount)
 {
     int selection;
 
@@ -125,7 +157,7 @@ static inline int selectFightTableEntry(u16 initial, char *(*getName)(u16 index)
     return selection;
 }
 
-static inline int selectFightOption(u16 initial, char *(*getName)(u16 index), u32 selectionCount)
+static inline int selectFightOption(u16 initial, char *(*getName)(u32 index), u32 selectionCount)
 {
     int selection;
 
@@ -643,4 +675,492 @@ int dbgMenuFightMoveEdit(void)
         dbgFightMoveId = value;
         dbgMenuFightEditMove(value);
     }
+}
+
+int dbgMenuFightEditBattleOptions(void)
+{
+    int savedHiddenFlag;
+    u8 savedPokeStFlagSub;
+    u8 savedSoubikoukaEffectFlag;
+    u8 savedSoubikoukaItemFlag;
+    u16 savedYubiwohuruWazaId;
+    u8 savedYubiwohuruFlag;
+    u8 savedRateIndex;
+    u8 savedPokeStFlag;
+    u8 savedStepFlag;
+    u8 savedReviseFlag;
+
+    savedRateIndex = dbgFightRateIndex;
+    savedReviseFlag = dbgFightTrainerAiLastValueReviseFlag;
+    savedStepFlag = dbgFightWaitStepFlag;
+    savedPokeStFlag = dbgFightPokeStMenuOpenFlag;
+    savedPokeStFlagSub = dbgFightPokeStMenuOpenFlagSub;
+    savedHiddenFlag = battleHiddenFlagGet();
+    savedSoubikoukaEffectFlag = dbgFightSoubikoukaEffectFlag;
+    savedSoubikoukaItemFlag = dbgFightSoubikoukaItemFlag;
+    savedYubiwohuruWazaId = dbgFightYubiwohuruWazaDataId;
+    savedYubiwohuruFlag = dbgFightYubiwohuruWazaFlag;
+
+    while (1) {
+        int selection = menuWindowOpenEx(MENU_WINDOW_DEBUG_FIGHT_OPTIONS, MENU_WINDOW_NONE, 0, 0, 1, 0, 0);
+
+        if (selection == MENU_WINDOW_SELECTION_CANCEL) {
+            menuWindowClose(MENU_WINDOW_DEBUG_FIGHT_OPTIONS, MENU_WINDOW_CLOSE_ALL, MENU_WINDOW_WAIT_FOR_CLOSE);
+            if (savedRateIndex < FIGHT_WAIT_RATE_INDEX_MIN) {
+                savedRateIndex = FIGHT_WAIT_RATE_INDEX_MIN;
+            }
+            if (savedRateIndex > FIGHT_WAIT_RATE_INDEX_MAX) {
+                savedRateIndex = FIGHT_WAIT_RATE_INDEX_MAX;
+            }
+            dbgFightRateIndex = savedRateIndex;
+            dbgFightTrainerAiLastValueReviseFlag = savedReviseFlag;
+            dbgFightWaitStepFlag = savedStepFlag;
+            dbgFightPokeStMenuOpenFlag = savedPokeStFlag;
+            dbgFightPokeStMenuOpenFlagSub = savedPokeStFlagSub;
+            battleHiddenFlagSet(savedHiddenFlag);
+            dbgFightSoubikoukaEffectFlag = savedSoubikoukaEffectFlag;
+            dbgFightSoubikoukaItemFlag = savedSoubikoukaItemFlag;
+            dbgFightYubiwohuruWazaDataId = savedYubiwohuruWazaId;
+            dbgFightYubiwohuruWazaFlag = savedYubiwohuruFlag;
+            return -1;
+        }
+        if (selection == MENU_WINDOW_SELECTION_CLOSE) {
+            if (menuWindowOpen(MENU_WINDOW_YES_NO, 1) != MENU_YES_NO_YES) {
+                menuWindowClose(MENU_WINDOW_YES_NO, MENU_WINDOW_CLOSE_ALL, MENU_WINDOW_WAIT_FOR_CLOSE);
+                continue;
+            }
+            menuWindowClose(MENU_WINDOW_YES_NO, MENU_WINDOW_CLOSE_ALL, MENU_WINDOW_WAIT_FOR_CLOSE);
+            break;
+        }
+        if (selection == SCREEN_ELEMENT_BATTLE_OPTIONS_ADDITIONAL_EFFECT_99_PERCENT) {
+            s8 result = menuWindowOpenSelect(MENU_SELECT_DEFAULT_YES_NO, FIGHT_SELECT_KEEP_POSITION,
+                                            FIGHT_SELECT_KEEP_POSITION, dbgFightTrainerAiLastValueReviseFlag == 0);
+            if (result == MENU_YES_NO_YES) {
+                dbgFightTrainerAiLastValueReviseFlag = 1;
+            } else if (result == MENU_YES_NO_NO) {
+                dbgFightTrainerAiLastValueReviseFlag = 0;
+            }
+        } else if (selection == SCREEN_ELEMENT_BATTLE_OPTIONS_MESSAGE_WAIT_SPEED) {
+            int value;
+
+            if (menuInputNumberEx(dbgFightRateIndex, &value, MENU_NUMBER_UNSIGNED_DECIMAL,
+                                  FIGHT_RATE_INPUT_X, FIGHT_RATE_INPUT_Y, 0) == 0) {
+                menuPokemonSelectClose();
+            } else {
+                u8 newRate = value;
+
+                if (newRate < FIGHT_WAIT_RATE_INDEX_MIN) {
+                    newRate = FIGHT_WAIT_RATE_INDEX_MIN;
+                }
+                if (newRate > FIGHT_WAIT_RATE_INDEX_MAX) {
+                    newRate = FIGHT_WAIT_RATE_INDEX_MAX;
+                }
+                dbgFightRateIndex = newRate;
+                menuPokemonSelectClose();
+            }
+        } else if (selection == SCREEN_ELEMENT_BATTLE_OPTIONS_WAIT_FOR_KEY) {
+            s8 result = menuWindowOpenSelect(MENU_SELECT_DEFAULT_YES_NO, FIGHT_SELECT_KEEP_POSITION,
+                                            FIGHT_SELECT_KEEP_POSITION, dbgFightWaitStepFlag == 0);
+            if (result == MENU_YES_NO_YES) {
+                dbgFightWaitStepFlag = 1;
+            } else if (result == MENU_YES_NO_NO) {
+                dbgFightWaitStepFlag = 0;
+            }
+        } else if (selection == SCREEN_ELEMENT_BATTLE_OPTIONS_EFFECTS) {
+            u8 hiddenFlag = battleHiddenFlagGet();
+            s8 result = menuWindowOpenSelect(MENU_SELECT_DEFAULT_YES_NO, FIGHT_SELECT_KEEP_POSITION,
+                                            FIGHT_SELECT_KEEP_POSITION, hiddenFlag == 0);
+            if (result == MENU_YES_NO_YES) {
+                battleHiddenFlagSet(1);
+            } else if (result == MENU_YES_NO_NO) {
+                battleHiddenFlagSet(0);
+            }
+        } else if (selection == SCREEN_ELEMENT_BATTLE_OPTIONS_CONTROL_ALL_TRAINERS) {
+            s8 result = menuWindowOpenSelect(MENU_SELECT_DEFAULT_YES_NO, FIGHT_SELECT_KEEP_POSITION,
+                                            FIGHT_SELECT_KEEP_POSITION, dbgFightPokeStMenuOpenFlag == 0);
+            if (result == MENU_YES_NO_YES) {
+                dbgFightPokeStMenuOpenFlag = 1;
+            } else if (result == MENU_YES_NO_NO) {
+                dbgFightPokeStMenuOpenFlag = 0;
+            }
+        } else if (selection == SCREEN_ELEMENT_BATTLE_OPTIONS_DEBUG_MENU) {
+            s8 result = menuWindowOpenSelect(MENU_SELECT_DEFAULT_YES_NO, FIGHT_SELECT_KEEP_POSITION,
+                                            FIGHT_SELECT_KEEP_POSITION, dbgFightPokeStMenuOpenFlagSub == 0);
+            if (result == MENU_YES_NO_YES) {
+                dbgFightPokeStMenuOpenFlagSub = 1;
+            } else if (result == MENU_YES_NO_NO) {
+                dbgFightPokeStMenuOpenFlagSub = 0;
+            }
+        } else if (selection == SCREEN_ELEMENT_BATTLE_OPTIONS_SHOW_AI_FLOW) {
+            s8 result = menuWindowOpenSelect(MENU_SELECT_DEFAULT_YES_NO, FIGHT_SELECT_KEEP_POSITION,
+                                            FIGHT_SELECT_KEEP_POSITION, dbgFightSoubikoukaEffectFlag == 0);
+            if (result == MENU_YES_NO_YES) {
+                dbgFightSoubikoukaEffectFlag = 1;
+            } else if (result == MENU_YES_NO_NO) {
+                dbgFightSoubikoukaEffectFlag = 0;
+            }
+        } else if (selection == SCREEN_ELEMENT_BATTLE_OPTIONS_HELD_ITEM_EFFECT_99_PERCENT) {
+            s8 result = menuWindowOpenSelect(MENU_SELECT_DEFAULT_YES_NO, FIGHT_SELECT_KEEP_POSITION,
+                                            FIGHT_SELECT_KEEP_POSITION, dbgFightSoubikoukaItemFlag == 0);
+            if (result == MENU_YES_NO_YES) {
+                dbgFightSoubikoukaItemFlag = 1;
+            } else if (result == MENU_YES_NO_NO) {
+                dbgFightSoubikoukaItemFlag = 0;
+            }
+        } else if (selection == SCREEN_ELEMENT_BATTLE_OPTIONS_METRONOME_MOVE) {
+            if (dbgTriggerIsEnabled() != 0) {
+                int wazaId = dbgFightYubiwohuruWazaDataId;
+
+                while (1) {
+                    wazaId = selectFightOption(wazaId, dbgMenuFightGetMoveName, FIGHT_MOVE_SELECTION_COUNT);
+                    if (wazaId < 0) {
+                        break;
+                    }
+                    if (wazaIsSelectable((u16)wazaId) != 1) {
+                        continue;
+                    }
+                    dbgFightYubiwohuruWazaDataId = wazaId;
+                    break;
+                }
+            }
+        } else if (selection == SCREEN_ELEMENT_BATTLE_OPTIONS_AI_VARIANCE) {
+            s8 result = menuWindowOpenSelect(MENU_SELECT_DEFAULT_YES_NO, FIGHT_SELECT_KEEP_POSITION,
+                                            FIGHT_SELECT_KEEP_POSITION, dbgFightYubiwohuruWazaFlag == 0);
+            if (result == MENU_YES_NO_YES) {
+                dbgFightYubiwohuruWazaFlag = 1;
+            } else if (result == MENU_YES_NO_NO) {
+                dbgFightYubiwohuruWazaFlag = 0;
+            }
+        }
+    }
+    menuWindowClose(MENU_WINDOW_DEBUG_FIGHT_OPTIONS, MENU_WINDOW_CLOSE_ALL, MENU_WINDOW_WAIT_FOR_CLOSE);
+    return 1;
+}
+
+int dbgMenuFightBattleOptionsEnabled(void)
+{
+    if (dbgTriggerIsEnabled() == 0) {
+        return -1;
+    }
+    return 1;
+}
+
+int dbgMenuFightStartBattleEnabled(void)
+{
+    if (dbgTriggerIsEnabled() == 0) {
+        return -1;
+    }
+    return 1;
+}
+
+int dbgMenuFightSelectDeckStartBattle(void)
+{
+    while (1) {
+        int result = selectFightTableEntry(dbgFightDeckDataId, _dbgMenuFightGetFightDeckDataIdSub,
+                                           &battleInfoCount);
+
+        if (result < 0) {
+            break;
+        }
+        dbgFightDeckDataId = result;
+        if (dbgFightDeckDataId == 0) {
+            continue;
+        }
+        if (dbgMenuFightEditBattleSetup(dbgFightDeckDataId) < 0) {
+            continue;
+        }
+        if (dbgTriggerIsEnabled() != 0) {
+            break;
+        }
+        {
+            u16 deckDataId = dbgFightDeckDataId;
+            GSthread *thread = GSthreadCreate(1, floorStackGetThreadGroupID(), FIGHT_BATTLE_THREAD_STACK_SIZE, 1, 1,
+                                              (GSthreadEntry)battleStartWithInfoId);
+
+            if (thread != 0) {
+                GSthreadSetArgs(thread, 1, deckDataId);
+            }
+        }
+        return 0;
+    }
+
+    return -1;
+}
+
+int dbgMenuFightMain(void)
+{
+    return 1;
+}
+
+u16 dbgMenuFightSetYubiwohuruWazaDataId(void)
+{
+    return dbgFightYubiwohuruWazaDataId;
+}
+
+u8 dbgMenuFightSetSoubikoukaFlag(void)
+{
+    return dbgFightSoubikoukaItemFlag;
+}
+
+u8 dbgMenuFightGetYubiwohuruWazaDataId(void)
+{
+    return dbgFightYubiwohuruWazaFlag;
+}
+
+u8 dbgMenuFightGetSoubikoukaFlag(void)
+{
+    return dbgFightSoubikoukaEffectFlag;
+}
+
+u8 dbgMenuFightSetFightPokeStMenuOpenFlag(void)
+{
+    return dbgFightPokeStMenuOpenFlagSub;
+}
+
+u8 dbgMenuFightGetFightPokeStMenuOpenFlag(void)
+{
+    return dbgFightPokeStMenuOpenFlag;
+}
+
+u8 dbgMenuFightSetFightTrainerAiLastValueReviseFlag(void)
+{
+    return dbgFightTrainerAiLastValueReviseFlag;
+}
+
+int dbgMenuFightAdjustWaitFrames(int frames)
+{
+    u8 rateIndex = dbgFightRateIndex;
+    u8 rates[] = {0, 10, 25, 50, 75, 100, 125, 150, 175, 200};
+    int result = frames;
+
+    if (menuMessageWindowIsOpen() == 1) {
+        result = (u32)(frames * rates[rateIndex]) / 100;
+        if (dbgFightWaitStepFlag == 1) {
+            result = 0;
+            while (1) {
+                if ((padGetButtons(FIGHT_PAD_PORT) & padGetButtonChanges(FIGHT_PAD_PORT)) & PAD_BUTTON_A) {
+                    break;
+                }
+                waitFrame();
+            }
+        }
+    }
+    return result;
+}
+
+char *_dbgMenuFightGetFightTrainerAiAddsubValueDataIdSub(u32 index)
+{
+    u32 actionNameId;
+    u32 stageNameId;
+    u32 conditionId;
+    u32 value;
+
+    if (index >= *trainerAiValueCount) {
+        actionNameId = MESSAGE_ID_FULLWIDTH_HYPHEN;
+        stageNameId = MESSAGE_ID_FULLWIDTH_HYPHEN;
+        conditionId = MESSAGE_ID_FULLWIDTH_HYPHEN;
+        value = 0;
+    } else {
+        actionNameId = battleDiskGetValue(0, index, BATTLE_DISK_VALUE_AI_ADD_SUB_ACTION_MESSAGE_ID, 0);
+        stageNameId = battleDiskGetValue(0, index, BATTLE_DISK_VALUE_AI_ADD_SUB_STAGE_MESSAGE_ID, 0);
+        conditionId = battleDiskGetValue(0, index, BATTLE_DISK_VALUE_AI_ADD_SUB_CONDITION_MESSAGE_ID, 0);
+        value = battleDiskGetValue(0, index, BATTLE_DISK_VALUE_AI_ADD_SUB_VALUE, 0);
+    }
+    if (conditionId == 0) {
+        conditionId = MESSAGE_ID_FULLWIDTH_HYPHEN;
+    }
+    if (actionNameId == 0) {
+        actionNameId = MESSAGE_ID_FULLWIDTH_HYPHEN;
+    }
+    if (stageNameId == 0) {
+        stageNameId = MESSAGE_ID_FULLWIDTH_HYPHEN;
+    }
+    setMessageVariable(MESSAGE_VARIABLE_UNK_13, (u32)getMessageString(actionNameId));
+    setMessageVariable(MESSAGE_VARIABLE_UNK_14, (u32)getMessageString(stageNameId));
+    setMessageVariable(MESSAGE_VARIABLE_UNK_77, (u32)getMessageString(conditionId));
+    setMessageVariable(MESSAGE_VARIABLE_UNK_47, value);
+    return getMessageString(MESSAGE_ID_BATTLE_AI_ADDSUB_VALUE_TEMPLATE);
+}
+
+char *dbgMenuFightGetPokemonName(u32 index)
+{
+    if (index == 0) {
+        return getMessageString(MESSAGE_ID_FULLWIDTH_HYPHEN);
+    }
+    if (index >= *pokemonSelectionCountPtr) {
+        return getMessageString(MESSAGE_ID_FULLWIDTH_HYPHEN);
+    }
+    return getMessageString(battleDiskGetValue(0, index, BATTLE_DISK_VALUE_POKEMON_SELECTION_NAME_MESSAGE_ID, 0));
+}
+
+char *dbgMenuFightGetMoveName(u32 index)
+{
+    if (index == 0) {
+        return getMessageString(MESSAGE_ID_FULLWIDTH_HYPHEN);
+    }
+    if (index >= FIGHT_MOVE_SELECTION_COUNT) {
+        return getMessageString(MESSAGE_ID_FULLWIDTH_HYPHEN);
+    }
+    return getMessageString(moveGetAttribute(0, index, MOVE_ATTRIBUTE_NAME_MESSAGE, 0));
+}
+
+int dbgMenuFightGetWazaDataId(u8 index)
+{
+    int selection;
+
+    if (menuPokemonSelect(index, &selection, _dbgMenuFightGetWazaDataIdSub) == 0) {
+        return -1;
+    }
+    if ((u32)selection > MOVE_CATEGORY_NON_BATTLE) {
+        selection = MOVE_CATEGORY_NON_BATTLE;
+    }
+    menuPokemonSelectClose();
+    return selection;
+}
+
+char *_dbgMenuFightGetWazaDataIdSub(u32 index)
+{
+    if (index == MOVE_CATEGORY_NONE) {
+        return getMessageString(MESSAGE_ID_FULLWIDTH_HYPHEN);
+    }
+    if (index > MOVE_CATEGORY_NON_BATTLE) {
+        return getMessageString(MESSAGE_ID_FULLWIDTH_HYPHEN);
+    }
+    return getMessageString(wazaDataGetNameId((u8)index));
+}
+
+int dbgMenuFightSelectType(u16 typeId)
+{
+    int selection;
+
+    if (menuPokemonSelect(typeId, &selection, dbgMenuFightGetTypeName) == 0) {
+        return -1;
+    }
+    if (selection >= gTypeInfo.count) {
+        selection = gTypeInfo.count - 1;
+    }
+    menuPokemonSelectClose();
+    return selection;
+}
+
+char *dbgMenuFightGetTypeName(u32 index)
+{
+    if (index == TYPE_UNKNOWN) {
+        return getMessageString(MESSAGE_ID_FULLWIDTH_HYPHEN);
+    }
+    if (index >= gTypeInfo.count) {
+        return getMessageString(MESSAGE_ID_FULLWIDTH_HYPHEN);
+    }
+    return getMessageString(typeGetNameId(index));
+}
+
+char *dbgMenuFightGetControllerName(u32 selection)
+{
+    int index = (int)selection;
+    u32 messageId;
+
+    if (index >= BATTLE_CONTROLLER_COUNT) {
+        messageId = MESSAGE_ID_FULLWIDTH_HYPHEN;
+    } else {
+        u32 optionId;
+
+        if (index == BATTLE_CONTROLLER_NONE) {
+            optionId = MESSAGE_ID_BATTLE_CONTROLLER_NONE;
+        } else if (index == BATTLE_CONTROLLER_PAD_1) {
+            optionId = MESSAGE_ID_BATTLE_CONTROLLER_1;
+        } else if (index == BATTLE_CONTROLLER_PAD_2) {
+            optionId = MESSAGE_ID_BATTLE_CONTROLLER_2;
+        } else if (index == BATTLE_CONTROLLER_PAD_3) {
+            optionId = MESSAGE_ID_BATTLE_CONTROLLER_3;
+        } else if (index == BATTLE_CONTROLLER_PAD_4) {
+            optionId = MESSAGE_ID_BATTLE_CONTROLLER_4;
+        } else {
+            optionId = MESSAGE_ID_BATTLE_CONTROLLER_NONE;
+        }
+        messageId = optionId;
+    }
+    if (messageId == 0) {
+        messageId = MESSAGE_ID_FULLWIDTH_HYPHEN;
+    }
+    return getMessageString(messageId);
+}
+
+char *dbgMenuFightGetTrainerDeckName(u32 index)
+{
+    u32 messageId;
+
+    if (index >= *battleTrainerDeckCount) {
+        messageId = MESSAGE_ID_FULLWIDTH_HYPHEN;
+    } else {
+        messageId = battleDiskGetValue(0, index, BATTLE_DISK_VALUE_MSGCTRL_MESSAGE_ID, 0);
+    }
+    if (messageId == 0) {
+        messageId = MESSAGE_ID_FULLWIDTH_HYPHEN;
+    }
+    return getMessageString(messageId);
+}
+
+char *dbgMenuFightGetBattleStyleName(u32 index)
+{
+    u32 messageId;
+
+    if (index >= *battleStyleCount) {
+        messageId = MESSAGE_ID_FULLWIDTH_HYPHEN;
+    } else {
+        const BattleStyleEntry *style = battleStyleGetEntry(index);
+        messageId = battleStyleGetNameId(style);
+    }
+    if (messageId == 0) {
+        messageId = MESSAGE_ID_FULLWIDTH_HYPHEN;
+    }
+    return getMessageString(messageId);
+}
+
+char *dbgMenuFightGetBattleTypeName(u32 index)
+{
+    u32 messageId;
+
+    if (index >= *battleTypeCount) {
+        messageId = MESSAGE_ID_FULLWIDTH_HYPHEN;
+    } else {
+        const BattleTypeEntry *type = battleTypeGetEntry(index);
+        messageId = battleTypeGetNameId(type);
+    }
+    if (messageId == 0) {
+        messageId = MESSAGE_ID_FULLWIDTH_HYPHEN;
+    }
+    return getMessageString(messageId);
+}
+
+char *dbgMenuFightGetBattleFieldName(u32 index)
+{
+    u32 messageId;
+
+    if (index >= *battleFieldCount) {
+        messageId = MESSAGE_ID_FULLWIDTH_HYPHEN;
+    } else {
+        messageId = battleDataGetValue(0, index, BATTLE_DATA_VALUE_FIELD_NAME_MESSAGE_ID, 0);
+    }
+    if (messageId == 0) {
+        messageId = MESSAGE_ID_FULLWIDTH_HYPHEN;
+    }
+    return getMessageString(messageId);
+}
+
+char *_dbgMenuFightGetFightDeckDataIdSub(u32 index)
+{
+    u32 messageId;
+
+    if (index == 0) {
+        messageId = MESSAGE_ID_FULLWIDTH_HYPHEN;
+    } else if (index >= *battleInfoCount) {
+        messageId = MESSAGE_ID_FULLWIDTH_HYPHEN;
+    } else {
+        const BattleInfo *battleInfo = battleInfoGet(index);
+        messageId = battleDataGetNameId(battleInfo);
+    }
+    if (messageId == 0) {
+        messageId = MESSAGE_ID_FULLWIDTH_HYPHEN;
+    }
+    return getMessageString(messageId);
 }

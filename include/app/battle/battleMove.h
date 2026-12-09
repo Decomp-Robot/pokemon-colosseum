@@ -368,6 +368,21 @@ typedef enum MoveId {
     MOVE_ID_NONE = 0xFFFF,
 } MoveId;
 
+typedef enum MoveCategory {
+    MOVE_CATEGORY_NONE,
+    MOVE_CATEGORY_DAMAGING,
+    MOVE_CATEGORY_RECOVERY,
+    MOVE_CATEGORY_STAT_CHANGE,
+    MOVE_CATEGORY_STAT_BOOST,
+    MOVE_CATEGORY_POKEMON_STATUS_CHANGE,
+    MOVE_CATEGORY_FIELD_STATE_CHANGE,
+    MOVE_CATEGORY_DEFENSIVE,
+    MOVE_CATEGORY_ONE_HIT_KO,
+    MOVE_CATEGORY_CHARGE_UP,
+    MOVE_CATEGORY_SPECIAL,
+    MOVE_CATEGORY_NON_BATTLE,
+} MoveCategory;
+
 typedef enum MoveAttribute {
     MOVE_ATTRIBUTE_NONE,
     MOVE_ATTRIBUTE_NAME_MESSAGE,
@@ -395,7 +410,7 @@ typedef enum MoveAttribute {
     MOVE_ATTRIBUTE_UNK_23,
     MOVE_ATTRIBUTE_UNK_24,
     MOVE_ATTRIBUTE_UNK_25,
-    MOVE_ATTRIBUTE_UNK_26,
+    MOVE_ATTRIBUTE_CATEGORY,
     MOVE_ATTRIBUTE_UNK_27,
     MOVE_ATTRIBUTE_UNK_28,
     MOVE_ATTRIBUTE_UNK_29,
@@ -425,6 +440,8 @@ typedef enum MoveAttribute {
 } MoveAttribute;
 
 u32 moveGetAttribute(BattleMoveContext *context, u16 moveId, MoveAttribute attribute, u16 index);
+u8 wazaIsSelectable(u16 moveId);
+u32 wazaDataGetNameId(u8 category);
 
 u16 battleMoveGetAdjustedType(BattleDiskFieldData *fieldData, u16 moveId, BattlePokemon *attacker);
 s16 battleMoveGetBasePower(BattleDiskFieldData *fieldData, u16 moveId);

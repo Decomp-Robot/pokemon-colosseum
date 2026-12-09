@@ -25,12 +25,16 @@ typedef struct BattleInfoTrainer {
     BattleController controller;
 } BattleInfoTrainer;
 
+typedef struct BattleStyleEntry BattleStyleEntry;
+typedef struct BattleTypeEntry BattleTypeEntry;
+
 typedef struct BattleInfo {
     u8 type;
     u8 style;
     u16 unk_02;
     u16 field;
-    u8 unk_06[6];
+    u8 unk_06[2];
+    u32 nameId;
     u32 bgmId;
     u8 unk_10[8];
     BattleInfoTrainer trainers[BATTLE_INFO_TRAINER_COUNT];
@@ -44,7 +48,14 @@ extern u32 *battleStyleCount;
 extern u32 *battleTypeCount;
 extern u32 *battleInfoCount;
 
+BattleStyleEntry *battleStyleGetEntry(u16 styleId);
+u32 battleStyleGetNameId(const BattleStyleEntry *style);
+BattleTypeEntry *battleTypeGetEntry(u16 typeId);
+u32 battleTypeGetNameId(const BattleTypeEntry *type);
+
+u16 battleStartWithInfoId(u16 battleId);
 BattleInfo *battleInfoGet(u16 battleId);
+u32 battleDataGetNameId(const BattleInfo *battleInfo);
 int battleInfoGetField(const BattleInfo *battleInfo);
 u8 battleInfoGetStyle(const BattleInfo *battleInfo);
 u8 battleInfoGetType(const BattleInfo *battleInfo);

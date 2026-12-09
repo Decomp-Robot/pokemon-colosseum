@@ -1,6 +1,7 @@
 #ifndef APP_MENU_DBGMENU_H
 #define APP_MENU_DBGMENU_H
 
+#include "app/pokemon/battleDisk.h"
 #include "pokemon/types.h"
 
 enum DbgMenuCallbackResult {
@@ -14,9 +15,6 @@ typedef enum CameraEditorMenuChoice {
     CAMERA_EDITOR_MENU_MOVE,
 } CameraEditorMenuChoice;
 
-struct BattleDiskFieldData;
-struct BattleDiskPokemon;
-struct BattleTrainerList;
 struct MenuWindow;
 struct Pokemon;
 
@@ -24,26 +22,19 @@ struct Pokemon;
 extern "C" {
 #endif
 
-extern u16 dbgFightDialogueTrainerId;
-extern u16 dbgFightAiValueId;
-extern u16 dbgFightMoveId;
-extern struct BattleTrainerList *dbgFightTrainerList;
-extern struct BattleDiskFieldData *dbgFightTrainer;
-extern struct BattleDiskPokemon *dbgFightPartyPokemon;
-
 void dbgMenuClose(void);
 int dbgMenuEditPokemon(struct Pokemon *pokemon, u8 updateTrainerData, u8 *appearanceChanged,
                        u8 *attributesChanged, u8 *abilityChanged, u8 *heldItemChanged);
 u8 dbgTriggerIsEnabled(void);
 
-char *dbgMenuFightGetPokemonName(u16 index);
-char *dbgMenuFightGetMoveName(u16 index);
-char *dbgMenuFightGetControllerName(u16 index);
-char *dbgMenuFightGetTrainerDeckName(u16 index);
-char *dbgMenuFightGetBattleStyleName(u16 index);
-char *dbgMenuFightGetBattleTypeName(u16 index);
-char *dbgMenuFightGetBattleFieldName(u16 index);
-char *_dbgMenuFightGetFightTrainerAiAddsubValueDataIdSub(u16 index);
+char *dbgMenuFightGetPokemonName(u32 index);
+char *dbgMenuFightGetMoveName(u32 index);
+char *dbgMenuFightGetControllerName(u32 selection);
+char *dbgMenuFightGetTrainerDeckName(u32 index);
+char *dbgMenuFightGetBattleStyleName(u32 index);
+char *dbgMenuFightGetBattleTypeName(u32 index);
+char *dbgMenuFightGetBattleFieldName(u32 index);
+char *_dbgMenuFightGetFightTrainerAiAddsubValueDataIdSub(u32 index);
 
 int dbgMenuFightEditSelectedPokemon(u16 index);
 int dbgMenuFightEditTrainerAiData(u16 aiId);
@@ -53,8 +44,8 @@ int dbgMenuFightEditAiMoveChoice(void);
 int dbgMenuFightEditAiTargetChoice(void);
 int dbgMenuFightEditAiSwitchIn(void);
 int dbgMenuFightEditAiSwitchOut(void);
-void dbgMenuFightEditDiskValue(u16 index, int valueId, int value, int max, int min);
-void dbgMenuFightEditMove(u16 move);
+void dbgMenuFightEditDiskValue(u16 index, BattleDiskValue valueId, int value, int max, int min);
+int dbgMenuFightEditMove(u16 moveId);
 
 int dbgMenuCameraReset(void);
 int dbgMenuCameraToggleInfo(void);
@@ -76,7 +67,7 @@ int dbgMenuFightEditPartyPokemon3(void);
 int dbgMenuFightEditPartyPokemon2(void);
 int dbgMenuFightEditPartyPokemon1(void);
 int dbgMenuFightEditPartyPokemon0(void);
-int _dbgMenuFightFightPokemonSelectSub(struct BattleDiskPokemon *pokemon);
+int _dbgMenuFightFightPokemonSelectSub(BattleDiskPokemon *pokemon);
 int dbgMenuFightFightPokemonSelectCallback(void);
 int dbgMenuFightFightTrainerAiAddsubEditValue(void);
 int dbgMenuFightSelectTrainer1(void);

@@ -35,6 +35,32 @@ force_active:
   - dbgMenuFightSelectPlayerSide
   - dbgMenuFightWeatherMenuEnabled
   - dbgMenuFightMoveEdit
+  - dbgMenuFightEditBattleOptions
+  - dbgMenuFightBattleOptionsEnabled
+  - dbgMenuFightStartBattleEnabled
+  - dbgMenuFightSelectDeckStartBattle
+  - dbgMenuFightMain
+  - dbgMenuFightSetYubiwohuruWazaDataId
+  - dbgMenuFightSetSoubikoukaFlag
+  - dbgMenuFightGetYubiwohuruWazaDataId
+  - dbgMenuFightGetSoubikoukaFlag
+  - dbgMenuFightSetFightPokeStMenuOpenFlag
+  - dbgMenuFightGetFightPokeStMenuOpenFlag
+  - dbgMenuFightSetFightTrainerAiLastValueReviseFlag
+  - dbgMenuFightAdjustWaitFrames
+  - _dbgMenuFightGetFightTrainerAiAddsubValueDataIdSub
+  - dbgMenuFightGetPokemonName
+  - dbgMenuFightGetMoveName
+  - dbgMenuFightGetWazaDataId
+  - _dbgMenuFightGetWazaDataIdSub
+  - dbgMenuFightSelectType
+  - dbgMenuFightGetTypeName
+  - dbgMenuFightGetControllerName
+  - dbgMenuFightGetTrainerDeckName
+  - dbgMenuFightGetBattleStyleName
+  - dbgMenuFightGetBattleTypeName
+  - dbgMenuFightGetBattleFieldName
+  - _dbgMenuFightGetFightDeckDataIdSub
   - dbgMenuHeroCreateItem
   - dbgMenuHeroIncCoupon
   - dbgMenuHeroIncMoney

@@ -14,11 +14,6 @@ typedef struct {
     u16 effectiveness[TYPE_COUNT]; /* TypeEffectiveness */
 } TypeRecord;
 
-typedef struct {
-    u32 count;
-    u32 unused;
-} TypeInfo;
-
 TypeInfo gTypeInfo = { TYPE_COUNT, 0 };
 
 static TypeRecord sTypeChart[TYPE_COUNT] = {

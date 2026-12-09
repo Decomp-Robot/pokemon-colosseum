@@ -51,7 +51,7 @@ typedef enum BattleEndStatus {
 
 typedef enum BattleDataValue {
     BATTLE_DATA_VALUE_ROOT,
-    BATTLE_DATA_VALUE_UNK1,
+    BATTLE_DATA_VALUE_FIELD_NAME_MESSAGE_ID,
     BATTLE_DATA_VALUE_UNK2,
     BATTLE_DATA_VALUE_UNK3,
     BATTLE_DATA_VALUE_UNK4,
@@ -165,6 +165,8 @@ u16 battleCollectEffectTargets(BattleData *battle, BattleDiskFieldData *trainer,
 void battleJudgeTimeout(BattleData *battle);
 void battleSetEndStatus(u16 status);
 u16 battleGetEndStatus(void);
+int battleHiddenFlagGet(void);
+void battleHiddenFlagSet(int flag);
 
 #ifdef __cplusplus
 }

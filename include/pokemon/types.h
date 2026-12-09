@@ -46,6 +46,14 @@ typedef enum TypeEffectiveness {
 } TypeEffectiveness;
 
 /* Type metadata accessors (type_data.c). */
+typedef struct TypeInfo {
+    u32 count;
+    u32 unused;
+} TypeInfo;
+
+extern TypeInfo gTypeInfo;
+
 u8 typeGetCategory(u16 type);
+u32 typeGetNameId(u16 type);
 
 #endif

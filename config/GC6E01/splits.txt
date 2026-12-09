@@ -24,9 +24,10 @@ error.c:
 	.sdata2     start:0x8047B6B8 end:0x8047B6C8
 
 dbgMenuFight.c:
-	.text       start:0x80006630 end:0x80007B30
+	.text       start:0x80006630 end:0x80008868
+	.rodata     start:0x80266678 end:0x80266688
 	.data       start:0x802E28D0 end:0x802E28EC
-	.sdata      start:0x80478830 end:0x80478838
+	.sdata      start:0x80478828 end:0x80478838
 
 dbgMenuHero.c:
 	.text       start:0x8000BA94 end:0x8000BE74
