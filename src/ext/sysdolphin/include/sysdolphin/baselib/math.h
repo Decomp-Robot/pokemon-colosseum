@@ -75,4 +75,14 @@ static inline f32 HSD_SqrtfBits(f32 x)
     return x;
 }
 
+static inline f32 HSD_Atan2(f32 y, f32 x)
+{
+    if (x == 0.0f) {
+        if (y >= 0.0f)
+            return HSD_PI_F / 2.0f;
+        return -HSD_PI_F / 2.0f;
+    }
+    return (f32) atan2(y, x);
+}
+
 #endif
