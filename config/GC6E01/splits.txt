@@ -1185,6 +1185,14 @@ ext/sysdolphin/baselib/perf.c:
 	.data       start:0x8036CC40 end:0x8036CCD0
 	.sdata2     start:0x8047DCA8 end:0x8047DCB8
 
+ext/sysdolphin/baselib/robj.c:
+	.text       start:0x801ADD0C end:0x801B019C
+	.rodata     start:0x80275168 end:0x802752C0
+	.data       start:0x8036CD88 end:0x8036CDC8
+	.bss        start:0x80465688 end:0x804656E0
+	.sbss       start:0x8047B308 end:0x8047B310
+	.sdata2     start:0x8047DD50 end:0x8047DDB8
+
 ext/sysdolphin/baselib/video.c:
 	.text       start:0x801BF1F0 end:0x801C0270
 	.rodata     start:0x802756F8 end:0x80275780

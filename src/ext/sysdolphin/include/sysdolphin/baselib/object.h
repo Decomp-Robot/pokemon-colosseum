@@ -24,6 +24,14 @@ static inline void HSD_ObjAddRef(HSD_Obj* o)
     }
 }
 
+static inline void HSD_ObjAddRefIndividual(HSD_Obj* o)
+{
+    o->ref_count_individual++;
+    HSD_ASSERT(158, HSD_OBJ(o)->ref_count_individual != 0);
+}
+
+void HSD_ObjUnrefIndividual(HSD_Obj* obj);
+
 static inline BOOL HSD_ObjUnref(HSD_Obj* obj)
 {
     BOOL ret = obj->ref_count == HSD_OBJ_NOREF;

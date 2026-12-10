@@ -81,6 +81,13 @@ void HSD_JObjSetCurrent(HSD_JObj* jobj);
 extern void HSD_JObjUpdateMtx(HSD_JObj* jobj);
 extern void HSD_JObjUnref(HSD_JObj* obj);
 extern HSD_JObj* HSD_JObjLoadDesc(HSD_JObjDesc* desc);
+void HSD_JObjMakeMtx(HSD_JObj* jobj);
+
+static inline HSD_JObj* HSD_JObjGetTarget(HSD_JObj* jobj)
+{
+    HSD_ASSERT(1148, jobj);
+    return jobj;
+}
 
 static inline BOOL HSD_JObjMtxIsDirty(HSD_JObj* jobj)
 {
