@@ -1242,7 +1242,7 @@ app/item/itemDB.c:
 	.text       start:0x801FD738 end:0x801FD768
 
 app/item/itemFightItem.c:
-	.text       start:0x801FD768 end:0x801FD7C8
+	.text       start:0x801FD768 end:0x801FD8C0
 
 app/battle/battleInfo.c:
 	.text       start:0x8020E0B0 end:0x8020E0F8
