@@ -3,10 +3,6 @@
 
 #include "pokemon/types.h"
 
-enum SoundId {
-    SOUND_ERROR = 38,
-};
-
 #define SOUND_VOLUME_STACK_SIZE 3
 
 typedef struct SoundVolumeStack {
@@ -27,7 +23,6 @@ typedef struct SoundChannel {
 extern "C" {
 #endif
 
-int soundPlay(u32 soundId);
 void soundPushVolume(int volume, int fadeTime, u32 se, u32 bgm);
 void soundPopVolume(int fadeTime, u32 se, u32 bgm);
 int popChannelVolume(u32 channelIndex, int fadeTime);

@@ -8,6 +8,7 @@
  * only one ambient track is active at a time.
  */
 #include "app/menu/menuWindow.h"
+#include "app/sound/sound.h"
 #include "pokemon/types.h"
 
 enum DbgMenuCommand {
@@ -22,11 +23,6 @@ enum DbgMenuResult {
     DBG_MENU_CLOSE = -1,
 };
 
-enum SoundVolume {
-    SOUND_VOLUME_OFF = 0,
-    SOUND_VOLUME_MAX = 127,
-};
-
 enum SoundStatus {
     SOUND_STATUS_STOPPED = 0,
     SOUND_STATUS_STARTING = 1,
@@ -38,8 +34,6 @@ enum SoundStatus {
 extern void zz_80166D18_(u8 volume, u16 time, u8 music, u8 fx);
 extern int zz_801666BC_(u16 soundId);
 extern void zz_80166B18_(u16 soundId);
-extern void zz_801659FC_(u16 soundId, int fade, u8 volume);
-extern void zz_80165A20_(u16 soundId, int fade, u8 volume);
 
 u16 *dbgMenuSoundEnvBgmTable;
 u32 *dbgMenuSoundEnvBgmCount;
@@ -84,7 +78,7 @@ static inline void dbgMenuSoundTestPlayOrStopSE(u16 soundId)
     if (status != SOUND_STATUS_STOPPED && status >= SOUND_STATUS_STOPPED && status < SOUND_STATUS_PLAYING_END) {
         zz_80166B18_(soundId);
     } else {
-        zz_801659FC_(soundId, 0, SOUND_VOLUME_MAX);
+        soundPlaySE(soundId, 0, SOUND_VOLUME_MAX);
     }
 }
 
@@ -157,7 +151,7 @@ static inline void dbgMenuSoundTestPlayOrStopBGM(u16 soundId)
     if (status != SOUND_STATUS_STOPPED && status >= SOUND_STATUS_STOPPED && status < SOUND_STATUS_PLAYING_END) {
         zz_80166B18_(soundId);
     } else {
-        zz_80165A20_(soundId, 0, SOUND_VOLUME_MAX);
+        soundPlayBGM(soundId, 0, SOUND_VOLUME_MAX);
     }
 }
 

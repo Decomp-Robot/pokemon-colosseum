@@ -1275,6 +1275,9 @@ app/recovery/recoveryEvent.c:
 app/mail/mail.c:
 	.text       start:0x802569B4 end:0x80256BCC
 
+app/wazaSequence/modelSequence.cpp:
+	.text       start:0x8025DCBC end:0x8025DD14
+
 ext/metrotrk/dolphin_trk.c:
 	.init       start:0x800053E0 end:0x8000540C
 

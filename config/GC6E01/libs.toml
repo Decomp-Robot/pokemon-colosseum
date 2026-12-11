@@ -5202,6 +5202,10 @@ name = "app/mail/mail.c"
 completed = true
 
 [[lib.object]]
+name = "app/wazaSequence/modelSequence.cpp"
+completed = true
+
+[[lib.object]]
 name = "app/pokemon/pokemonDB.c"
 completed = true
 

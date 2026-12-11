@@ -1,10 +1,10 @@
 #include "GSAPI/GSprim/text.h"
-#include "app/floor/floorEvent.h"
 #include "app/floor/floorRead.h"
 #include "app/floor/floorStack.h"
 #include "app/menu/menuPokemon.h"
 #include "app/pad/padInput.h"
 #include "app/task/task.h"
+#include "app/sound/sound.h"
 #include "pokemon/types.h"
 #include <dolphin/pad.h>
 

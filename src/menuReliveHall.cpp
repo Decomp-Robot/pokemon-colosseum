@@ -1,8 +1,8 @@
 #include "app/menu/menuReliveHall.h"
 
-#include "app/floor/floorEvent.h"
 #include "app/menu/debugMenu.h"
 #include "app/menu/menuWindow.h"
+#include "app/sound/sound.h"
 
 static const int kReliveHallPokemonCount = 6;
 
