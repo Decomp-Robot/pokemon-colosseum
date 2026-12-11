@@ -5225,3 +5225,12 @@ completed = true
 name = "app/floor/floorCharacterBios.c"
 completed = true
 extra_cflags = ["-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc"]
+
+[[lib]]
+name = "floorDataBios"
+mw_version = "GC/2.6"
+cflags_extra = ["-use_lmw_stmw on", "-str reuse,readonly", "-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc", "-i src/ext/sysdolphin/include"]
+
+[[lib.object]]
+name = "app/floor/floorDataBios.c"
+completed = true

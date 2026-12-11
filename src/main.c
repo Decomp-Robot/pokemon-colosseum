@@ -8,6 +8,7 @@
  * remaining functions are those callbacks and the clock and reset helpers
  * they use.
  */
+#include "main.h"
 #include "pokemon/types.h"
 #include <dolphin/ar.h>
 #include <dolphin/ai.h>
@@ -18,22 +19,26 @@
 #include <dolphin/mtx.h>
 #include <libc/string.h>
 #include "error.h"
+#include "app/floor/floorDataBios.h"
+#include "app/floor/floorManager.h"
+#include "app/menu/fieldMenu.h"
 #include "app/pad/padInput.h"
 #include "GSAPI/GSdebug.h"
 #include "GSAPI/GSgfx/GSgfx.h"
 #include "GSAPI/GSmem/GSmem.h"
+#include "GSAPI/pslist/pslist.h"
 #include "GSAPI/GSthread/GSthread.h"
 
 /* Callbacks and helpers defined in this file. */
 void runGame(void);
 void initGameThread(void);
-void handleResetButton(void);
-void clearMemoryBlocks(void);
-void drawFrame(void);
-void updateFrame(void);
-void zz_80005FA8_(u32 arg0, u32 arg1);
-void initPadPorts(void);
-void resetPadPorts(void);
+void handleResetButton(u32 entryId, u32 data);
+void clearMemoryBlocks(u32 entryId, u32 data);
+void drawFrame(u32 entryId, u32 data);
+void updateFrame(u32 entryId, u32 data);
+void updateFieldFrame(u32 entryId, u32 data);
+void initPadPorts(u32 entryId, u32 data);
+void resetPadPorts(u32 entryId, u32 data);
 void initSoundListener(void);
 
 /* AI stack buffer. */
@@ -62,7 +67,6 @@ extern void zz_800E3568_(u32 arg0, void *start, void *end);
 extern void zz_800E3560_(u32 arg0);
 extern void zz_800DDF54_(u32 arg0, u32 arg1);
 extern void zz_800EEDF8_(u32 arg0);
-extern void zz_80167FA4_(int argc, char **argv, u32 arg2);
 extern u32 OSGetProgressiveMode(void);
 extern OSThread *OSSetIdleFunction(void (*idleFunction)(void *), void *param, void *stack,
                                    unsigned long stackSize);
@@ -90,9 +94,6 @@ extern void zz_800DD0B8_(u32 arg0);
 extern void zz_80119824_(u32 arg0, u32 arg1);
 extern void zz_80132C6C_(u32 arg0, u32 arg1, u32 arg2, u32 arg3);
 extern void zz_800F8138_(void);
-extern void zz_800F0448_(void);
-extern u8 zz_8000DAA8_(void);
-extern void zz_80181850_(u32 arg0, u32 arg1);
 extern void zz_801E12A0_(void);
 extern void zz_801E1274_(void);
 extern void zz_8010C220_(void);
@@ -130,7 +131,6 @@ extern void *zz_801664F0_(Vec *pos);
 extern void zz_800F9378_(void *obj, u32 arg1, u32 arg2, u32 arg3);
 extern s32 zz_800F7758_(u32 count);
 extern void zz_800366A8_(void);
-extern s32 zz_800FE834_(u32 type, u8 priority, u32 data, void (*callback)());
 extern void zz_800FC528_(u32 arg0, u32 arg1);
 extern void zz_800F7DE4_(u32 port, u32 value);
 extern void zz_800FE9B0_(u32 arg0, u32 arg1);
@@ -190,15 +190,12 @@ extern void zz_801EF5C0_(void);
 #define PAD_PORT_COUNT 4
 #define GAME_THREAD_STACK_SIZE 0x4000
 
-/* Priorities used when the frame callbacks are registered. */
-enum {
-    CALLBACK_PRIORITY_PAD_RESET = 0,
-    CALLBACK_PRIORITY_PAD_INIT = 1,
-    CALLBACK_PRIORITY_CONTROLLER = 10,
-    CALLBACK_PRIORITY_MEMORY_CLEAR = 253,
-    CALLBACK_PRIORITY_FRAME_UPDATE = 254,
-    CALLBACK_PRIORITY_END_OF_FRAME = 255
-};
+static const u8 padResetPriority = 0;
+static const u8 padInitPriority = 1;
+static const u8 fieldUpdatePriority = 10;
+static const u8 memoryClearPriority = 253;
+static const u8 frameUpdatePriority = 254;
+static const u8 endOfFramePriority = 255;
 
 #define OS_RESETCODE_HOT 0x80000000
 #define OSIsHotReset() ((OSGetResetCode() == OS_RESETCODE_HOT) ? TRUE : FALSE)
@@ -222,7 +219,7 @@ int main(int argc, char **argv)
     AIInit(lbl_8039A700 + AI_STACK_SIZE - 8);
     zz_800DDF54_(0x10000, 1);
     zz_800EEDF8_(0);
-    zz_80167FA4_(argc, argv, 1);
+    floorDataBiosStartup(argc, argv, 1);
     runGame();
 }
 
@@ -277,8 +274,8 @@ u32 getPlayClock(void)
     return value;
 }
 
-s32 zz_800057A0_(void) { return 1; }
-s32 zz_800057A8_(void) { return 6; }
+LanguageKind getLanguageKind(void) { return LANGUAGE_KIND_ENGLISH; }
+TargetKind getTargetKind(void) { return TARGET_KIND_RETAIL; }
 
 void runGame(void)
 {
@@ -329,14 +326,14 @@ void runGame(void)
     zz_80103CD8_(24);
     zz_80101FB8_(4);
     zz_800D3074_(1);
-    zz_800FE834_(1, CALLBACK_PRIORITY_END_OF_FRAME, 0, drawFrame);
-    zz_800FE834_(1, CALLBACK_PRIORITY_PAD_RESET, 0, resetPadPorts);
-    zz_800FE834_(1, CALLBACK_PRIORITY_PAD_INIT, 0, initPadPorts);
-    zz_800FE834_(1, CALLBACK_PRIORITY_CONTROLLER, 0, zz_80005FA8_);
+    pslistRegister(PSLIST_KIND_FRAME, endOfFramePriority, 0, drawFrame);
+    pslistRegister(PSLIST_KIND_FRAME, padResetPriority, 0, resetPadPorts);
+    pslistRegister(PSLIST_KIND_FRAME, padInitPriority, 0, initPadPorts);
+    pslistRegister(PSLIST_KIND_FRAME, fieldUpdatePriority, 0, updateFieldFrame);
     zz_801E12A0_();
-    zz_800FE834_(1, CALLBACK_PRIORITY_MEMORY_CLEAR, 0, clearMemoryBlocks);
-    zz_800FE834_(1, CALLBACK_PRIORITY_FRAME_UPDATE, 0, updateFrame);
-    zz_800FE834_(1, CALLBACK_PRIORITY_END_OF_FRAME, 0, handleResetButton);
+    pslistRegister(PSLIST_KIND_FRAME, memoryClearPriority, 0, clearMemoryBlocks);
+    pslistRegister(PSLIST_KIND_FRAME, frameUpdatePriority, 0, updateFrame);
+    pslistRegister(PSLIST_KIND_FRAME, endOfFramePriority, 0, handleResetButton);
     lbl_80478DC9 = TRUE;
     zz_801C47D0_();
     zz_80168638_(8);
@@ -383,7 +380,7 @@ void initGameThread(void)
     memset(LOW_MEMORY_START + 3, 0, LOW_MEMORY_SIZE - 3);
 }
 
-void handleResetButton(void)
+void handleResetButton(u32 entryId, u32 data)
 {
     if (!lbl_80478DCA) {
         if (OSGetResetButtonState() == TRUE) {
@@ -402,7 +399,7 @@ void handleResetButton(void)
     }
 }
 
-void clearMemoryBlocks(void)
+void clearMemoryBlocks(u32 entryId, u32 data)
 {
     u32 i;
 
@@ -419,7 +416,7 @@ void clearMemoryBlocks(void)
     lbl_80478DCC--;
 }
 
-void drawFrame(void)
+void drawFrame(u32 entryId, u32 data)
 {
     zz_80101B90_(0xFF00);
     zz_800D361C_(lbl_80478DD0[0]);
@@ -435,7 +432,7 @@ void drawFrame(void)
     zz_80101D5C_();
 }
 
-void updateFrame(void)
+void updateFrame(u32 entryId, u32 data)
 {
     GSthread *thread;
     f32 clock;
@@ -469,17 +466,16 @@ void updateFrame(void)
     }
 }
 
-/* Per-frame callback registered by runGame(). */
-void zz_80005FA8_(u32 arg0, u32 arg1)
+void updateFieldFrame(u32 entryId, u32 data)
 {
-    zz_800F0448_();
-    if (!zz_8000DAA8_()) {
-        zz_80181850_(arg0, arg1);
+    GSthreadDispatch();
+    if (!isPeopleUpdateBlockedByMenu()) {
+        fieldUpdatePeople(entryId, data);
     }
 }
 
 /* Controller callback registered at PAD_INIT priority. */
-void initPadPorts(void)
+void initPadPorts(u32 entryId, u32 data)
 {
     int port;
 
@@ -491,7 +487,7 @@ void initPadPorts(void)
 }
 
 /* Controller callback registered at PAD_RESET priority. */
-void resetPadPorts(void)
+void resetPadPorts(u32 entryId, u32 data)
 {
     int port;
 

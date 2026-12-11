@@ -1058,6 +1058,12 @@ app/floor/floorEvent.c:
 app/floor/floorCharacterBios.c:
 	.text       start:0x80167E64 end:0x80167ED0
 
+app/floor/floorDataBios.c:
+	.text       start:0x80167F28 end:0x80168284
+	.sdata      start:0x80478C20 end:0x80478C30
+	.sbss       start:0x8047B0F0 end:0x8047B100
+	.sdata2     start:0x8047D578 end:0x8047D5A0
+
 floorManager.c:
 	.text       start:0x80183958 end:0x801839A0
 

@@ -15,6 +15,7 @@ GSthread *GSthreadCreate(u8 priority, u32 groupID, u32 stackSize,
 void GSthreadSetArgs(GSthread *thread, int wordCount, ...);
 u8 GSthreadGetRunning(GSthread *thread);
 u32 GSthreadRelease(GSthread *thread);
+void GSthreadDispatch(void);
 
 #ifdef __cplusplus
 }
