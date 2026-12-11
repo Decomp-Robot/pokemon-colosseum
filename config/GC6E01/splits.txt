@@ -1138,6 +1138,16 @@ ext/sysdolphin/baselib/id.c:
 	.bss        start:0x804653A8 end:0x80465568 align:4
 	.sdata2     start:0x8047DAA0 end:0x8047DAB0 align:4
 
+ext/sysdolphin/baselib/initialize.c:
+	.text       start:0x8019C3C4 end:0x8019CE50
+	.rodata     start:0x80274818 end:0x80274AA0 align:4
+	.data       start:0x8036C8C0 end:0x8036C8E0 align:4
+	.bss        start:0x80465568 end:0x80465588 align:4
+	.sdata      start:0x80478C70 end:0x80478C88 align:4
+	.sbss       start:0x8047B268 end:0x8047B298 align:4
+	.sdata2     start:0x8047DAB0 end:0x8047DB20 align:4
+	.sbss2      start:0x8047E728 end:0x8047E730 align:4
+
 ext/sysdolphin/baselib/list.c:
 	.text       start:0x801A3E64 end:0x801A4000
 	.bss        start:0x80465588 end:0x804655E0

@@ -3,13 +3,19 @@
 
 #include <dolphin/types.h>
 
+typedef void* (*HSD_MemAllocFunc)(u32 size, u32 align, u32 param);
+typedef void (*HSD_MemFreeFunc)(void* ptr);
+typedef void (*HSD_MemResetHeapFunc)(void);
+typedef s32 (*HSD_MemCheckHeapFunc)(void);
+typedef BOOL (*HSD_MemIsHeapMemFunc)(void* ptr);
+
 /* The allocator interface installed by the game's memory system. */
 typedef struct __mem_cb {
-    void* (*alloc)(u32 size, u32 align, u32 param); /* allocate a block */
-    void (*free)(void* ptr);                       /* release a block */
-    s32 (*reset_heap)(void);                       /* recreate the active heap */
-    s32 (*check_heap)(void);                       /* check the active heap for corruption */
-    BOOL (*is_heap_mem)(void* ptr);                /* test heap membership */
+    HSD_MemAllocFunc alloc;
+    HSD_MemFreeFunc free;
+    HSD_MemResetHeapFunc reset_heap;
+    HSD_MemCheckHeapFunc check_heap;
+    HSD_MemIsHeapMemFunc is_heap_mem;
 } __mem_cb;
 
 /* Allocate a size-byte block through the installed SysDolphin allocator. */

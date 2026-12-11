@@ -52,7 +52,6 @@ HSD_ZList* zlist_xlu_top = NULL;
 HSD_ZList** zlist_xlu_bottom = &zlist_xlu_top;
 int zlist_xlu_nb = 0;
 
-static const u32 HSD_STATE_ALL = (u32) -1;
 static const int JOBJ_TRSP_SHIFT = 18;
 static const int DOBJ_TRSP_SHIFT = 1;
 static const u32 JOBJ_PTCL_PENDING = 0x80000000;
@@ -142,7 +141,7 @@ static inline void CrossWithUnitZ(Vec* axis, Vec* cross)
     PSVECCrossProduct(axis, &(Vec) { 0.0f, 0.0f, 1.0f }, cross);
 }
 
-void _HSD_DispForgetMemory(void* lo, void* hi)
+void _HSD_DispForgetMemory(void)
 {
     ZListReset();
 }

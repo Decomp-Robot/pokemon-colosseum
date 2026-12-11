@@ -12,6 +12,8 @@
 #include <sysdolphin/baselib/object.h>
 #include <sysdolphin/baselib/wobj.h>
 
+#define LOBJ_MAX_ACTIVE 8
+
 typedef enum _HSD_LObjType {
     HSD_LOBJ_AMBIENT = 0,
     HSD_LOBJ_INFINITE = 1,

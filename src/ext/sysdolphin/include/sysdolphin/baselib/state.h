@@ -3,6 +3,7 @@
 
 #include <dolphin/types.h>
 #include <dolphin/gx/GXEnum.h>
+#include <sysdolphin/baselib/objalloc.h>
 
 typedef enum _HSD_RenderPass {
     HSD_RENDER_PASS_SCALED,
@@ -10,6 +11,13 @@ typedef enum _HSD_RenderPass {
     HSD_RENDER_PASS_PROJECTION_SCALED,
     HSD_RENDER_PASS_NORMAL
 } HSD_RenderPass;
+
+static const u32 HSD_STATE_ALL = (u32) -1;
+
+void HSD_RenderStateInitAllocData(void);
+HSD_ObjAllocData* HSD_RenderGetAllocData(void);
+HSD_ObjAllocData* HSD_ChanGetAllocData(void);
+HSD_ObjAllocData* HSD_TevRegGetAllocData(void);
 
 void HSD_RenderStateClear(void);
 void HSD_RenderStateUpdate(void);

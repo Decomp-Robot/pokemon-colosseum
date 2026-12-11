@@ -5,7 +5,7 @@
 #include <dolphin/types.h>
 #include <sysdolphin/baselib/jobj.h>
 
-void _HSD_DispForgetMemory(void* lo, void* hi);
+void _HSD_DispForgetMemory(void);
 void HSD_ZListInitAllocData(void);
 void HSD_EraseRect(f32 top, f32 bottom, f32 left, f32 right, f32 z,
                    int enable_color, int enable_alpha, int enable_depth);

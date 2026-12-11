@@ -4923,6 +4923,10 @@ name = "ext/sysdolphin/baselib/video.c"
 completed = true
 
 [[lib.object]]
+name = "ext/sysdolphin/baselib/initialize.c"
+completed = true
+
+[[lib.object]]
 name = "ext/sysdolphin/baselib/list.c"
 extra_cflags = ["-rostr", "-i src/ext/sysdolphin/include", "-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc"]
 completed = true

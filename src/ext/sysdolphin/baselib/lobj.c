@@ -22,7 +22,6 @@ static inline f64 LObjAbs(f64 x)
 #define LOBJ_POSITION_SCALE 1048576.0F
 #define LOBJ_DEFAULT_SHININESS 50.0F
 #define LOBJ_COLOR_SCALE 255.0F
-#define LOBJ_MAX_ACTIVE 8
 #define LOBJ_NB_SLOTS (LOBJ_MAX_ACTIVE + 1)
 
 static s32 HSD_LightID2Index(GXLightID id);

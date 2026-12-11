@@ -10,7 +10,7 @@ typedef struct _HSD_ObjAllocData {
     u8 limit_enabled : 1; /* honour num_alloc_limit while set */
     u32 unk_04;
     u32 num_alloc;      /* live objects */
-    u32 unk_0C;
+    u32 num_free;
     u32 num_alloc_max;  /* high-water mark */
     u32 num_alloc_limit;
     u32 size_reserved;
