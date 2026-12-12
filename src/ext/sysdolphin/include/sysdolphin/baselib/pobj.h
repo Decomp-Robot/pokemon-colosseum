@@ -41,5 +41,6 @@ HSD_PObj* HSD_PObjLoadDesc(HSD_PObjDesc* desc);
 void HSD_PObjAnimAll(HSD_PObj* pobj);
 void HSD_PObjReqAnimAllByFlags(HSD_PObj* pobj, u32 flags, f32 frame);
 void HSD_PObjAddAnimAll(HSD_PObj* pobj, HSD_PObjAnim* anim);
+void HSD_ClearVtxDesc(void);
 
 #endif

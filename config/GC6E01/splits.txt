@@ -1245,6 +1245,11 @@ ext/sysdolphin/baselib/spline.c:
 	.text       start:0x801B1890 end:0x801B25C4
 	.sdata2     start:0x8047DE00 end:0x8047DE50
 
+ext/sysdolphin/baselib/state.c:
+	.text       start:0x801B25C4 end:0x801B28B8
+	.data       start:0x8036CFA8 end:0x8036CFE8
+	.sbss       start:0x8047B318 end:0x8047B358
+
 ext/sysdolphin/baselib/video.c:
 	.text       start:0x801BF1F0 end:0x801C0270
 	.rodata     start:0x802756F8 end:0x80275780
