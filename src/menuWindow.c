@@ -3,6 +3,7 @@
 #include "app/task/task.h"
 #include "GSAPI/GSdebug.h"
 
+#include <stdarg.h>
 #include <stddef.h>
 
 int menuCloseSync(MenuWindowId windowId, u8 waitUntilClosed) {
@@ -65,7 +66,7 @@ u8 menuWindowIsOpen(MenuWindowId windowId) {
 }
 
 int menuWindowOpen(MenuWindowId windowId, u8 waitForSelection) {
-    return menuWindowOpenEx(windowId, menuWindowGetCurrentId(), NULL, 0, waitForSelection, 0);
+    return menuWindowOpenEx(windowId, menuWindowGetCurrentId(), NULL, MENU_WINDOW_NO_FLAGS, waitForSelection, 0);
 }
 
 int menuWindowOpenEx(MenuWindowId windowId, MenuWindowId parentId, int *selectionOut, u32 flags,
@@ -77,6 +78,7 @@ int menuWindowOpenEx(MenuWindowId windowId, MenuWindowId parentId, int *selectio
     va_start(args, valueCount);
 
     window = menuWindowCreate(selectionOut, windowId, parentId, flags, valueCount, args);
+    va_end(args);
     if (waitForSelection) {
         MenuWindowData *data;
         int selectedRow;
