@@ -5022,6 +5022,10 @@ name = "dbgMenuFight.c"
 completed = true
 
 [[lib.object]]
+name = "dbgMenuFlag.c"
+completed = true
+
+[[lib.object]]
 name = "dbgMenuFightTrainer.c"
 completed = true
 

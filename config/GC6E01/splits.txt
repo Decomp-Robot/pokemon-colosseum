@@ -29,6 +29,13 @@ dbgMenuFight.c:
 	.data       start:0x802E28D0 end:0x802E28EC
 	.sdata      start:0x80478828 end:0x80478838
 
+dbgMenuFlag.c:
+	.text       start:0x80008868 end:0x800096B4
+	.rodata     start:0x80266688 end:0x80266698
+	.bss        start:0x803A19C8 end:0x803A1A48
+	.sdata      start:0x80478838 end:0x80478840
+	.sdata2     start:0x8047B6C8 end:0x8047B6D0
+
 dbgMenuHero.c:
 	.text       start:0x8000BA94 end:0x8000BE74
 	.bss        start:0x803A1A48 end:0x803A1B80

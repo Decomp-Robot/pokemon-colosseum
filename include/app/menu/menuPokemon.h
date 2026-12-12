@@ -9,6 +9,9 @@ typedef enum MenuNumberFormat {
     MENU_NUMBER_UNSIGNED_HEXADECIMAL,
 } MenuNumberFormat;
 
+void menuDrawListFrame(int x, int y, int width, int height);
+void menuDrawWhiteTriangle(int x1, int y1, int x2, int y2, int x3, int y3);
+
 u8 menuInputNumber(int initialValue, u32 *value);
 u8 menuInputNumberEx(int initialValue, int *value, u8 format, u16 x, u16 y, u8 closeAfter);
 

@@ -16,6 +16,7 @@ int menuWindowSetWaitSelection(MenuWindowId windowId, u8 waitForSelection);
 MenuWindowId menuWindowGetCurrentId(void);
 int menuWindowRelease(MenuWindow *window, MenuWindowCloseMode closeMode);
 MenuWindowData *getWindowData(MenuWindowId windowId);
+u8 menuWindowGetVisibleRows(MenuWindowId windowId);
 MenuCursor swapSavedMenuCursor(u16 slot, MenuCursor *cursor);
 
 #ifdef __cplusplus

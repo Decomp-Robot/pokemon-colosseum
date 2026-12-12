@@ -37,6 +37,7 @@ u8 getPokemonGender(Pokemon *pokemon);
 u16 getPokemonHeldItemId(Pokemon *pokemon);
 u16 pokemonGetAbilityId(Pokemon *pokemon);
 u8 getPokemonMarkings(Pokemon *pokemon);
+u8 pokemonIsValid(Pokemon *pokemon);
 
 #ifdef __cplusplus
 }

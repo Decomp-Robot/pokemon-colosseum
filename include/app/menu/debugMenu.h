@@ -45,7 +45,8 @@ typedef enum DbgMenuButton {
 } DbgMenuButton;
 
 typedef struct DbgMenuInput {
-    u8 reserved0[4];
+    u16 buttons;
+    u8 reserved0[2];
     u16 pressed;
     u16 held;
     u8 reserved1[18];
@@ -64,6 +65,12 @@ void dbgMenuEvolveItemUpdate(MenuWindow *window);
 int dbgMenuReliveItemCreate(MenuWindow *window);
 
 void dbgMenuLogShow(MenuWindow *window, struct FloorCommandEntry *entry);
+
+void dbgMenuFlagDrawList(MenuWindow *window);
+void dbgMenuFlagInput(MenuWindow *window);
+void dbgMenuFlagFilteredInput(MenuWindow *window);
+s32 dbgMenuFlagEditValue(void);
+void dbgMenuPokemonParamInput(MenuWindow *window);
 
 #ifdef __cplusplus
 }
