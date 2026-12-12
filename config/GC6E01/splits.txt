@@ -1215,6 +1215,10 @@ ext/sysdolphin/baselib/robj.c:
 	.sbss       start:0x8047B308 end:0x8047B310
 	.sdata2     start:0x8047DD50 end:0x8047DDB8
 
+ext/sysdolphin/baselib/spline.c:
+	.text       start:0x801B1890 end:0x801B25C4
+	.sdata2     start:0x8047DE00 end:0x8047DE50
+
 ext/sysdolphin/baselib/video.c:
 	.text       start:0x801BF1F0 end:0x801C0270
 	.rodata     start:0x802756F8 end:0x80275780
