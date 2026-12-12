@@ -206,9 +206,9 @@ typedef enum BattlePokemonValue {
     BATTLE_POKEMON_VALUE_MAX_HEART_GAUGE,
     BATTLE_POKEMON_VALUE_HEART_GAUGE,
     BATTLE_POKEMON_VALUE_SHADOW_EXPERIENCE,
-    BATTLE_POKEMON_VALUE_UNK199,
+    BATTLE_POKEMON_VALUE_SHADOW_FRIENDSHIP_GAIN,
     BATTLE_POKEMON_VALUE_HYPER_MODE_STATUS,
-    BATTLE_POKEMON_VALUE_UNK201,
+    BATTLE_POKEMON_VALUE_TRAINER_TEMPLATE_INDEX,
     BATTLE_POKEMON_VALUE_UNK202,
     BATTLE_POKEMON_VALUE_UNK203,
     BATTLE_POKEMON_VALUE_PARTY_POKEMON,
@@ -396,11 +396,21 @@ typedef enum PokemonTypeSlot {
     POKEMON_TYPE_SLOT_COUNT,
 } PokemonTypeSlot;
 
+typedef enum PokemonStatusApplyResult {
+    POKEMON_STATUS_APPLY_UNSUPPORTED,
+    POKEMON_STATUS_APPLY_BLOCKED,
+    POKEMON_STATUS_APPLY_ALLOWED,
+} PokemonStatusApplyResult;
+
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 Pokemon *battlePokemonGetRecord(BattlePokemon *pokemon);
+
+#define BATTLE_POKEMON_SPECIES_FROM_DATA 0
+#define BATTLE_POKEMON_NO_INDEX 0
+#define POKEMON_STATUS_SOURCE_NONE 0
 s32 battlePokemonGetValue(void *data, u16 species, BattlePokemonValue value, u16 index);
 void battlePokemonSetValue(void *data, u16 species, BattlePokemonValue value, u16 index, s32 newValue);
 u8 battlePokemonHasStatus(BattlePokemon *pokemon, StatusDescriptor status);
@@ -410,6 +420,18 @@ u16 battlePokemonGetType(BattlePokemon *pokemon, u8 index);
 void battlePokemonSetType(BattlePokemon *pokemon, u8 index, u16 type);
 u16 battlePokemonGetAbility(BattlePokemon *pokemon);
 void battlePokemonSetAbility(BattlePokemon *pokemon, u16 ability);
+u16 getPokemonPrimaryStatus(Pokemon *pokemon);
+void clearPokemonPrimaryStatus(Pokemon *pokemon);
+s8 getPokemonStatusDuration(Pokemon *pokemon, StatusDescriptor status);
+s8 getPokemonStatusTurnsElapsed(Pokemon *pokemon, StatusDescriptor status);
+void setPokemonStatusDuration(Pokemon *pokemon, StatusDescriptor status, s8 turns);
+void setPokemonStatusTurnsElapsed(Pokemon *pokemon, StatusDescriptor status, s8 turns);
+s16 getPokemonStatusCounter(Pokemon *pokemon, StatusDescriptor status);
+void setPokemonStatusCounter(Pokemon *pokemon, StatusDescriptor status, s16 counter);
+u8 getStatusCounterLimit(StatusDescriptor status);
+u8 getPokemonStatusApplyResult(Pokemon *pokemon, u16 statusId);
+void applyPokemonStatus(Pokemon *pokemon, u16 statusId, u16 sourceId);
+void clearPokemonStatus(Pokemon *pokemon, u16 statusId);
 
 #ifdef __cplusplus
 }

@@ -744,7 +744,7 @@ int dbgMenuFightEditBattleOptions(void)
             int value;
 
             if (menuInputNumberEx(dbgFightRateIndex, &value, MENU_NUMBER_UNSIGNED_DECIMAL,
-                                  FIGHT_RATE_INPUT_X, FIGHT_RATE_INPUT_Y, 0) == 0) {
+                                  FIGHT_RATE_INPUT_X, FIGHT_RATE_INPUT_Y, MENU_INPUT_NUMBER_LEAVE_OPEN) == 0) {
                 menuPokemonSelectClose();
             } else {
                 u8 newRate = value;

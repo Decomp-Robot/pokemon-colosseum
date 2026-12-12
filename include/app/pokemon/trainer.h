@@ -1,9 +1,19 @@
 #ifndef APP_POKEMON_TRAINER_H
 #define APP_POKEMON_TRAINER_H
 
-#include "pokemon/types.h"
+#include "app/pokemon/pokemon.h"
 
 typedef struct Trainer Trainer;
+
+typedef enum PokemonTrainerReferenceField {
+    POKEMON_TRAINER_REFERENCE_NONE,
+    POKEMON_TRAINER_REFERENCE_ADDRESS,
+    POKEMON_TRAINER_REFERENCE_UNK2,
+    POKEMON_TRAINER_REFERENCE_UNK3,
+    POKEMON_TRAINER_REFERENCE_UNK4,
+    POKEMON_TRAINER_REFERENCE_UNK5,
+    POKEMON_TRAINER_REFERENCE_UNK6,
+} PokemonTrainerReferenceField;
 
 typedef enum TrainerValueKind {
     TRAINER_VALUE_UNK_0,
@@ -37,6 +47,9 @@ typedef enum TrainerValueKind {
 #ifdef __cplusplus
 extern "C" {
 #endif
+
+const PokemonTrainerReference *pokemonTrainerReferenceGetValue(const PokemonTrainerReference *reference,
+                                                             PokemonTrainerReferenceField field);
 
 extern Trainer *selectedTrainer;
 

@@ -22,7 +22,7 @@ enum DbgMenuResult {
 extern void zz_8005DEE8_(void);
 extern void zz_801293FC_(int trainer, int value);
 extern void zz_801294C4_(int trainer, int value);
-extern void zz_battle_pokemon_init(Pokemon *pokemon);
+extern void pokemonInit(Pokemon *pokemon);
 extern void zz_80129F20_(int trainer, Pokemon *pokemon, int, int, int);
 
 Pokemon dbgPokemonWork;
@@ -62,7 +62,7 @@ int dbgMenuHeroPokemonAdd(void)
         return DBG_MENU_CLOSE;
     }
     if (dbgPokemonWorkInit) {
-        zz_battle_pokemon_init(&dbgPokemonWork);
+        pokemonInit(&dbgPokemonWork);
         dbgPokemonWorkInit = 0;
     }
     if (dbgMenuEditPokemon(&dbgPokemonWork, 0, 0, 0, 0, 0) < 0) {

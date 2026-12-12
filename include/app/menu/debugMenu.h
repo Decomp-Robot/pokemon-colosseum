@@ -72,6 +72,8 @@ void dbgMenuFlagFilteredInput(MenuWindow *window);
 s32 dbgMenuFlagEditValue(void);
 void dbgMenuPokemonParamInput(MenuWindow *window);
 
+extern s32 dbgPokemonParamDelta;
+
 #ifdef __cplusplus
 }
 #endif

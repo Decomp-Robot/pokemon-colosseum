@@ -610,6 +610,9 @@ typedef enum ItemUseResult {
 extern "C" {
 #endif
 
+extern u32 itemCount;
+
+u8 isItemIdValid(u16 itemId);
 ItemData *getItemDataById(u16 itemId);
 u8 getItemGiveIndex(ItemData *data);
 int getItemKind(ItemData *data);

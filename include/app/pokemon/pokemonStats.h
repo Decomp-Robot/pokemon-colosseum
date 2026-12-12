@@ -9,6 +9,10 @@ typedef struct PokemonStats PokemonStats;
 extern "C" {
 #endif
 
+extern u32 *speciesCountPtr;
+extern u32 *natureCountPtr;
+extern u32 *shadowIdLimitPtr;
+
 PokemonStats *getPokemonStatsBySpecies(u16 speciesId);
 u32 getPokemonSpeciesNameMessage(const PokemonStats *stats);
 
