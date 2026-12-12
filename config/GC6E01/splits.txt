@@ -1221,6 +1221,11 @@ ext/sysdolphin/baselib/perf.c:
 	.data       start:0x8036CC40 end:0x8036CCD0
 	.sdata2     start:0x8047DCA8 end:0x8047DCB8
 
+ext/sysdolphin/baselib/random.c:
+	.text       start:0x801ADC08 end:0x801ADD0C
+	.sdata      start:0x80478C90 end:0x80478C98
+	.sdata2     start:0x8047DD40 end:0x8047DD50
+
 ext/sysdolphin/baselib/robj.c:
 	.text       start:0x801ADD0C end:0x801B019C
 	.rodata     start:0x80275168 end:0x802752C0

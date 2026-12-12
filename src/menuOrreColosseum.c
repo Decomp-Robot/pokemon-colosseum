@@ -13,12 +13,8 @@
 
 typedef unsigned long long u64;
 
-extern u32 zz_RNG(void);
 extern u64 OSGetTime(void);
 extern double fmod(double value, double divisor);
-
-/* Shared RNG/time word. */
-extern u32 *lbl_80478C94;
 
 extern const float sFoldAngle;
 extern const float sPositiveSign;
@@ -38,20 +34,20 @@ float zz_800E0BE4_(void)
 
 u32 GetDeckPokemonPtr__8menuOrreFUs(u32 count)
 {
-    u32 low = zz_RNG();
-    u32 shifted = zz_RNG() << 16;
+    u32 low = HSD_Rand();
+    u32 shifted = HSD_Rand() << HSD_RAND_SAMPLE_BITS;
 
     return (shifted | low) % count;
 }
 
 u16 GetTemochiPokemonName__8menuOrreFUs(u16 index)
 {
-    return zz_RNG() & 0xFFFF;
+    return HSD_Rand();
 }
 
 void GetTemochiPokemonFaceID__8menuOrreFUs(u16 index)
 {
-    *lbl_80478C94 = OSGetTime();
+    *HSD_RandSeedPtr = OSGetTime();
 }
 
 float zz_800E0CA0_(float angle)

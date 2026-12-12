@@ -4983,6 +4983,10 @@ name = "ext/sysdolphin/baselib/perf.c"
 completed = true
 
 [[lib.object]]
+name = "ext/sysdolphin/baselib/random.c"
+completed = true
+
+[[lib.object]]
 name = "ext/sysdolphin/baselib/spline.c"
 completed = true
 
