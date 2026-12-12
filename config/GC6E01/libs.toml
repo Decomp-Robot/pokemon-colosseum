@@ -5230,6 +5230,10 @@ completed = true
 extra_cflags = ["-lang=c++"]
 
 [[lib.object]]
+name = "app/mail/mailMain.c"
+completed = true
+
+[[lib.object]]
 name = "app/mail/mail.c"
 completed = true
 

@@ -1314,6 +1314,9 @@ app/memcard/memcard.c:
 app/recovery/recoveryEvent.c:
 	.text       start:0x80255AAC end:0x80255AE4
 
+app/mail/mailMain.c:
+	.text       start:0x80255C18 end:0x80255D7C
+
 app/mail/mail.c:
 	.text       start:0x802569B4 end:0x80256BCC
 

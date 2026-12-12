@@ -6,7 +6,6 @@
 static inline s32 canUseMoveAgainstTarget(BattleDiskFieldData *fieldData, BattlePokemon *attacker, u16 moveId,
                                          BattlePokemon *defender)
 {
-    const s32 MOVE_USE_CHECK_DEFAULT = 0;
     MoveUseResult useResult;
     u16 moveType;
 

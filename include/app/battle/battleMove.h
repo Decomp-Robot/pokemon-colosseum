@@ -453,8 +453,14 @@ typedef enum MoveUseResult {
     MOVE_USE_ALLOWED,
 } MoveUseResult;
 
+typedef enum MoveUseCheckMode {
+    MOVE_USE_CHECK_DEFAULT = 0,
+    MOVE_USE_CHECK_LIMITED = 65534,
+    MOVE_USE_CHECK_LIMITED_WITH_LOCK_ON_CHECK = 65535,
+} MoveUseCheckMode;
+
 MoveUseResult battleMoveCheckUse(BattleDiskFieldData *fieldData, BattlePokemon *attacker, u16 moveId,
-                                BattlePokemon *defender, s32 checkMode);
+                                BattlePokemon *defender, MoveUseCheckMode checkMode);
 
 typedef void (*BattleMoveDamageHook)(BattleDiskFieldData *fieldData, u16 moveId, BattlePokemon *attacker,
                                      BattlePokemon *defender);

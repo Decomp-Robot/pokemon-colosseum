@@ -244,7 +244,7 @@ typedef enum BattlePokemonValue {
     BATTLE_POKEMON_VALUE_SPEED_STAGE,
     BATTLE_POKEMON_VALUE_ACCURACY_STAGE,
     BATTLE_POKEMON_VALUE_EVASION_STAGE,
-    BATTLE_POKEMON_VALUE_UNK237,
+    BATTLE_POKEMON_VALUE_ENTRY_TURN_COUNTDOWN,
     BATTLE_POKEMON_VALUE_MODEL,
     BATTLE_POKEMON_VALUE_GAME_VERSION,
     BATTLE_POKEMON_VALUE_GAME_GENERATION,
@@ -347,7 +347,7 @@ typedef enum StatusDescriptor {
     STATUS_DESCRIPTOR_UNK42,
     STATUS_DESCRIPTOR_UNK43,
     STATUS_DESCRIPTOR_UNK44,
-    STATUS_DESCRIPTOR_UNK45,
+    STATUS_DESCRIPTOR_STOCKPILE,
     STATUS_DESCRIPTOR_UNK46,
     STATUS_DESCRIPTOR_UNK47,
     STATUS_DESCRIPTOR_UNK48,
@@ -428,6 +428,7 @@ void setPokemonStatusDuration(Pokemon *pokemon, StatusDescriptor status, s8 turn
 void setPokemonStatusTurnsElapsed(Pokemon *pokemon, StatusDescriptor status, s8 turns);
 s16 getPokemonStatusCounter(Pokemon *pokemon, StatusDescriptor status);
 void setPokemonStatusCounter(Pokemon *pokemon, StatusDescriptor status, s16 counter);
+s16 battlePokemonGetStatusCounter(BattlePokemon *pokemon, StatusDescriptor status);
 u8 getStatusCounterLimit(StatusDescriptor status);
 u8 getPokemonStatusApplyResult(Pokemon *pokemon, u16 statusId);
 void applyPokemonStatus(Pokemon *pokemon, u16 statusId, u16 sourceId);
