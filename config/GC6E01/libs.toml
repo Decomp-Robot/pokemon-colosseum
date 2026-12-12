@@ -4852,6 +4852,15 @@ name = "ext/metrotrk/CircleBuffer.c"
 completed = true
 
 [[lib]]
+name = "metrotrk_targimpl"
+mw_version = "GC/2.6"
+cflags_extra = ["-use_lmw_stmw on", "-common off", "-inline auto", "-i src/ext/metrotrk", "-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc", "-rostr", "-sdatathreshold=0"]
+progress_category = "sdk"
+[[lib.object]]
+name = "ext/metrotrk/targimpl.c"
+completed = true
+
+[[lib]]
 name = "main"
 mw_version = "GC/2.6"
 cflags_preset = "game"

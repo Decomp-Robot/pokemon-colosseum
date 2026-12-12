@@ -9,7 +9,11 @@ typedef enum DSError {
     kNoMessageBuffersAvailable = 768,
     kMessageBufferFull,
     kMessageBufferEmpty,
-    kDispatchError = 1280
+    kDispatchError = 1280,
+    kInvalidMemory = 1792,
+    kInvalidRegister,
+    kCWDSException,
+    kUnsupportedError
 } DSError;
 
 #endif

@@ -31,6 +31,8 @@ int TRKInputPending(void);
 BOOL TRKGetConnected(void);
 void TRKSetConnected(BOOL connected);
 
+void TRKUARTInterruptHandler(void);
+
 void InitializeProgramEndTrap(void);
 void TRK_board_display(char* text);
 UARTError TRKInitializeIntDrivenUART(u32 baudRate, u8 intDrivenInput, u8 intDrivenOutput,

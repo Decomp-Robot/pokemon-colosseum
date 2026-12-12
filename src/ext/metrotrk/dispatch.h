@@ -31,8 +31,22 @@ typedef enum TRKCommand {
     TRK_CMD_SetOption,
     TRK_CMD_Continue,
     TRK_CMD_Step,
-    TRK_CMD_Stop
+    TRK_CMD_Stop,
+    TRK_CMD_NotifyStopped = 144,
+    TRK_CMD_NotifyException,
+    TRK_CMD_WriteFile = 208,
+    TRK_CMD_ReadFile,
+    TRK_CMD_OpenFile,
+    TRK_CMD_CloseFile,
+    TRK_CMD_PositionFile
 } TRKCommand;
+
+typedef enum DSMessageStepOptions {
+    kDSStepIntoCount,
+    kDSStepIntoRange,
+    kDSStepOverCount = 16,
+    kDSStepOverRange
+} DSMessageStepOptions;
 
 #ifdef __cplusplus
 extern "C" {
