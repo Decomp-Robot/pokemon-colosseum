@@ -463,4 +463,7 @@ s32 battleMoveGetDamage(BattleDiskFieldData *fieldData, u16 moveId, BattlePokemo
                         BattlePokemon *defender, u8 rollCriticalHit, u8 applyDamageVarianceAndSurvivalChecks,
                         BattleMoveDamageHook beforeDamage, BattleMoveDamageHook afterDamage);
 
+s32 battleMoveGetHalfHpRecoveryDamage(BattleDiskFieldData *fieldData, BattlePokemon *attacker,
+                                      u16 moveId, BattlePokemon *defender);
+
 #endif
