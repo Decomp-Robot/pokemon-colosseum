@@ -26,10 +26,10 @@ static inline void HSD_DObjSetRenderMode(HSD_DObj* dobj, HSD_DObjRenderMode mode
     }
 }
 
-static inline void HSD_DObjResolveRefs(HSD_DObj* dobj, HSD_DObj* other)
+static inline void HSD_DObjResolveRefs(HSD_DObj* dobj, HSD_DObjDesc* desc)
 {
-    if (dobj != NULL && other != NULL) {
-        HSD_PObjResolveRefsAll(dobj->pobj, other->pobj);
+    if (dobj != NULL && desc != NULL) {
+        HSD_PObjResolveRefsAll(dobj->pobj, desc->pobj_desc);
     }
 }
 
@@ -132,12 +132,12 @@ void HSD_DObjGetNbVertexAndPolygon(HSD_DObj* dobj, u32* nb_vertex, u32* nb_polyg
     }
 }
 
-void HSD_DObjResolveRefsAll(HSD_DObj* dobj, HSD_DObj* other)
+void HSD_DObjResolveRefsAll(HSD_DObj* dobj, HSD_DObjDesc* desc)
 {
-    while (dobj != NULL && other != NULL) {
-        HSD_DObjResolveRefs(dobj, other);
+    while (dobj != NULL && desc != NULL) {
+        HSD_DObjResolveRefs(dobj, desc);
         dobj = dobj->next;
-        other = other->next;
+        desc = desc->next;
     }
 }
 

@@ -16,12 +16,28 @@ typedef struct _HSD_Obj {
 #define HSD_OBJ_NOREF 0xFFFF
 #define HSD_OBJ_USER_FLAGS 0x3FFFFFFF
 
+static inline void HSD_ObjIncRef(HSD_Obj* o)
+{
+    o->ref_count++;
+    HSD_ASSERT(93, HSD_OBJ(o)->ref_count != HSD_OBJ_NOREF);
+}
+
 static inline void HSD_ObjAddRef(HSD_Obj* o)
 {
     if (o != NULL) {
-        o->ref_count++;
-        HSD_ASSERT(93, HSD_OBJ(o)->ref_count != HSD_OBJ_NOREF);
+        HSD_ObjIncRef(o);
     }
+}
+
+static inline BOOL HSD_ObjDecRefIndividual(HSD_Obj* o)
+{
+    BOOL no_individual_refs = o->ref_count_individual == 0;
+
+    if (no_individual_refs) {
+        return no_individual_refs;
+    }
+    o->ref_count_individual--;
+    return o->ref_count_individual == 0;
 }
 
 static inline void HSD_ObjAddRefIndividual(HSD_Obj* o)
@@ -53,6 +69,11 @@ static inline void HSD_ObjDelete(void* obj)
         HSD_OBJ(obj)->class_info->release(obj);
         HSD_OBJ(obj)->class_info->destroy(obj);
     }
+}
+
+static inline s32 HSD_ObjGetBiasedIndividualRefCount(HSD_Obj* o)
+{
+    return o->ref_count_individual - 1;
 }
 
 #endif

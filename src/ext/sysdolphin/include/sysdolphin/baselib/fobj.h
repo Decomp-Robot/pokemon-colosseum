@@ -53,14 +53,6 @@ typedef enum _HSD_FObjLoadState {
     FOBJ_LOAD_END
 } HSD_FObjLoadState;
 
-typedef union _HSD_ObjData {
-    f32 fv;
-    s32 iv;
-    struct {
-        f32 x, y, z;
-    } p;
-} HSD_ObjData;
-
 typedef struct _HSD_FObj {
     struct _HSD_FObj* next;
     u8* ad;

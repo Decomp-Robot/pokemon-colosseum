@@ -53,7 +53,7 @@ void HSD_DObjReset(HSD_ClassInfo* class_info);
 void HSD_DObjRelease(HSD_DObj* dobj);
 void HSD_DObjDisp(HSD_DObj* dobj, Mtx vmtx, Mtx pmtx, u32 flags);
 void HSD_DObjGetNbVertexAndPolygon(HSD_DObj* dobj, u32* nb_vertex, u32* nb_polygon);
-void HSD_DObjResolveRefsAll(HSD_DObj* dobj, HSD_DObj* other);
+void HSD_DObjResolveRefsAll(HSD_DObj* dobj, HSD_DObjDesc* desc);
 void HSD_DObjRemoveAll(HSD_DObj* dobj);
 HSD_DObj* HSD_DObjLoadDesc(HSD_DObjDesc* desc);
 s32 HSD_DObjLoad(HSD_DObj* obj, HSD_DObjDesc* obj_desc);

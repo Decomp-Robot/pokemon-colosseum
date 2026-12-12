@@ -373,7 +373,7 @@ static inline void FObjUpdateAnim(HSD_FObj* fobj, void* obj,
     default:
         break;
     }
-    obj_update(obj, fobj->obj_type, &fobjdata.fv);
+    obj_update(obj, fobj->obj_type, &fobjdata);
 }
 
 void HSD_FObjInterpretAnim(HSD_FObj* fobj, void* obj,

@@ -5005,6 +5005,9 @@ completed = true
 [[lib.object]]
 name = "ext/sysdolphin/baselib/mobj.c"
 completed = true
+[[lib.object]]
+name = "ext/sysdolphin/baselib/jobj.c"
+completed = true
 
 [[lib]]
 name = "menu"

@@ -44,7 +44,7 @@ typedef enum _HSD_WObjTrack {
 typedef struct _HSD_WObjInfo {
     HSD_ClassInfo parent;
     s32 (*load)(HSD_WObj* wobj, HSD_WObjDesc* desc);
-    void (*update)(void* obj, s32 cmd, f32* value);
+    HSD_AObjUpdateCallback update;
 } HSD_WObjInfo;
 
 static inline void HSD_WObjUnref(HSD_WObj* wobj)
@@ -69,7 +69,7 @@ HSD_WObj* HSD_WObjLoad(HSD_WObjDesc* desc);
 void HSD_WObjInitDesc(HSD_WObj* wobj, HSD_WObjDesc* desc);
 s32 HSD_WObjLoadDesc(HSD_WObj* wobj, HSD_WObjDesc* desc);
 void HSD_WObjInterpretAnim(HSD_WObj* wobj);
-void HSD_WObjUpdate(void* obj, s32 cmd, f32* value);
+void HSD_WObjUpdate(void* obj, s32 cmd, HSD_ObjData* value);
 void HSD_WObjAddAnim(HSD_WObj* wobj, HSD_WObjAnimDesc* desc);
 void HSD_WObjSetFrame(HSD_WObj* wobj, f32 frame);
 void HSD_WObjRemoveAnim(HSD_WObj* wobj);

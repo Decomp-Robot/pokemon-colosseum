@@ -52,12 +52,7 @@ HSD_ZList* zlist_xlu_top = NULL;
 HSD_ZList** zlist_xlu_bottom = &zlist_xlu_top;
 int zlist_xlu_nb = 0;
 
-static const int JOBJ_TRSP_SHIFT = 18;
 static const int DOBJ_TRSP_SHIFT = 1;
-static const u32 JOBJ_PTCL_PENDING = 0x80000000;
-static const u32 JOBJ_PTCL_BANK_MASK = 0x3F;
-static const int JOBJ_PTCL_OFFSET_SHIFT = 6;
-static const u32 JOBJ_PTCL_OFFSET_MASK = 0x3FFFFFC0;
 
 #define ZLIST_NEXT(list, offset) (*(HSD_ZList**) ((u8*) (list) + (offset)))
 
@@ -262,7 +257,7 @@ void HSD_RenderStateUpdate(void)
 {
     HSD_ZList* list;
     HSD_CObj* cobj = HSD_CObjGetCurrent();
-    MtxPtr vmtx = HSD_CObjGetViewingMtxPtrDirect(cobj);
+    MtxPtr vmtx = HSD_CObjGetCachedViewMtx(cobj);
 
     for (list = zlist_texedge_top; list != NULL; list = list->sort.texedge) {
         HSD_JOBJ_METHOD(list->jobj)->disp(list->jobj, list->vmtx ? list->vmtx : vmtx,
@@ -342,7 +337,7 @@ void HSD_JObjDispDObj(HSD_JObj* jobj, Mtx vmtx, HSD_TrspMask trsp_mask,
             HSD_JObjSetupMatrix(jobj);
             if (vmtx == NULL) {
                 cobj = HSD_CObjGetCurrent();
-                vmtx = HSD_CObjGetViewingMtxPtrDirect(cobj);
+                vmtx = HSD_CObjGetCachedViewMtx(cobj);
             }
             HSD_JOBJ_METHOD(jobj)->make_pmtx(jobj, vmtx, pmtx);
             if (trsp & JOBJ_OPA) {

@@ -162,7 +162,7 @@ void HSD_WObjInterpretAnim(HSD_WObj* wobj)
     HSD_RObjInterpretAnim(wobj->robj);
 }
 
-void HSD_WObjUpdate(void* obj, s32 cmd, f32* value)
+void HSD_WObjUpdate(void* obj, s32 cmd, HSD_ObjData* value)
 {
     HSD_WObj* wobj = obj;
     HSD_JObj* jp;
@@ -173,28 +173,28 @@ void HSD_WObjUpdate(void* obj, s32 cmd, f32* value)
     }
     switch (cmd) {
     case HSD_WOBJ_TRACK_PATH:
-        if (*value < 0.0) {
-            *value = 0.0f;
+        if (value->fv < 0.0) {
+            value->fv = 0.0f;
         }
-        if (1.0 < *value) {
-            *value = 1.0f;
+        if (1.0 < value->fv) {
+            value->fv = 1.0f;
         }
         HSD_ASSERT(152, wobj->aobj);
         jp = (HSD_JObj*) wobj->aobj->obj;
         HSD_ASSERT(154, jp);
         HSD_ASSERT(155, jp->u.spline);
-        HSD_SplineEvaluate(&pos, jp->u.spline, *value);
+        HSD_SplineEvaluate(&pos, jp->u.spline, value->fv);
         HSD_WObjSetPosition(wobj, &pos);
         wobj->flags |= WOBJ_FLAG_LOCAL_POS;
         break;
     case HSD_WOBJ_TRACK_X:
-        WObjSetPositionX(wobj, *value);
+        WObjSetPositionX(wobj, value->fv);
         break;
     case HSD_WOBJ_TRACK_Y:
-        WObjSetPositionY(wobj, *value);
+        WObjSetPositionY(wobj, value->fv);
         break;
     case HSD_WOBJ_TRACK_Z:
-        WObjSetPositionZ(wobj, *value);
+        WObjSetPositionZ(wobj, value->fv);
         break;
     }
 }

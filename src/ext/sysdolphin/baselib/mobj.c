@@ -32,14 +32,14 @@ void HSD_MObjAddAnim(HSD_MObj* mobj, HSD_MObjAnimDesc* desc)
 void HSD_MObjReqAnimByFlags(HSD_MObj* mobj, u32 flags, f32 frame)
 {
     if (mobj != NULL) {
-        if ((flags & HSD_MOBJ_RENDER_ANIM_FRAME) != 0) {
+        if ((flags & HSD_ANIM_FRAME_MOBJ) != 0) {
             HSD_AObjSetFrame(mobj->aobj, frame);
         }
         HSD_TObjReqAnimAllByFlags(mobj->tobj, flags, frame);
     }
 }
 
-void HSD_MObjSetParam(void* obj, s32 track, f32* value)
+void HSD_MObjSetParam(void* obj, s32 track, HSD_ObjData* value)
 {
     HSD_MObj* mobj;
 
@@ -56,7 +56,7 @@ void HSD_MObjSetParam(void* obj, s32 track, f32* value)
         if (mobj->mat == NULL) {
             return;
         }
-        r = *value;
+        r = value->fv;
         if (r <= 0.0f) {
             r = 0.0f;
         } else if (r >= 1.0f) {
@@ -71,7 +71,7 @@ void HSD_MObjSetParam(void* obj, s32 track, f32* value)
         if (mobj->mat == NULL) {
             return;
         }
-        g = *value;
+        g = value->fv;
         if (g <= 0.0f) {
             g = 0.0f;
         } else if (g >= 1.0f) {
@@ -86,7 +86,7 @@ void HSD_MObjSetParam(void* obj, s32 track, f32* value)
         if (mobj->mat == NULL) {
             return;
         }
-        b = *value;
+        b = value->fv;
         if (b <= 0.0f) {
             b = 0.0f;
         } else if (b >= 1.0f) {
@@ -101,7 +101,7 @@ void HSD_MObjSetParam(void* obj, s32 track, f32* value)
         if (mobj->mat == NULL) {
             return;
         }
-        r = *value;
+        r = value->fv;
         if (r <= 0.0f) {
             r = 0.0f;
         } else if (r >= 1.0f) {
@@ -116,7 +116,7 @@ void HSD_MObjSetParam(void* obj, s32 track, f32* value)
         if (mobj->mat == NULL) {
             return;
         }
-        g = *value;
+        g = value->fv;
         if (g <= 0.0f) {
             g = 0.0f;
         } else if (g >= 1.0f) {
@@ -131,7 +131,7 @@ void HSD_MObjSetParam(void* obj, s32 track, f32* value)
         if (mobj->mat == NULL) {
             return;
         }
-        b = *value;
+        b = value->fv;
         if (b <= 0.0f) {
             b = 0.0f;
         } else if (b >= 1.0f) {
@@ -146,7 +146,7 @@ void HSD_MObjSetParam(void* obj, s32 track, f32* value)
         if (mobj->mat == NULL) {
             return;
         }
-        alpha = 1.0f - *value;
+        alpha = 1.0f - value->fv;
         if (alpha <= 0.0f) {
             alpha = 0.0f;
         } else if (alpha >= 1.0f) {
@@ -161,7 +161,7 @@ void HSD_MObjSetParam(void* obj, s32 track, f32* value)
         if (mobj->mat == NULL) {
             return;
         }
-        r = *value;
+        r = value->fv;
         if (r <= 0.0f) {
             r = 0.0f;
         } else if (r >= 1.0f) {
@@ -176,7 +176,7 @@ void HSD_MObjSetParam(void* obj, s32 track, f32* value)
         if (mobj->mat == NULL) {
             return;
         }
-        g = *value;
+        g = value->fv;
         if (g <= 0.0f) {
             g = 0.0f;
         } else if (g >= 1.0f) {
@@ -191,7 +191,7 @@ void HSD_MObjSetParam(void* obj, s32 track, f32* value)
         if (mobj->mat == NULL) {
             return;
         }
-        b = *value;
+        b = value->fv;
         if (b <= 0.0f) {
             b = 0.0f;
         } else if (b >= 1.0f) {
@@ -206,7 +206,7 @@ void HSD_MObjSetParam(void* obj, s32 track, f32* value)
         if (mobj->pe == NULL) {
             return;
         }
-        ref0 = *value;
+        ref0 = value->fv;
         if (ref0 <= 0.0f) {
             ref0 = 0.0f;
         } else if (ref0 >= 1.0f) {
@@ -221,7 +221,7 @@ void HSD_MObjSetParam(void* obj, s32 track, f32* value)
         if (mobj->pe == NULL) {
             return;
         }
-        ref1 = *value;
+        ref1 = value->fv;
         if (ref1 <= 0.0f) {
             ref1 = 0.0f;
         } else if (ref1 >= 1.0f) {
@@ -236,7 +236,7 @@ void HSD_MObjSetParam(void* obj, s32 track, f32* value)
         if (mobj->pe == NULL) {
             return;
         }
-        dstAlpha = *value;
+        dstAlpha = value->fv;
         if (dstAlpha <= 0.0f) {
             dstAlpha = 0.0f;
         } else if (dstAlpha >= 1.0f) {

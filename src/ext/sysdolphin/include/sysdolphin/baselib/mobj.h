@@ -151,7 +151,7 @@ void HSD_MObjSetup(HSD_MObj* mobj, u32 flags);
 s32 HSD_MObjLoad(HSD_MObj* mobj, HSD_MObjDesc* desc);
 HSD_TExp* HSD_MObjMakeTExp(HSD_MObj* mobj, HSD_TObj* tobj, HSD_TExp** texp);
 void HSD_MObjSubmitTExp(HSD_MObj* mobj, HSD_TObj* tobj, u32 flags);
-void HSD_MObjSetParam(void* mobj, s32 track, f32* value);
+void HSD_MObjSetParam(void* mobj, s32 track, HSD_ObjData* value);
 void HSD_MObjUnset(HSD_MObj* mobj, u32 flags);
 void HSD_MObjUpdateTExp(HSD_MObj* mobj);
 void HSD_MObjSetDefaultClass(HSD_ClassInfo* info);

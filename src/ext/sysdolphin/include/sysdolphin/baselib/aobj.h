@@ -1,6 +1,7 @@
 #ifndef SYSDOLPHIN_BASELIB_AOBJ_H
 #define SYSDOLPHIN_BASELIB_AOBJ_H
 
+#include <dolphin/mtx.h>
 #include <dolphin/types.h>
 #include "sysdolphin/baselib/debug.h"
 #include "sysdolphin/baselib/objalloc.h"
@@ -82,7 +83,21 @@ typedef void (*AObjCallbackOwnerKindFloat)(HSD_AObj* aobj, void* owner, AObjObje
 typedef void (*AObjCallbackOwnerKindS32)(HSD_AObj* aobj, void* owner, AObjObjectKind kind, s32 value);
 typedef void (*AObjCallbackOwnerKindU32)(HSD_AObj* aobj, void* owner, AObjObjectKind kind, u32 value);
 
-typedef void (*HSD_AObjUpdateCallback)(void* obj, s32 track, f32* value);
+typedef enum _HSD_AnimFrameFlags {
+    HSD_ANIM_FRAME_JOBJ = 1 << 0,
+    HSD_ANIM_FRAME_MOBJ = 1 << 2,
+    HSD_ANIM_FRAME_POBJ = 1 << 3,
+    HSD_ANIM_FRAME_TOBJ = 1 << 4,
+    HSD_ANIM_FRAME_ROBJ = 1 << 7
+} HSD_AnimFrameFlags;
+
+typedef union _HSD_ObjData {
+    f32 fv;
+    s32 iv;
+    Vec p;
+} HSD_ObjData;
+
+typedef void (*HSD_AObjUpdateCallback)(void* obj, s32 track, HSD_ObjData* value);
 
 typedef enum _AObjFlag {
     AOBJ_STOPPED = 0x40000000u,

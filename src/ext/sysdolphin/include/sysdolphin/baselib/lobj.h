@@ -126,7 +126,7 @@ struct _HSD_LightAnim {
 typedef struct _HSD_LObjInfo {
     HSD_ClassInfo parent;
     s32 (*load)(HSD_LObj* lobj, HSD_LightDesc* desc);
-    void (*update)(void* obj, s32 cmd, f32* value);
+    HSD_AObjUpdateCallback update;
 } HSD_LObjInfo;
 
 extern HSD_LObjInfo hsd_LObjInfo;
@@ -146,7 +146,7 @@ void HSD_LObjRelease(void* obj);
 void HSD_LObjAddAnim(HSD_LObj* lobj, HSD_LightAnim* anim);
 HSD_LObj* HSD_LObjLoadDesc(HSD_LightDesc* desc);
 s32 HSD_LObjLoad(HSD_LObj* lobj, HSD_LightDesc* desc);
-void HSD_LObjUpdate(void* obj, s32 cmd, f32* value);
+void HSD_LObjUpdate(void* obj, s32 cmd, HSD_ObjData* value);
 
 BOOL HSD_LObjGetInterest(HSD_LObj* lobj, Vec* interest);
 void HSD_LObjSetInterest(HSD_LObj* lobj, Vec* interest);

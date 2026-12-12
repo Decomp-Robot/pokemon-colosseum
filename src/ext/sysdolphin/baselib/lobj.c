@@ -409,7 +409,7 @@ void HSD_LObjRemoveAnim(HSD_LObj* lobj)
     }
 }
 
-void HSD_LObjUpdate(void* obj, s32 cmd, f32* value)
+void HSD_LObjUpdate(void* obj, s32 cmd, HSD_ObjData* value)
 {
     HSD_LObj* lobj = obj;
 
@@ -419,7 +419,7 @@ void HSD_LObjUpdate(void* obj, s32 cmd, f32* value)
 
     switch (cmd) {
     case HSD_A_LOBJ_HIDDEN:
-        if (*value >= 0.5) {
+        if (value->fv >= 0.5) {
             lobj->flags &= ~HSD_LOBJ_HIDDEN;
         } else {
             lobj->flags |= HSD_LOBJ_HIDDEN;
@@ -428,53 +428,53 @@ void HSD_LObjUpdate(void* obj, s32 cmd, f32* value)
     case HSD_A_LOBJ_ATTN_A0:
     case HSD_A_LOBJ_SPOT_A0:
         if (lobj->flags & HSD_LOBJ_ATTN) {
-            lobj->u.attn.a0 = *value;
+            lobj->u.attn.a0 = value->fv;
         } else {
-            lobj->u.spot.cutoff = *value;
+            lobj->u.spot.cutoff = value->fv;
         }
         break;
     case HSD_A_LOBJ_ATTN_A1:
     case HSD_A_LOBJ_SPOT_A1:
         if (lobj->flags & HSD_LOBJ_ATTN) {
-            lobj->u.attn.a1 = *value;
+            lobj->u.attn.a1 = value->fv;
         } else {
-            lobj->u.spot.ref_dist = *value;
+            lobj->u.spot.ref_dist = value->fv;
         }
         break;
     case HSD_A_LOBJ_ATTN_A2:
     case HSD_A_LOBJ_SPOT_A2:
         if (lobj->flags & HSD_LOBJ_ATTN) {
-            lobj->u.attn.a2 = *value;
+            lobj->u.attn.a2 = value->fv;
         } else {
-            lobj->u.spot.ref_br = *value;
+            lobj->u.spot.ref_br = value->fv;
         }
         break;
     case HSD_A_LOBJ_ATTN_K0:
         if (lobj->flags & HSD_LOBJ_ATTN) {
-            lobj->u.attn.k0 = *value;
+            lobj->u.attn.k0 = value->fv;
         }
         break;
     case HSD_A_LOBJ_ATTN_K1:
         if (lobj->flags & HSD_LOBJ_ATTN) {
-            lobj->u.attn.k1 = *value;
+            lobj->u.attn.k1 = value->fv;
         }
         break;
     case HSD_A_LOBJ_ATTN_K2:
         if (lobj->flags & HSD_LOBJ_ATTN) {
-            lobj->u.attn.k2 = *value;
+            lobj->u.attn.k2 = value->fv;
         }
         break;
     case HSD_A_LOBJ_COL_R:
-        lobj->color.r = LObjColorValue(*value);
+        lobj->color.r = LObjColorValue(value->fv);
         break;
     case HSD_A_LOBJ_COL_G:
-        lobj->color.g = LObjColorValue(*value);
+        lobj->color.g = LObjColorValue(value->fv);
         break;
     case HSD_A_LOBJ_COL_B:
-        lobj->color.b = LObjColorValue(*value);
+        lobj->color.b = LObjColorValue(value->fv);
         break;
     case HSD_A_LOBJ_COL_A:
-        lobj->color.a = LObjColorValue(*value);
+        lobj->color.a = LObjColorValue(value->fv);
         break;
     default:
         break;

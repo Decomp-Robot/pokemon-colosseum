@@ -62,14 +62,14 @@ HSD_RObj* HSD_RObjFind(HSD_RObj* robj, u32 type, u32 subtype)
         if (rp_type != type) {
             continue;
         }
-        if (subtype == 0 || HSD_RObjGetSubType(rp) == subtype) {
+        if (subtype == HSD_RObjSubtype_Any || HSD_RObjGetSubType(rp) == subtype) {
             return rp;
         }
     }
     return NULL;
 }
 
-void HSD_RObjInterpretAnimCallback(void* obj, s32 track, f32* value)
+void HSD_RObjInterpretAnimCallback(void* obj, s32 track, HSD_ObjData* value)
 {
     HSD_RObj* robj = obj;
 
@@ -80,7 +80,7 @@ void HSD_RObjInterpretAnimCallback(void* obj, s32 track, f32* value)
         return;
     }
 
-    if (*value >= 0.5) {
+    if (value->fv >= 0.5) {
         robj->flags |= HSD_RObjFlag_Enable;
     } else {
         robj->flags &= ~HSD_RObjFlag_Enable;
@@ -122,7 +122,7 @@ void HSD_RObjSetFrameWithFlag(HSD_RObj* robj, u32 flags, f32 frame)
         return;
     }
     while (robj != NULL) {
-        if (robj != NULL && robj->aobj != NULL && (flags & HSD_RObjFrameFlag_Anim)) {
+        if (robj != NULL && robj->aobj != NULL && (flags & HSD_ANIM_FRAME_ROBJ)) {
             HSD_AObjSetFrame(robj->aobj, frame);
         }
         robj = robj->next;
@@ -198,7 +198,7 @@ s32 HSD_RObjGetAveragePosition(HSD_RObj* robj, u32 subtype, Vec* out)
 static void HSD_RObjEmitBasis(HSD_JObj* jobj, Vec* avg1, Vec* ref_axis, Vec* scale, HSD_AObjUpdateCallback cb)
 {
     Vec cross;
-    Vec tmp;
+    HSD_ObjData basis;
 
     PSVECCrossProduct(avg1, ref_axis, &cross);
 
@@ -206,22 +206,22 @@ static void HSD_RObjEmitBasis(HSD_JObj* jobj, Vec* avg1, Vec* ref_axis, Vec* sca
     PSVECScale(&cross, &cross, HSD_SqrtfBits(1.0f / (1e-10f + PSVECDotProduct(&cross, &cross))));
     PSVECCrossProduct(&cross, avg1, ref_axis);
 
-    tmp.x = avg1->x * scale->x;
-    tmp.y = avg1->y * scale->x;
-    tmp.z = avg1->z * scale->x;
-    cb(jobj, HSD_RTrack_AxisX, (f32*) &tmp);
+    basis.p.x = avg1->x * scale->x;
+    basis.p.y = avg1->y * scale->x;
+    basis.p.z = avg1->z * scale->x;
+    cb(jobj, HSD_RTrack_AxisX, &basis);
 
-    tmp.x = ref_axis->x * scale->y;
-    tmp.y = ref_axis->y * scale->y;
-    tmp.z = ref_axis->z * scale->y;
-    cb(jobj, HSD_RTrack_AxisY, (f32*) &tmp);
+    basis.p.x = ref_axis->x * scale->y;
+    basis.p.y = ref_axis->y * scale->y;
+    basis.p.z = ref_axis->z * scale->y;
+    cb(jobj, HSD_RTrack_AxisY, &basis);
 
-    tmp.x = cross.x * scale->z;
-    tmp.y = cross.y * scale->z;
-    tmp.z = cross.z * scale->z;
-    cb(jobj, HSD_RTrack_AxisZ, (f32*) &tmp);
+    basis.p.x = cross.x * scale->z;
+    basis.p.y = cross.y * scale->z;
+    basis.p.z = cross.z * scale->z;
+    cb(jobj, HSD_RTrack_AxisZ, &basis);
 
-    cb(jobj, HSD_RTrack_Apply, NULL);
+    cb(jobj, HSD_RTrack_ExtractRotation, NULL);
 }
 
 void HSD_RObjEvalBasis(HSD_RObj* robj, HSD_JObj* jobj, HSD_AObjUpdateCallback cb)
@@ -242,7 +242,7 @@ void HSD_RObjEvalBasis(HSD_RObj* robj, HSD_JObj* jobj, HSD_AObjUpdateCallback cb
     pos.z = obj->mtx[2][3];
     PSVECSubtract(&avg1, &pos, &avg1);
 
-    if (HSD_RObjGetAveragePosition(robj, 3, &ref_axis) != 0) {
+    if (HSD_RObjGetAveragePosition(robj, HSD_RObjJObjSubtype_BendReference, &ref_axis) != 0) {
         PSVECSubtract(&ref_axis, &pos, &ref_axis);
     } else if (fabsf(1.0f - PSVECDotProduct(&avg1, &ref_axis)) < (f64) 1e-10f) {
         ref_axis.x = 0.0f;
@@ -276,7 +276,7 @@ void HSD_RObjEvalAxis(HSD_RObj* robj, HSD_JObj* jobj, HSD_AObjUpdateCallback cb)
     s32 track;
     HSD_JObj* obj = jobj;
     Mtx mtx;
-    Vec axis;
+    HSD_ObjData axis;
     s32 i;
 
     HSD_ASSERT(630, obj);
@@ -293,21 +293,21 @@ void HSD_RObjEvalAxis(HSD_RObj* robj, HSD_JObj* jobj, HSD_AObjUpdateCallback cb)
     for (i = 0; i < 3; i++) {
         f32 factor;
 
-        axis.x = mtx[0][i];
-        axis.y = mtx[1][i];
-        axis.z = mtx[2][i];
+        axis.p.x = mtx[0][i];
+        axis.p.y = mtx[1][i];
+        axis.p.z = mtx[2][i];
 
-        factor = HSD_RObjGetAxisFactor(obj, &axis, i);
+        factor = HSD_RObjGetAxisFactor(obj, &axis.p, i);
 
         track = i;
-        axis.x *= factor;
-        axis.y *= factor;
-        axis.z *= factor;
+        axis.p.x *= factor;
+        axis.p.y *= factor;
+        axis.p.z *= factor;
 
-        cb(obj, axis_tracks[track], (f32*) &axis);
+        cb(obj, axis_tracks[track], &axis);
     }
 
-    cb(obj, HSD_RTrack_Apply, NULL);
+    cb(obj, HSD_RTrack_ExtractRotation, NULL);
 }
 
 void HSD_RObjEvalClamp(HSD_RObj* robj, HSD_JObj* obj, HSD_AObjUpdateCallback cb)
@@ -331,66 +331,66 @@ void HSD_RObjEvalClamp(HSD_RObj* robj, HSD_JObj* obj, HSD_AObjUpdateCallback cb)
     for (rp = robj; rp != NULL; rp = rp->next) {
         if (HSD_RObjGetType(rp) == HSD_RObjType_Float) {
             switch (HSD_RObjGetSubType(rp)) {
-            case 0:
+            case HSD_RObjFloatSubtype_None:
                 continue;
-            case 1:
-                if (jobj->rotation.x < rp->u.fvalue[0]) {
-                    jobj->rotation.x = rp->u.fvalue[0];
+            case HSD_RObjFloatSubtype_MinimumXRotation:
+                if (jobj->rotation.x < rp->u.scalar) {
+                    jobj->rotation.x = rp->u.scalar;
                 }
                 break;
-            case 2:
-                if (jobj->rotation.x > rp->u.fvalue[0]) {
-                    jobj->rotation.x = rp->u.fvalue[0];
+            case HSD_RObjFloatSubtype_MaximumXRotation:
+                if (jobj->rotation.x > rp->u.scalar) {
+                    jobj->rotation.x = rp->u.scalar;
                 }
                 break;
-            case 3:
-                if (jobj->rotation.y < rp->u.fvalue[0]) {
-                    jobj->rotation.y = rp->u.fvalue[0];
+            case HSD_RObjFloatSubtype_MinimumYRotation:
+                if (jobj->rotation.y < rp->u.scalar) {
+                    jobj->rotation.y = rp->u.scalar;
                 }
                 break;
-            case 4:
-                if (jobj->rotation.y > rp->u.fvalue[0]) {
-                    jobj->rotation.y = rp->u.fvalue[0];
+            case HSD_RObjFloatSubtype_MaximumYRotation:
+                if (jobj->rotation.y > rp->u.scalar) {
+                    jobj->rotation.y = rp->u.scalar;
                 }
                 break;
-            case 5:
-                if (jobj->rotation.z < rp->u.fvalue[0]) {
-                    jobj->rotation.z = rp->u.fvalue[0];
+            case HSD_RObjFloatSubtype_MinimumZRotation:
+                if (jobj->rotation.z < rp->u.scalar) {
+                    jobj->rotation.z = rp->u.scalar;
                 }
                 break;
-            case 6:
-                if (jobj->rotation.z > rp->u.fvalue[0]) {
-                    jobj->rotation.z = rp->u.fvalue[0];
+            case HSD_RObjFloatSubtype_MaximumZRotation:
+                if (jobj->rotation.z > rp->u.scalar) {
+                    jobj->rotation.z = rp->u.scalar;
                 }
                 break;
-            case 7:
-                if (jobj->translate.x < rp->u.fvalue[0]) {
-                    jobj->translate.x = rp->u.fvalue[0];
+            case HSD_RObjFloatSubtype_MinimumXTranslation:
+                if (jobj->translate.x < rp->u.scalar) {
+                    jobj->translate.x = rp->u.scalar;
                 }
                 break;
-            case 8:
-                if (jobj->translate.x > rp->u.fvalue[0]) {
-                    jobj->translate.x = rp->u.fvalue[0];
+            case HSD_RObjFloatSubtype_MaximumXTranslation:
+                if (jobj->translate.x > rp->u.scalar) {
+                    jobj->translate.x = rp->u.scalar;
                 }
                 break;
-            case 9:
-                if (jobj->translate.y < rp->u.fvalue[0]) {
-                    jobj->translate.y = rp->u.fvalue[0];
+            case HSD_RObjFloatSubtype_MinimumYTranslation:
+                if (jobj->translate.y < rp->u.scalar) {
+                    jobj->translate.y = rp->u.scalar;
                 }
                 break;
-            case 10:
-                if (jobj->translate.y > rp->u.fvalue[0]) {
-                    jobj->translate.y = rp->u.fvalue[0];
+            case HSD_RObjFloatSubtype_MaximumYTranslation:
+                if (jobj->translate.y > rp->u.scalar) {
+                    jobj->translate.y = rp->u.scalar;
                 }
                 break;
-            case 11:
-                if (jobj->translate.y < rp->u.fvalue[0]) {
-                    jobj->translate.y = rp->u.fvalue[0];
+            case HSD_RObjFloatSubtype_UNK11:
+                if (jobj->translate.y < rp->u.scalar) {
+                    jobj->translate.y = rp->u.scalar;
                 }
                 break;
-            case 12:
-                if (jobj->translate.y > rp->u.fvalue[0]) {
-                    jobj->translate.y = rp->u.fvalue[0];
+            case HSD_RObjFloatSubtype_UNK12:
+                if (jobj->translate.y > rp->u.scalar) {
+                    jobj->translate.y = rp->u.scalar;
                 }
                 break;
             default:
@@ -408,14 +408,14 @@ void HSD_RObjEvalClamp(HSD_RObj* robj, HSD_JObj* obj, HSD_AObjUpdateCallback cb)
 void HSD_RObjInterpret(HSD_RObj* robj, HSD_JObj* jobj, HSD_AObjUpdateCallback cb)
 {
     HSD_RObj* rp;
-    Vec avg;
+    HSD_ObjData position;
 
     if (robj == NULL) {
         return;
     }
 
-    if (HSD_RObjGetAveragePosition(robj, 1, &avg) != 0) {
-        cb(jobj, HSD_RTrack_AveragePosition, (f32*) &avg);
+    if (HSD_RObjGetAveragePosition(robj, HSD_RObjJObjSubtype_TargetPosition, &position.p) != 0) {
+        cb(jobj, HSD_RTrack_AveragePosition, &position);
         cb(jobj, HSD_RTrack_Translate, NULL);
     }
 
@@ -485,16 +485,16 @@ HSD_RObj* HSD_RObjLoad(HSD_RObjDesc* desc)
             s32 subtype = robj->flags & HSD_RObjFlag_SubtypeMask;
 
             switch (subtype) {
-            case 1:
-            case 2:
-            case 3:
-            case 4:
-            case 5:
-            case 6:
-                robj->u.fvalue[0] = desc->u.fvalue * DEG_TO_RAD;
+            case HSD_RObjFloatSubtype_MinimumXRotation:
+            case HSD_RObjFloatSubtype_MaximumXRotation:
+            case HSD_RObjFloatSubtype_MinimumYRotation:
+            case HSD_RObjFloatSubtype_MaximumYRotation:
+            case HSD_RObjFloatSubtype_MinimumZRotation:
+            case HSD_RObjFloatSubtype_MaximumZRotation:
+                robj->u.scalar = desc->u.fvalue * DEG_TO_RAD;
                 break;
             default:
-                robj->u.fvalue[0] = desc->u.fvalue;
+                robj->u.scalar = desc->u.fvalue;
                 break;
             }
             break;
@@ -507,8 +507,8 @@ HSD_RObj* HSD_RObjLoad(HSD_RObjDesc* desc)
             robj->flags &= ~HSD_RObjFlag_TypeMask;
             break;
         case HSD_RObjType_FloatPair:
-            robj->u.fvalue[0] = desc->u.pfvalue[0];
-            robj->u.fvalue[1] = desc->u.pfvalue[1];
+            robj->u.fvalue[HSD_RObjFloatPair_BoneLength] = desc->u.pfvalue[HSD_RObjFloatPair_BoneLength];
+            robj->u.fvalue[HSD_RObjFloatPair_RootTwist] = desc->u.pfvalue[HSD_RObjFloatPair_RootTwist];
             break;
         default:
             HSD_ERR(893, "unexpected type of robj.\n");
@@ -574,7 +574,7 @@ void HSD_RValueEval(HSD_RValue* rvalue, u32 track, HSD_JObj* jobj, HSD_AObjUpdat
     Quaternion euler;
     HSD_RValueNode* recount_node;
     s32 bit;
-    Vec value;
+    HSD_ObjData value;
 
     if ((u32) (rvalue->nb_bits + 65536) == 65535) {
         nb_bits = 0;
@@ -697,16 +697,16 @@ void HSD_RValueEval(HSD_RValue* rvalue, u32 track, HSD_JObj* jobj, HSD_AObjUpdat
     }
 
     if (rvalue->is_bytecode) {
-        value.x = HSD_EvalBytecode(rvalue->u.bytecode, arg_buf, rvalue->nb_bits);
+        value.fv = HSD_EvalBytecode(rvalue->u.bytecode, arg_buf, rvalue->nb_bits);
     } else {
-        value.x = rvalue->u.eval(arg_buf);
+        value.fv = rvalue->u.eval(arg_buf);
     }
 
     if ((track - 1 <= 1) || track == 3) {
-        value.x = DEG_TO_RAD * value.x;
+        value.fv = DEG_TO_RAD * value.fv;
     }
 
-    cb(jobj, track, (f32*) &value);
+    cb(jobj, track, &value);
 }
 
 f32 HSD_RValueEvalZero(f32* args)

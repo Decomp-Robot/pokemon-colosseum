@@ -41,7 +41,7 @@ typedef struct _HSD_Class {
 extern HSD_ClassInfo hsdClass;
 
 HSD_ClassInfo* HSD_ClassSearch(const char* name);
-BOOL hsdIsDescendantOf(HSD_ClassInfo* class_info, HSD_ClassInfo* parent_info);
+BOOL hsdIsDescendantOf(HSD_ClassInfo* class_info, void* parent_info);
 void* hsdNew(HSD_ClassInfo* class_info);
 void HSD_ClassFree(void* ptr, u32 size);
 void* HSD_ClassAlloc(u32 size);

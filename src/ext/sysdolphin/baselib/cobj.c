@@ -1071,7 +1071,7 @@ void HSD_CObjUpdateAnim(HSD_CObj* cobj)
     }
 }
 
-void HSD_CObjSetParam(void* obj, s32 type, f32* val)
+void HSD_CObjSetParam(void* obj, s32 type, HSD_ObjData* val)
 {
     HSD_CObj* cobj = obj;
     Vec pos;
@@ -1082,45 +1082,45 @@ void HSD_CObjSetParam(void* obj, s32 type, f32* val)
     switch (type) {
     case COBJ_TRACK_EYE_X:
         HSD_CObjGetEyePos(cobj, &pos);
-        pos.x = *val;
+        pos.x = val->fv;
         HSD_CObjSetEyePos(cobj, &pos);
         break;
     case COBJ_TRACK_EYE_Y:
         HSD_CObjGetEyePos(cobj, &pos);
-        pos.y = *val;
+        pos.y = val->fv;
         HSD_CObjSetEyePos(cobj, &pos);
         break;
     case COBJ_TRACK_EYE_Z:
         HSD_CObjGetEyePos(cobj, &pos);
-        pos.z = *val;
+        pos.z = val->fv;
         HSD_CObjSetEyePos(cobj, &pos);
         break;
     case COBJ_TRACK_INTEREST_X:
         HSD_CObjGetInterest(cobj, &pos);
-        pos.x = *val;
+        pos.x = val->fv;
         HSD_CObjSetInterest(cobj, &pos);
         break;
     case COBJ_TRACK_INTEREST_Y:
         HSD_CObjGetInterest(cobj, &pos);
-        pos.x = *val;
+        pos.x = val->fv;
         HSD_CObjSetInterest(cobj, &pos);
         break;
     case COBJ_TRACK_INTEREST_Z:
         HSD_CObjGetInterest(cobj, &pos);
-        pos.x = *val;
+        pos.x = val->fv;
         HSD_CObjSetInterest(cobj, &pos);
         break;
     case COBJ_TRACK_ROLL:
-        HSD_CObjSetUp(cobj, *val);
+        HSD_CObjSetUp(cobj, val->fv);
         break;
     case COBJ_TRACK_FOV:
-        HSD_CObjSetFov(cobj, *val);
+        HSD_CObjSetFov(cobj, val->fv);
         break;
     case COBJ_TRACK_NEAR:
-        HSD_CObjSetNear(cobj, *val);
+        HSD_CObjSetNear(cobj, val->fv);
         break;
     case COBJ_TRACK_FAR:
-        HSD_CObjSetFar(cobj, *val);
+        HSD_CObjSetFar(cobj, val->fv);
         break;
     }
 }

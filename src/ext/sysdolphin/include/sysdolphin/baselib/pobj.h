@@ -35,7 +35,7 @@ struct _HSD_PObjAnimDesc {
 
 void HSD_PObjClearMtxMark(HSD_PObj* pobj, u32 mark);
 void HSD_PObjGetNbVertexAndPolygon(HSD_PObj* pobj, u32* nb_vertex, u32* nb_polygon);
-void HSD_PObjResolveRefsAll(HSD_PObj* pobj, HSD_PObj* other);
+void HSD_PObjResolveRefsAll(HSD_PObj* pobj, HSD_PObjDesc* desc);
 void HSD_PObjRemoveAll(HSD_PObj* pobj);
 HSD_PObj* HSD_PObjLoadDesc(HSD_PObjDesc* desc);
 void HSD_PObjAnimAll(HSD_PObj* pobj);

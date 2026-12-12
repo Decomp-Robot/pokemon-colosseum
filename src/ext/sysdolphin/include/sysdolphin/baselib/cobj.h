@@ -42,7 +42,7 @@ typedef enum _HSD_CObjFlags {
 typedef struct _HSD_CObjInfo {
     HSD_ClassInfo info;
     s32 (*load)(HSD_CObj* cobj, HSD_CObjDesc* desc);
-    void (*update)(void* obj, s32 type, f32* value);
+    HSD_AObjUpdateCallback update;
 } HSD_CObjInfo;
 
 typedef struct _HSD_CObjAnim {
@@ -119,11 +119,11 @@ HSD_CObj* HSD_CObjLoad(HSD_CObjDesc* desc);
 s32 HSD_CObjLoadData(HSD_CObj* cobj, HSD_CObjDesc* desc);
 HSD_CObj* HSD_CObjNew(void);
 HSD_CObj* HSD_CObjGetCurrent(void);
-void HSD_CObjSetParam(void* obj, s32 type, f32* value);
+void HSD_CObjSetParam(void* obj, s32 type, HSD_ObjData* value);
 void HSD_CObjUpdateViewMtx(HSD_CObj* cobj);
 MtxPtr HSD_CObjGetViewMtx(HSD_CObj* cobj);
 
-static inline MtxPtr HSD_CObjGetViewingMtxPtrDirect(HSD_CObj* cobj)
+static inline MtxPtr HSD_CObjGetCachedViewMtx(HSD_CObj* cobj)
 {
     return cobj->view_mtx;
 }

@@ -27,7 +27,7 @@ HSD_ClassInfo* HSD_ClassSearch(const char* name)
     return NULL;
 }
 
-BOOL hsdIsDescendantOf(HSD_ClassInfo* class_info, HSD_ClassInfo* parent_info)
+BOOL hsdIsDescendantOf(HSD_ClassInfo* class_info, void* parent_info)
 {
     HSD_ClassInfo* info;
     HSD_ClassInfo* parent;

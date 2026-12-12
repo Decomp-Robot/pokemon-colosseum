@@ -5,6 +5,11 @@
 #include <dolphin/types.h>
 #include <sysdolphin/baselib/jobj.h>
 
+static const u32 JOBJ_PTCL_PENDING = 0x80000000;
+static const u32 JOBJ_PTCL_BANK_MASK = 0x3F;
+static const int JOBJ_PTCL_OFFSET_SHIFT = 6;
+static const u32 JOBJ_PTCL_OFFSET_MASK = 0x3FFFFFC0;
+
 void _HSD_DispForgetMemory(void);
 void HSD_ZListInitAllocData(void);
 void HSD_EraseRect(f32 top, f32 bottom, f32 left, f32 right, f32 z,

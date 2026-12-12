@@ -23,8 +23,6 @@ typedef enum _HSD_RObjFlag {
     HSD_RObjFlag_SubtypeMask = 0x0FFFFFFF
 } HSD_RObjFlag;
 
-#define HSD_RObjFrameFlag_Anim 0x80
-
 typedef enum _HSD_RObjType {
     HSD_RObjType_RValue = 0x00000000,
     HSD_RObjType_JObj = 0x10000000,
@@ -33,14 +31,44 @@ typedef enum _HSD_RObjType {
     HSD_RObjType_FloatPair = 0x40000000
 } HSD_RObjType;
 
+static const u32 HSD_RObjSubtype_Any = 0;
+
+typedef enum _HSD_RObjJObjSubtype {
+    HSD_RObjJObjSubtype_TargetPosition = 1,
+    HSD_RObjJObjSubtype_BendReference = 3
+} HSD_RObjJObjSubtype;
+
+typedef enum _HSD_RObjFloatSubtype {
+    HSD_RObjFloatSubtype_None,
+    HSD_RObjFloatSubtype_MinimumXRotation,
+    HSD_RObjFloatSubtype_MaximumXRotation,
+    HSD_RObjFloatSubtype_MinimumYRotation,
+    HSD_RObjFloatSubtype_MaximumYRotation,
+    HSD_RObjFloatSubtype_MinimumZRotation,
+    HSD_RObjFloatSubtype_MaximumZRotation,
+    HSD_RObjFloatSubtype_MinimumXTranslation,
+    HSD_RObjFloatSubtype_MaximumXTranslation,
+    HSD_RObjFloatSubtype_MinimumYTranslation,
+    HSD_RObjFloatSubtype_MaximumYTranslation,
+    HSD_RObjFloatSubtype_UNK11,
+    HSD_RObjFloatSubtype_UNK12
+} HSD_RObjFloatSubtype;
+
+static const u32 HSD_RObjFloatPair_BendPositive = 1 << 2;
+
+typedef enum _HSD_RObjFloatPairIndex {
+    HSD_RObjFloatPair_BoneLength,
+    HSD_RObjFloatPair_RootTwist
+} HSD_RObjFloatPairIndex;
+
 typedef enum _HSD_RObjTrack {
     HSD_RTrack_Enable = 1,
     HSD_RTrack_AxisX = 50,
     HSD_RTrack_AxisY = 51,
     HSD_RTrack_AxisZ = 52,
     HSD_RTrack_AveragePosition = 53,
-    HSD_RTrack_UNK54 = 54,
-    HSD_RTrack_Apply = 55,
+    HSD_RTrack_ExtractSRT = 54,
+    HSD_RTrack_ExtractRotation = 55,
     HSD_RTrack_Translate = 56,
     HSD_RTrack_Scale = 57
 } HSD_RObjTrack;
@@ -91,6 +119,7 @@ struct _HSD_RObj {
     union {
         HSD_JObj* jobj;
         HSD_RValue rvalue;
+        f32 scalar;
         f32 fvalue[2];
     } u;
     HSD_AObj* aobj;
@@ -152,7 +181,7 @@ void HSD_RObjSetFrame(HSD_RObj* robj, f32 frame);
 void HSD_RObjSetFrameWithFlag(HSD_RObj* robj, u32 flags, f32 frame);
 void HSD_RObjRemoveAnim(HSD_RObj* robj);
 void HSD_RObjInterpretAnim(HSD_RObj* robj);
-void HSD_RObjInterpretAnimCallback(void* obj, s32 track, f32* value);
+void HSD_RObjInterpretAnimCallback(void* obj, s32 track, HSD_ObjData* value);
 void HSD_RObjInterpret(HSD_RObj* robj, HSD_JObj* jobj, HSD_AObjUpdateCallback cb);
 void HSD_RObjEvalBasis(HSD_RObj* robj, HSD_JObj* jobj, HSD_AObjUpdateCallback cb);
 void HSD_RObjEvalAxis(HSD_RObj* robj, HSD_JObj* jobj, HSD_AObjUpdateCallback cb);
