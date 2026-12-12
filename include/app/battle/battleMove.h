@@ -456,4 +456,11 @@ typedef enum MoveUseResult {
 MoveUseResult battleMoveCheckUse(BattleDiskFieldData *fieldData, BattlePokemon *attacker, u16 moveId,
                                 BattlePokemon *defender, s32 checkMode);
 
+typedef void (*BattleMoveDamageHook)(BattleDiskFieldData *fieldData, u16 moveId, BattlePokemon *attacker,
+                                     BattlePokemon *defender);
+
+s32 battleMoveGetDamage(BattleDiskFieldData *fieldData, u16 moveId, BattlePokemon *attacker,
+                        BattlePokemon *defender, u8 rollCriticalHit, u8 applyDamageVarianceAndSurvivalChecks,
+                        BattleMoveDamageHook beforeDamage, BattleMoveDamageHook afterDamage);
+
 #endif

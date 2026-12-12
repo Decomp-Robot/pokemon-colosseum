@@ -5206,6 +5206,10 @@ name = "app/battle/moveEffects.c"
 completed = true
 
 [[lib.object]]
+name = "app/script/script.c"
+completed = true
+
+[[lib.object]]
 name = "app/memcard/memcard.c"
 completed = true
 
