@@ -5,6 +5,7 @@ typedef enum DSError {
     kUARTError = -1,
     kNoError,
     kInternalError,
+    kInvalidArgumentError,
     kEventQueueFull = 256,
     kNoMessageBuffersAvailable = 768,
     kMessageBufferFull,
@@ -16,7 +17,8 @@ typedef enum DSError {
     kUnsupportedError,
     kMemoryAccessError,
     kRegisterAccessError,
-    kUnsupportedAccessError
+    kUnsupportedAccessError,
+    kNoReplyError = 2048
 } DSError;
 
 #endif

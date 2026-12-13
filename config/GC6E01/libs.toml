@@ -4814,7 +4814,7 @@ completed = true
 name = "metrotrk"
 mw_version = "GC/2.6"
 cflags_preset = "base"
-cflags_extra = ["-use_lmw_stmw on", "-common off", "-inline auto", "-i src/ext/metrotrk", "-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc"]
+cflags_extra = ["-use_lmw_stmw on", "-common off", "-inline auto", "-i src/ext/metrotrk", "-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc", "-rostr"]
 progress_category = "sdk"
 [[lib.object]]
 name = "ext/metrotrk/mem_TRK.c"
@@ -4830,19 +4830,19 @@ extra_cflags = ["-i src/ext/metrotrk", "-i src/ext/dolsdk2001/include", "-i src/
 completed = true
 [[lib.object]]
 name = "ext/metrotrk/nubinit.c"
-extra_cflags = ["-i src/ext/metrotrk", "-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc", "-rostr", "-sdatathreshold=0"]
+extra_cflags = ["-i src/ext/metrotrk", "-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc", "-sdatathreshold=0"]
 completed = true
 [[lib.object]]
 name = "ext/metrotrk/msg.c"
-extra_cflags = ["-i src/ext/metrotrk", "-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc", "-rostr", "-sdatathreshold=0"]
+extra_cflags = ["-i src/ext/metrotrk", "-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc", "-sdatathreshold=0"]
 completed = true
 [[lib.object]]
 name = "ext/metrotrk/msgbuf.c"
-extra_cflags = ["-i src/ext/metrotrk", "-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc", "-rostr", "-sdatathreshold=0"]
+extra_cflags = ["-i src/ext/metrotrk", "-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc", "-sdatathreshold=0"]
 completed = true
 [[lib.object]]
 name = "ext/metrotrk/serpoll.c"
-extra_cflags = ["-i src/ext/metrotrk", "-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc", "-rostr"]
+extra_cflags = ["-i src/ext/metrotrk", "-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc"]
 completed = true
 [[lib.object]]
 name = "ext/metrotrk/usr_put.c"
@@ -4850,7 +4850,10 @@ extra_cflags = ["-i src/ext/metrotrk", "-i src/ext/dolsdk2001/include", "-i src/
 completed = true
 [[lib.object]]
 name = "ext/metrotrk/dispatch.c"
-extra_cflags = ["-i src/ext/metrotrk", "-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc", "-rostr"]
+extra_cflags = ["-i src/ext/metrotrk", "-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc"]
+completed = true
+[[lib.object]]
+name = "ext/metrotrk/support.c"
 completed = true
 [[lib.object]]
 name = "ext/metrotrk/dolphin_trk.c"
