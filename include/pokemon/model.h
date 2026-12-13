@@ -238,6 +238,14 @@ typedef enum PokemonModelSize {
     POKEMON_MODEL_SIZE_LARGEST
 } PokemonModelSize;
 
+typedef enum PokemonAnimGroup {
+    POKEMON_ANIM_GROUP_NONE,
+    POKEMON_ANIM_GROUP_ATTACK,
+    POKEMON_ANIM_GROUP_DAMAGE,
+    POKEMON_ANIM_GROUP_SPECIAL,
+    POKEMON_ANIM_GROUP_WZX
+} PokemonAnimGroup;
+
 #ifdef __cplusplus
 extern "C" {
 #endif

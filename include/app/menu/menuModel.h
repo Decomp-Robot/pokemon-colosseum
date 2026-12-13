@@ -72,10 +72,10 @@ extern "C" {
 int menuModelInit(MenuModel *model, int width, int height);
 int menuModelSetResource(MenuModel *model, u32 modelId);
 int menuModelSetPokemon(MenuModel *model, BattlePokemon *pokemon);
-int menuModelMatchesPokemon(MenuModel *model, BattlePokemon *pokemon);
+u8 menuModelMatchesPokemon(MenuModel *model, BattlePokemon *pokemon);
 int menuModelSetMotion(MenuModel *model, int motion);
 int menuModelCancelLoad(MenuModel *model);
-int menuModelWait(MenuModel *model, u8 wait);
+u8 menuModelWait(MenuModel *model, u8 wait);
 GStexture *menuModelRender(MenuModel *model);
 int menuModelTerm(MenuModel *model);
 

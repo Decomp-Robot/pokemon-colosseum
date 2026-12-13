@@ -19,31 +19,14 @@ static const int MENU_MODEL_MAX_INSTANCES = 4;
 static const int MENU_MODEL_MIN_SIZE = 256;
 static const int MENU_MODEL_MAX_WIDTH = 640;
 static const int MENU_MODEL_MAX_HEIGHT = 480;
-static const u16 POKEMON_ANIM_GROUP_WZX = 4;
+static const float MENU_MODEL_RESOURCE_ANIMATION_SPEED = 0.5f;
+static const float MENU_MODEL_PREVIEW_FOV = 35.0f;
+static const float MENU_MODEL_PREVIEW_DISTANCE_SCALE = 0.8f;
+static const int MENU_MODEL_PREVIEW_PITCH_DEGREES = -5;
+static const int MENU_MODEL_PREVIEW_YAW_DEGREES = 15;
 
 static u8 pokemonModelPoolInitialized;
 static int menuModelCount;
-
-static inline int menuModelParamMatches(const MenuModelParam *param, const MenuModelParam *spec)
-{
-    if (param->kind == spec->kind) {
-        if (param->kind != MENU_MODEL_RESOURCE) {
-            if (param->key.pokemon.modelId == spec->key.pokemon.modelId &&
-                param->key.pokemon.wzxId == spec->key.pokemon.wzxId &&
-                param->animation.personality == spec->animation.personality &&
-                param->shiny == spec->shiny) {
-                return 1;
-            }
-        } else {
-            if (param->key.modelId == spec->key.modelId) {
-                return 1;
-            }
-        }
-    }
-    return 0;
-}
-
-#define DEG_TO_RAD(angle) ((float)((angle) * (HSD_PI / 180.0)))
 
 static int menuModelFrameModel(MenuModel *model)
 {
@@ -115,15 +98,15 @@ static int menuModelFrameModel(MenuModel *model)
         return 0;
     }
     GScameraGetPerspective(model->camera, &fov, &aspect, &nearPlane, &farPlane);
-    aspect = (float)model->width / (float)model->height;
-    fov = 35.0f;
+    aspect = (float)model->width / model->height;
+    fov = MENU_MODEL_PREVIEW_FOV;
     if (size.x > size.y) {
         extent = size.x;
     } else {
         extent = size.y;
     }
-    halfFovTan = (float)tan(fov * (float)(HSD_PI / 360.0));
-    distance = 0.8f * (extent / sizeScale) / halfFovTan;
+    halfFovTan = tan(fov * (HSD_DEG_TO_RAD_F * 0.5f));
+    distance = MENU_MODEL_PREVIEW_DISTANCE_SCALE * (extent / sizeScale) / halfFovTan;
     distance *= speciesScale;
     vecSet(&eye, 1.0f, anchor.y, distance);
     GScameraSetEye(model->camera, &eye);
@@ -202,14 +185,15 @@ static int menuModelLoadThread(MenuModel *model)
             }
             if (GSmodelTexAnimIsEnabled(model->activeModel.resource)) {
                 GSmodelSelectAnimation(model->activeModel.resource, model->current.animation.motion);
-                GSmodelSetAnimationSpeed(model->activeModel.resource, 0.5f);
+                GSmodelSetAnimationSpeed(model->activeModel.resource, MENU_MODEL_RESOURCE_ANIMATION_SPEED);
                 GSmodelStartAnimation(model->activeModel.resource);
             }
             GSmodelSetVisible(model->activeModel.resource, FALSE);
             instance = model->activeModel.resource;
         }
         GSmodelSetAnimationLoop(instance, GS_MODEL_ANIMATION_LOOP);
-        vecSet(&rotation, DEG_TO_RAD(-5), DEG_TO_RAD(15), 0.0f);
+        vecSet(&rotation, MENU_MODEL_PREVIEW_PITCH_DEGREES * HSD_DEG_TO_RAD_F,
+               MENU_MODEL_PREVIEW_YAW_DEGREES * HSD_DEG_TO_RAD_F, 0.0f);
         GSmodelSetRotation(instance, &rotation);
         menuModelFrameModel(model);
         model->state = MENU_MODEL_STATE_LOADED;
@@ -225,7 +209,8 @@ int menuModelInit(MenuModel *model, int width, int height)
     Vec rotation = { 0.0f, 0.0f, 0.0f };
     Vec lightInterest = { 0.0f, 0.0f, 0.0f };
     Vec white = { 255.0f, 255.0f, 255.0f };
-    Vec black = { 80.0f, 80.0f, 80.0f };
+    const float ambientIntensity = 80.0f;
+    Vec ambientColor = { ambientIntensity, ambientIntensity, ambientIntensity };
     int i;
 
     if (model == NULL) {
@@ -278,7 +263,7 @@ int menuModelInit(MenuModel *model, int width, int height)
         switch (i) {
         case MENU_MODEL_AMBIENT_LIGHT:
             GSlightSetKind(light, GS_LIGHT_AMBIENT);
-            GSlightSetColor(light, &black);
+            GSlightSetColor(light, &ambientColor);
             break;
         case MENU_MODEL_FILL_LIGHT:
             GSlightSetKind(light, GS_LIGHT_POINT);
@@ -354,6 +339,23 @@ int menuModelTerm(MenuModel *model)
     return 1;
 }
 
+static inline u8 menuModelParamMatches(const MenuModelParam *param, const MenuModelParam *spec)
+{
+    if (param->kind == spec->kind) {
+        if (param->kind != MENU_MODEL_RESOURCE) {
+            if (param->key.pokemon.modelId == spec->key.pokemon.modelId &&
+                param->key.pokemon.wzxId == spec->key.pokemon.wzxId &&
+                param->animation.personality == spec->animation.personality &&
+                param->shiny == spec->shiny) {
+                return 1;
+            }
+        } else if (param->key.modelId == spec->key.modelId) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
 static inline void menuModelParamFromPokemon(MenuModelParam *spec, BattlePokemon *pokemon)
 {
     u16 species;
@@ -376,24 +378,7 @@ static inline void menuModelParamFromPokemon(MenuModelParam *spec, BattlePokemon
     spec->shiny = battlePokemonGetValue(pokemon, 0, BATTLE_POKEMON_VALUE_IS_SHINY, 0);
 }
 
-int menuModelMatchesPokemon(MenuModel *model, BattlePokemon *pokemon)
-{
-    MenuModelParam spec;
-    int result;
-
-    if (model == NULL) {
-        return 0;
-    }
-    menuModelParamFromPokemon(&spec, pokemon);
-    if (model->loading != 0) {
-        result = menuModelParamMatches(&model->requested, &spec);
-    } else {
-        result = menuModelParamMatches(&model->current, &spec);
-    }
-    return result;
-}
-
-static inline int menuModelMatchesResource(MenuModel *model, u32 modelId)
+static inline u8 menuModelMatchesResource(MenuModel *model, u32 modelId)
 {
     MenuModelParam spec;
 
@@ -403,21 +388,35 @@ static inline int menuModelMatchesResource(MenuModel *model, u32 modelId)
     spec.kind = MENU_MODEL_RESOURCE;
     spec.key.modelId = modelId;
     spec.animation.motion = 0;
-    if (model->loading != 0) {
+    if (model->loading) {
         return menuModelParamMatches(&model->requested, &spec);
     }
     return menuModelParamMatches(&model->current, &spec);
 }
 
-int menuModelSetResource(MenuModel *model, u32 modelId)
+u8 menuModelMatchesPokemon(MenuModel *model, BattlePokemon *pokemon)
 {
-    u8 matches;
+    MenuModelParam spec;
+    u8 result;
 
     if (model == NULL) {
         return 0;
     }
-    matches = menuModelMatchesResource(model, modelId);
-    if (matches != 0) {
+    menuModelParamFromPokemon(&spec, pokemon);
+    if (model->loading) {
+        result = menuModelParamMatches(&model->requested, &spec);
+    } else {
+        result = menuModelParamMatches(&model->current, &spec);
+    }
+    return result;
+}
+
+int menuModelSetResource(MenuModel *model, u32 modelId)
+{
+    if (model == NULL) {
+        return 0;
+    }
+    if (menuModelMatchesResource(model, modelId) != 0) {
         return 0;
     }
     switch (model->state) {
@@ -448,13 +447,10 @@ int menuModelSetResource(MenuModel *model, u32 modelId)
 
 int menuModelSetPokemon(MenuModel *model, BattlePokemon *pokemon)
 {
-    u8 matches;
-
     if (model == NULL) {
         return 0;
     }
-    matches = menuModelMatchesPokemon(model, pokemon);
-    if (matches != 0) {
+    if (menuModelMatchesPokemon(model, pokemon)) {
         return 0;
     }
     switch (model->state) {
@@ -503,7 +499,7 @@ int menuModelCancelLoad(MenuModel *model)
     return 1;
 }
 
-int menuModelWait(MenuModel *model, u8 wait)
+u8 menuModelWait(MenuModel *model, u8 wait)
 {
     if (model == NULL) {
         return 0;
@@ -528,6 +524,7 @@ GStexture *menuModelRender(MenuModel *model)
         GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_SET,
         GX_LESS, GX_GREATER, GX_AOP_OR, GX_NEVER
     };
+
     GSmodel *instance;
     GScamera *savedCamera;
     u16 savedScissorLeft;
@@ -618,15 +615,15 @@ int menuModelSetMotion(MenuModel *model, int motion)
     if (model == NULL) {
         return 0;
     }
-    if (model->loading != 0) {
+    if (model->loading) {
         if (model->requested.kind == MENU_MODEL_RESOURCE) {
             model->requested.animation.motion = motion;
         }
     } else if (model->current.kind == MENU_MODEL_RESOURCE) {
         model->current.animation.motion = motion;
-        if (GSmodelTexAnimIsEnabled(model->activeModel.resource) != 0) {
+        if (GSmodelTexAnimIsEnabled(model->activeModel.resource)) {
             GSmodelSelectAnimation(model->activeModel.resource, model->current.animation.motion);
-            GSmodelSetAnimationSpeed(model->activeModel.resource, 0.5f);
+            GSmodelSetAnimationSpeed(model->activeModel.resource, MENU_MODEL_RESOURCE_ANIMATION_SPEED);
             GSmodelStartAnimation(model->activeModel.resource);
         }
     }

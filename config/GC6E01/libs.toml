@@ -5128,14 +5128,20 @@ name = "floorRead.c"
 completed = true
 
 [[lib.object]]
-name = "menuModel.c"
-completed = false
-extra_cflags = ["-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc", "-i src/ext/sysdolphin/include"]
-
-[[lib.object]]
 name = "menuWindow.c"
 completed = true
 extra_cflags = ["-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc"]
+
+[[lib]]
+name = "menu_model_deferred"
+mw_version = "GC/2.6"
+cflags_preset = "game"
+progress_category = "game"
+cflags_extra = ["-use_lmw_stmw on", "-opt nopeephole", "-str reuse,readonly", "-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/os", "-i src/ext/dolsdk2001/include/libc", "-inline auto,deferred"]
+[[lib.object]]
+name = "menuModel.c"
+completed = true
+extra_cflags = ["-i src/ext/sysdolphin/include"]
 
 [[lib]]
 name = "app"
