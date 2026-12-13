@@ -9,7 +9,18 @@
 void srand(unsigned int seed);
 int rand(void);
 void abort(void);
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 void exit(int status);
+void free(void *ptr);
+
+#ifdef __cplusplus
+}
+#endif
+
 size_t wcstombs(char *dest, const wchar_t *src, size_t max);
 void qsort(void *base, size_t count, size_t elementSize,
            int (*compare)(const void *, const void *));

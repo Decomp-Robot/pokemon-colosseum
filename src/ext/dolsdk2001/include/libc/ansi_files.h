@@ -10,6 +10,45 @@ extern "C" {
 typedef unsigned long __file_handle;
 typedef unsigned long fpos_t;
 
+enum __file_kinds {
+    __closed_file,
+    __disk_file,
+    __console_file,
+    __unavailable_file
+};
+
+enum __open_modes {
+    __must_exist,
+    __create_if_necessary,
+    __create_or_truncate
+};
+
+enum __file_orientation {
+    __unoriented,
+    __char_oriented,
+    __wide_oriented
+};
+
+enum __io_modes {
+    __read = 1,
+    __write = 2,
+    __read_write = __read | __write,
+    __append = 4
+};
+
+enum __io_states {
+    __neutral,
+    __writing,
+    __reading,
+    __rereading
+};
+
+enum __buffer_modes {
+    __no_buffering,
+    __line_buffering,
+    __full_buffering
+};
+
 typedef struct _file_modes {
     unsigned int open_mode : 2;
     unsigned int io_mode : 3;
@@ -43,10 +82,10 @@ typedef struct _FILE {
     wchar_t ungetc_wide_buffer[2];
     unsigned long position;
     unsigned char *buffer;
-    unsigned long buffer_size;
+    size_t buffer_size;
     unsigned char *buffer_ptr;
-    unsigned long buffer_length;
-    unsigned long buffer_alignment;
+    size_t buffer_length;
+    unsigned long buffer_alignment_mask;
     unsigned long save_buffer_length;
     unsigned long buffer_position;
     __pos_proc position_fn;
@@ -66,6 +105,10 @@ typedef struct _files {
 
 extern files __files;
 
+int __flush_all(void);
+void __close_all(void);
+extern void (*__stdio_exit)(void);
+
 enum __io_results {
     __no_io_error,
     __io_error,
@@ -74,6 +117,7 @@ enum __io_results {
 
 int __read_console(__file_handle handle, unsigned char* buffer, size_t* count, __idle_proc idleProc);
 int __write_console(__file_handle handle, unsigned char* buffer, size_t* count, __idle_proc idleProc);
+int __close_file(__file_handle handle);
 
 #ifdef __cplusplus
 }

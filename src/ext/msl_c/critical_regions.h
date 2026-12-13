@@ -20,6 +20,7 @@ extern "C" {
 
 void __begin_critical_region(int region);
 void __end_critical_region(int region);
+void __kill_critical_regions(void);
 
 #ifdef __cplusplus
 }

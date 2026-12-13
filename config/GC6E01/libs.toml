@@ -417,6 +417,18 @@ mw_version = "GC/2.6"
 cflags_preset = "runtime"
 progress_category = "sdk"
 [[lib.object]]
+name = "ext/msl_c/abort_exit.c"
+completed = true
+
+[[lib.object]]
+name = "ext/msl_c/alloc.c"
+completed = true
+
+[[lib.object]]
+name = "ext/msl_c/ansi_files.c"
+completed = true
+
+[[lib.object]]
 name = "ext/msl_c/ansi_fp.c"
 extra_cflags = ["-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc"]
 completed = true

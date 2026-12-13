@@ -44,6 +44,7 @@ cflags_base = [
     "-multibyte",
     "-i include",
     "-i build/$VERSION/include",
+    "-i src/ext/dolsdk2001/include",
     "-DBUILD_VERSION=$VERSION_NUM",
     "-DVERSION_$VERSION",
 ]

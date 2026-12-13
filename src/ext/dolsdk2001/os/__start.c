@@ -1,5 +1,6 @@
 #include <dolphin.h>
 #include <dolphin/os.h>
+#include <libc/stdlib.h>
 
 // internal header
 #include "__os.h"
@@ -34,7 +35,6 @@ typedef struct __bss_init_info {
 
 __declspec(section ".init") extern __bss_init_info _bss_init_info[];
 extern int main(int argc, char* argv[]);
-extern void exit(int);
 
 __declspec(section ".init") extern void __init_hardware(void);
 __declspec(section ".init") extern void __flush_cache(void* address, unsigned int size);

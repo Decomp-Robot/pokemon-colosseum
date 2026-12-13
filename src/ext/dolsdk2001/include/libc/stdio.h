@@ -5,6 +5,12 @@
 #include <stddef.h>
 #include "ansi_files.h"
 
+#define EOF (-1)
+
+#define _IONBF __no_buffering
+#define _IOLBF __line_buffering
+#define _IOFBF __full_buffering
+
 #define stdout (&__files._stdout)
 
 #ifdef __cplusplus
@@ -17,6 +23,8 @@ int sprintf(char *s, const char *format, ...);
 int vprintf(const char *format, va_list arg);
 int vsprintf(char *s, const char *format, va_list arg);
 size_t fwrite(const void *buffer, size_t size, size_t count, FILE *stream);
+int fflush(FILE *stream);
+int fclose(FILE *stream);
 
 #ifdef __cplusplus
 }
