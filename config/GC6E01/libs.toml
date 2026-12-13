@@ -5015,6 +5015,10 @@ completed = true
 name = "ext/sysdolphin/baselib/state.c"
 completed = true
 
+[[lib.object]]
+name = "ext/sysdolphin/baselib/util.c"
+completed = true
+
 # MetroTRK, the target-resident debugger library. The retail DOL keeps its
 # Portable/mem_TRK.o member in the always-linked .init region.
 
