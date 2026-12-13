@@ -30,6 +30,8 @@ UARTError TRKReadUARTN(void* buffer, u32 length);
 int TRKInputPending(void);
 BOOL TRKGetConnected(void);
 void TRKSetConnected(BOOL connected);
+void TRKSetSerialOutput(u8 enabled);
+u8 TRKGetSerialOutput(void);
 
 void TRKUARTInterruptHandler(void);
 

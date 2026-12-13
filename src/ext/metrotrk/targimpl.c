@@ -374,10 +374,9 @@ static asm void WriteFPSCR(register const f64* value) {
     blr
 }
 
-DSError TRKTargetAccessARAM(u32 mainAddress, u32 aramAddress, u32* length, BOOL read) {
+DSError TRKTargetAccessARAM(u8* buffer, u32 aramAddress, size_t* length, BOOL read) {
     DSError error = kNoError;
     TRKExceptionStatus savedStatus = gTRKExceptionStatus;
-    u8* buffer = (u8*)mainAddress;
 
     gTRKExceptionStatus.exceptionDetected = FALSE;
     if (read) {

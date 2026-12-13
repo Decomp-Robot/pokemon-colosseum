@@ -175,7 +175,7 @@ DSError TRKTargetStepOutOfRange(u32 rangeStart, u32 rangeEnd, BOOL stepOver);
 DSError TRKTargetSingleStep(u32 count, BOOL stepOver);
 DSError TRKTargetAddStopInfo(TRKBuffer* buffer);
 void TRKTargetAddExceptionInfo(TRKBuffer* buffer);
-DSError TRKTargetAccessARAM(u32 mainAddress, u32 aramAddress, u32* length, BOOL read);
+DSError TRKTargetAccessARAM(u8* buffer, u32 aramAddress, size_t* length, BOOL read);
 DSError TRKTargetAccessMemory(void* data, u32 start, size_t* length,
                               MemoryAccessOptions accessOptions, BOOL read);
 DSError TRKTargetReadInstruction(void* data, u32 start);

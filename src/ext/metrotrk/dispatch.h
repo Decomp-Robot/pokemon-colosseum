@@ -32,6 +32,7 @@ typedef enum TRKCommand {
     TRK_CMD_Continue,
     TRK_CMD_Step,
     TRK_CMD_Stop,
+    TRK_CMD_ReplyAck = 128,
     TRK_CMD_NotifyStopped = 144,
     TRK_CMD_NotifyException,
     TRK_CMD_WriteFile = 208,

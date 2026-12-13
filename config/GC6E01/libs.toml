@@ -4864,6 +4864,15 @@ name = "ext/metrotrk/CircleBuffer.c"
 completed = true
 
 [[lib]]
+name = "metrotrk_msghndlr"
+mw_version = "GC/2.6"
+cflags_extra = ["-use_lmw_stmw on", "-common off", "-inline auto", "-i src/ext/metrotrk", "-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc", "-rostr", "-sdatathreshold=0", "-sdata2threshold=0"]
+progress_category = "sdk"
+[[lib.object]]
+name = "ext/metrotrk/msghndlr.c"
+completed = true
+
+[[lib]]
 name = "metrotrk_targimpl"
 mw_version = "GC/2.6"
 cflags_extra = ["-use_lmw_stmw on", "-common off", "-inline auto", "-i src/ext/metrotrk", "-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc", "-rostr", "-sdatathreshold=0"]

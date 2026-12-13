@@ -13,7 +13,10 @@ typedef enum DSError {
     kInvalidMemory = 1792,
     kInvalidRegister,
     kCWDSException,
-    kUnsupportedError
+    kUnsupportedError,
+    kMemoryAccessError,
+    kRegisterAccessError,
+    kUnsupportedAccessError
 } DSError;
 
 #endif
