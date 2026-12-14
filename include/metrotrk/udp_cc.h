@@ -1,12 +1,11 @@
 #ifndef METROTRK_UDP_CC_H
 #define METROTRK_UDP_CC_H
 
+#include <metrotrk/comm.h>
+
 #ifdef __cplusplus
 extern "C" {
 #endif
-
-struct OSContext;
-typedef void (*TRKCommCallback)(long channel, struct OSContext* context);
 
 typedef enum UDPChannelResult {
     kUDPChannelUnavailable = -1,

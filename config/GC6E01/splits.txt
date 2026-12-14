@@ -567,6 +567,12 @@ ext/metrotrk/targimpl.c:
 ext/metrotrk/UDP_Stubs.c:
 	.text       start:0x800C3BB8 end:0x800C3C00
 
+ext/metrotrk/cust_connection/cc/exi2/GCN/EXI2_DDH_GCN/main.c:
+	.text       start:0x800C3C00 end:0x800C3F44
+	.rodata     start:0x8026FC98 end:0x8026FD78
+	.bss        start:0x803FED78 end:0x803FF598
+	.sbss       start:0x8047A9E0 end:0x8047A9E8
+
 ext/metrotrk/CircleBuffer.c:
 	.text       start:0x800C3F44 end:0x800C41AC
 
