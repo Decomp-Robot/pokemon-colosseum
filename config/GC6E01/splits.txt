@@ -588,6 +588,9 @@ ext/msl_c/alloc.c:
 	.bss        start:0x803FFBB8 end:0x803FFBF0
 	.sbss       start:0x8047AA08 end:0x8047AA10
 
+ext/msl_c/errno.c:
+	.sbss       start:0x8047AA10 end:0x8047AA18
+
 ext/msl_c/ansi_files.c:
 	.text       start:0x800C53E8 end:0x800C5500
 	.data       start:0x803138B0 end:0x803139F0
@@ -596,8 +599,27 @@ ext/msl_c/ansi_files.c:
 ext/msl_c/ansi_fp.c:
 	.text       start:0x800C5500 end:0x800C7454
 	.rodata     start:0x8026FF00 end:0x8026FFE0
-	.data       start:0x803139F0 end:0x80313B14
+	.data       start:0x803139F0 end:0x80313B18
 	.sdata2     start:0x8047C400 end:0x8047C408
+
+ext/msl_c/buffer_io.c:
+	.text       start:0x800C7454 end:0x800C754C
+
+ext/msl_c/critical_regions.gamecube.c:
+	.text       start:0x800C754C end:0x800C7558
+
+ext/msl_c/ctype.c:
+	.text       start:0x800C7558 end:0x800C757C
+	.data       start:0x80313B18 end:0x80313D18
+
+ext/msl_c/direct_io.c:
+	.text       start:0x800C757C end:0x800C7904
+
+ext/msl_c/file_io.c:
+	.text       start:0x800C7904 end:0x800C7BF8
+
+ext/msl_c/file_pos.c:
+	.text       start:0x800C7BF8 end:0x800C7FB8
 
 MSL_C/mem.c:
 	.text       start:0x800C80D0 end:0x800C8240

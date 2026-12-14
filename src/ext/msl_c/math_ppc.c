@@ -10,15 +10,12 @@
  * square-root forwarder.
  */
 #include "__fdlibm.h"
+#include <libc/errno.h>
 
 #define __HI(x) (((int *)&(x))[0])
 #define __LO(x) (((int *)&(x))[1])
 
-extern int errno;
-
 double tan(double), sin(double), cos(double), acos(double);
-
-#define EDOM 33
 
 /* IEEE classifications returned by the float classifier below. */
 #define FP_NAN       1

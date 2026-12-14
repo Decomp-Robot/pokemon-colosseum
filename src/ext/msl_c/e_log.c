@@ -7,13 +7,10 @@
  * remaining logarithm comes from even and odd polynomials in s*s.
  */
 #include "__fdlibm.h"
+#include <libc/errno.h>
 
 #define __HI(x) (((int *)&(x))[0])
 #define __LO(x) (((int *)&(x))[1])
-
-extern int errno;
-
-#define EDOM 33
 
 /* Binary64 high word: the biased exponent sits above the 20-bit fraction
  * field and is unbiased by 1023. */

@@ -11,17 +11,15 @@
  * y*log2(x) still has the bits needed to round 2**(y*log2(x)).
  */
 #include "__fdlibm.h"
+#include <libc/errno.h>
 
 #define fabs(x) __fabs(x)
 
 #define __HI(x) (((int *)&(x))[0])
 #define __LO(x) (((int *)&(x))[1])
 
-extern int errno;
 extern double sqrt(double);
 extern double ldexp(double,int);
-
-#define EDOM 33
 
 static const double
 bp[] = {1.0, 1.5,},

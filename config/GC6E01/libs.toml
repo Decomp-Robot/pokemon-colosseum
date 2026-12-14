@@ -434,6 +434,34 @@ extra_cflags = ["-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/
 completed = true
 
 [[lib.object]]
+name = "ext/msl_c/buffer_io.c"
+completed = true
+
+[[lib.object]]
+name = "ext/msl_c/critical_regions.gamecube.c"
+completed = true
+
+[[lib.object]]
+name = "ext/msl_c/ctype.c"
+completed = true
+
+[[lib.object]]
+name = "ext/msl_c/direct_io.c"
+completed = true
+
+[[lib.object]]
+name = "ext/msl_c/errno.c"
+completed = true
+
+[[lib.object]]
+name = "ext/msl_c/file_io.c"
+completed = true
+
+[[lib.object]]
+name = "ext/msl_c/file_pos.c"
+completed = true
+
+[[lib.object]]
 name = "ext/msl_c/printf.c"
 extra_cflags = ["-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc"]
 completed = true

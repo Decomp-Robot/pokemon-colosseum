@@ -108,6 +108,11 @@ extern files __files;
 int __flush_all(void);
 void __close_all(void);
 extern void (*__stdio_exit)(void);
+int __flush_buffer(FILE *file, size_t *count);
+void __prep_buffer(FILE *file);
+size_t __fwrite(const void *buffer, size_t size, size_t count, FILE *file);
+int _fseek(FILE *file, long offset, int whence);
+void __stdio_atexit(void);
 
 enum __io_results {
     __no_io_error,
