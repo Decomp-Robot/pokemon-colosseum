@@ -41,7 +41,7 @@ typedef struct _HSD_MObj {
     HSD_Mat* mat;
     HSD_PEDesc* pe;
     HSD_AObj* aobj;
-    HSD_TevDesc* tevdesc;
+    HSD_TExpTevDesc* tevdesc;
     HSD_TExp* texp;
 } HSD_MObj;
 

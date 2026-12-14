@@ -1298,6 +1298,12 @@ ext/sysdolphin/baselib/state.c:
 	.data       start:0x8036CFA8 end:0x8036CFE8
 	.sbss       start:0x8047B318 end:0x8047B358
 
+ext/sysdolphin/baselib/tev.c:
+	.text       start:0x801B3168 end:0x801B4240
+	.data       start:0x8036CFE8 end:0x8036D258
+	.sbss       start:0x8047B358 end:0x8047B378
+	.sdata2     start:0x8047DE60 end:0x8047DE70
+
 ext/sysdolphin/baselib/util.c:
 	.text       start:0x801BF098 end:0x801BF1F0
 	.data       start:0x8036D798 end:0x8036D7C0

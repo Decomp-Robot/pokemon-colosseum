@@ -4,10 +4,15 @@
 #include <dolphin/gx/GXEnum.h>
 #include <dolphin/gx/GXStruct.h>
 #include <dolphin/types.h>
+#include <sysdolphin/baselib/tev.h>
 
 typedef struct _HSD_TExp HSD_TExp;
-typedef struct _HSD_TevDesc HSD_TevDesc;
 typedef struct _HSD_TObj HSD_TObj;
+
+typedef struct _HSD_TExpTevDesc {
+    HSD_TevDesc desc;
+    HSD_TObj* tobj;
+} HSD_TExpTevDesc;
 
 typedef enum _HSD_TExpType {
     HSD_TEXP_TYPE_ZERO,
@@ -58,9 +63,9 @@ HSD_TExp* HSD_TExpFreeList(HSD_TExp* texp, HSD_TExpType type, s32 all);
 void HSD_TExpUpdate(HSD_TObj* tobj);
 void HSD_TExpClearCurrent(void);
 
-void HSD_TevDescFree(HSD_TevDesc* tevdesc);
-s32 HSD_TevDescBuild(HSD_TExp* texp, HSD_TevDesc** tevdesc, HSD_TExp** out);
-void HSD_TevDescSetTExp(HSD_TevDesc* tevdesc, HSD_TExp* texp);
+void HSD_TevDescFree(HSD_TExpTevDesc* tevdesc);
+s32 HSD_TevDescBuild(HSD_TExp* root, HSD_TExpTevDesc** tevdesc, HSD_TExp** list);
+void HSD_TevDescSetTExp(HSD_TExpTevDesc* tevdesc, HSD_TExp* texp);
 void HSD_TevSetColors(GXColor* diffuse, GXColor* specular, GXColor* ambient, f32 alpha);
 void HSD_TevSetFloat(f32 value);
 
