@@ -151,6 +151,8 @@ typedef enum BattleEffectTargetSide {
     BATTLE_EFFECT_TARGET_ALLIES,
 } BattleEffectTargetSide;
 
+#define BATTLE_EFFECT_TARGET_CAPACITY 8
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -159,9 +161,10 @@ extern u32 *battleFieldCount;
 
 u32 battleDataGetValue(BattleData *battle, u16 battleId, u16 selector, u16 index);
 void *battleResolve(u16 lookup, const void *subject);
+u8 battleSideHasStatus(BattleTrainerList *side, StatusDescriptor status);
 BattleDiskFieldData *battleFindPokemonTrainer(BattleData *battle, BattleDiskPokemon *pokemon);
 u16 battleCollectEffectTargets(BattleData *battle, BattleDiskFieldData *trainer,
-                               BattlePokemon **targets, u8 side, u8 usableOnly);
+                               BattlePokemon *targets[BATTLE_EFFECT_TARGET_CAPACITY], u8 side, u8 usableOnly);
 void battleJudgeTimeout(BattleData *battle);
 void battleSetEndStatus(u16 status);
 u16 battleGetEndStatus(void);

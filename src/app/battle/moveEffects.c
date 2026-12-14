@@ -3,11 +3,9 @@
 #include "app/battle/battleMove.h"
 #include "app/message/message.h"
 
-static const int MAX_EFFECT_TARGETS = 8;
-
 s32 battleAiScoreMirrorCoat(BattleDiskFieldData *trainer, BattlePokemon *defender, u16 moveId, BattlePokemon *attacker)
 {
-    BattlePokemon *targets[MAX_EFFECT_TARGETS];
+    BattlePokemon *targets[BATTLE_EFFECT_TARGET_CAPACITY];
     u16 targetCount;
     u16 lastMove;
     u16 i;
@@ -44,7 +42,7 @@ s32 battleAiScoreMirrorCoat(BattleDiskFieldData *trainer, BattlePokemon *defende
 
 s32 battleAiScoreCounter(BattleDiskFieldData *trainer, BattlePokemon *defender, u16 moveId, BattlePokemon *attacker)
 {
-    BattlePokemon *targets[MAX_EFFECT_TARGETS];
+    BattlePokemon *targets[BATTLE_EFFECT_TARGET_CAPACITY];
     u16 targetCount;
     u16 lastMove;
     u16 i;

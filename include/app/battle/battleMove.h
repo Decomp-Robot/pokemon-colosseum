@@ -461,6 +461,9 @@ typedef enum MoveUseCheckMode {
 
 MoveUseResult battleMoveCheckUse(BattleDiskFieldData *fieldData, BattlePokemon *attacker, u16 moveId,
                                 BattlePokemon *defender, MoveUseCheckMode checkMode);
+u8 battleRulesBlockMove(u16 moveId, BattlePokemon *attacker, BattlePokemon *defender);
+u8 battleIsStatusClauseLimitReached(u16 status, BattlePokemon *pokemon);
+u8 battleIsSleepBlockedByUproar(BattleDiskFieldData *fieldData, BattlePokemon *pokemon);
 
 typedef void (*BattleMoveDamageHook)(BattleDiskFieldData *fieldData, u16 moveId, BattlePokemon *attacker,
                                      BattlePokemon *defender);
