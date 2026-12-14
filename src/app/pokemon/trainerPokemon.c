@@ -1,14 +1,138 @@
 #include "app/pokemon/trainerPokemon.h"
 
-static inline TrainerPokemonSubrecord *getSubrecord(TrainerPokemon *pokemon, u8 index)
+static inline TrainerPokemonMoveSlot *getMoveSlot(TrainerPokemon *pokemon, u8 slotIndex)
 {
     if (pokemon == 0) {
         return 0;
     }
-    if (index >= TRAINER_POKEMON_SUBRECORD_COUNT) {
+    if (slotIndex >= MOVE_SLOT_COUNT) {
         return 0;
     }
-    return &pokemon->subrecords[index];
+    return &pokemon->moveSlots[slotIndex];
+}
+
+void trainerPokemonSetNature(TrainerPokemon *pokemon, s8 nature)
+{
+    if (pokemon == 0) {
+        return;
+    }
+    pokemon->nature = nature;
+}
+
+void trainerPokemonSetGender(TrainerPokemon *pokemon, s8 gender)
+{
+    if (pokemon == 0) {
+        return;
+    }
+    pokemon->gender = gender;
+}
+
+void trainerPokemonSetHappiness(TrainerPokemon *pokemon, s16 happiness)
+{
+    if (pokemon == 0) {
+        return;
+    }
+    pokemon->happiness = happiness;
+}
+
+void trainerPokemonSetMovePpUps(TrainerPokemon *pokemon, u8 slotIndex, u8 ppUps)
+{
+    TrainerPokemonMoveSlot *slot;
+
+    slot = getMoveSlot(pokemon, slotIndex);
+    if (slot == 0) {
+        return;
+    }
+    slot->ppUps = ppUps;
+}
+
+void trainerPokemonSetMoveId(TrainerPokemon *pokemon, u8 slotIndex, MoveId moveId)
+{
+    TrainerPokemonMoveSlot *slot;
+
+    slot = getMoveSlot(pokemon, slotIndex);
+    if (slot == 0) {
+        return;
+    }
+    slot->moveId = moveId;
+}
+
+void trainerPokemonSetItem(TrainerPokemon *pokemon, ItemId itemId)
+{
+    if (pokemon == 0) {
+        return;
+    }
+    pokemon->itemId = itemId;
+}
+
+void trainerPokemonSetSpecies(TrainerPokemon *pokemon, u16 species)
+{
+    if (pokemon == 0) {
+        return;
+    }
+    pokemon->species = species;
+}
+
+void trainerPokemonSetAbilityIndex(TrainerPokemon *pokemon, s8 abilityIndex)
+{
+    if (pokemon == 0) {
+        return;
+    }
+    pokemon->abilityIndex = abilityIndex;
+}
+
+void trainerPokemonSetShadowId(TrainerPokemon *pokemon, u8 shadowId)
+{
+    if (pokemon == 0) {
+        return;
+    }
+    pokemon->shadowId = shadowId;
+}
+
+void trainerPokemonSetCatchBallId(TrainerPokemon *pokemon, u16 catchBallId)
+{
+    if (pokemon == 0) {
+        return;
+    }
+    pokemon->catchBallId = catchBallId;
+}
+
+void trainerPokemonSetLevel(TrainerPokemon *pokemon, u8 level)
+{
+    if (pokemon == 0) {
+        return;
+    }
+    pokemon->level = level;
+}
+
+void trainerPokemonSetEffortValue(TrainerPokemon *pokemon, u8 statIndex, s16 effortValue)
+{
+    if (pokemon == 0) {
+        return;
+    }
+    if (statIndex >= TRAINER_POKEMON_STAT_COUNT) {
+        return;
+    }
+    pokemon->effortValues[statIndex] = effortValue;
+}
+
+void trainerPokemonSetIndividualValue(TrainerPokemon *pokemon, u8 index, s8 value)
+{
+    if (pokemon == 0) {
+        return;
+    }
+    if (index >= TRAINER_POKEMON_STAT_COUNT) {
+        return;
+    }
+    pokemon->individualValues[index] = value;
+}
+
+void trainerPokemonSetNicknameMessageId(TrainerPokemon *pokemon, u32 nicknameMessageId)
+{
+    if (pokemon == 0) {
+        return;
+    }
+    pokemon->nicknameMessageId = nicknameMessageId;
 }
 
 s8 trainerPokemonGetNature(TrainerPokemon *pokemon)
@@ -35,34 +159,34 @@ s16 trainerPokemonGetHappiness(TrainerPokemon *pokemon)
     return pokemon->happiness;
 }
 
-u8 trainerPokemonGetSubrecordKind(TrainerPokemon *pokemon, u8 index)
+u8 trainerPokemonGetMovePpUps(TrainerPokemon *pokemon, u8 slotIndex)
 {
-    TrainerPokemonSubrecord *subrecord;
+    TrainerPokemonMoveSlot *slot;
 
-    subrecord = getSubrecord(pokemon, index);
-    if (subrecord == 0) {
+    slot = getMoveSlot(pokemon, slotIndex);
+    if (slot == 0) {
         return 0;
     }
-    return subrecord->kind;
+    return slot->ppUps;
 }
 
-u32 trainerPokemonGetSubrecordValue(TrainerPokemon *pokemon, u8 index)
+MoveId trainerPokemonGetMoveId(TrainerPokemon *pokemon, u8 slotIndex)
 {
-    TrainerPokemonSubrecord *subrecord;
+    TrainerPokemonMoveSlot *slot;
 
-    subrecord = getSubrecord(pokemon, index);
-    if (subrecord == 0) {
+    slot = getMoveSlot(pokemon, slotIndex);
+    if (slot == 0) {
         return -1;
     }
-    return subrecord->value;
+    return slot->moveId;
 }
 
-u32 trainerPokemonGetItem(TrainerPokemon *pokemon)
+ItemId trainerPokemonGetItem(TrainerPokemon *pokemon)
 {
     if (pokemon == 0) {
         return -1;
     }
-    return pokemon->item;
+    return pokemon->itemId;
 }
 
 u16 trainerPokemonGetSpecies(TrainerPokemon *pokemon)
@@ -81,20 +205,20 @@ s8 trainerPokemonGetAbilityIndex(TrainerPokemon *pokemon)
     return pokemon->abilityIndex;
 }
 
-u8 trainerPokemonGetSpecialPokemonId(TrainerPokemon *pokemon)
+u8 trainerPokemonGetShadowId(TrainerPokemon *pokemon)
 {
     if (pokemon == 0) {
         return 0;
     }
-    return pokemon->specialPokemonId;
+    return pokemon->shadowId;
 }
 
-u16 trainerPokemonGetHp(TrainerPokemon *pokemon)
+u16 trainerPokemonGetCatchBallId(TrainerPokemon *pokemon)
 {
     if (pokemon == 0) {
         return 0;
     }
-    return pokemon->hp;
+    return pokemon->catchBallId;
 }
 
 u8 trainerPokemonGetLevel(TrainerPokemon *pokemon)
@@ -105,15 +229,15 @@ u8 trainerPokemonGetLevel(TrainerPokemon *pokemon)
     return pokemon->level;
 }
 
-s16 trainerPokemonGetStat(TrainerPokemon *pokemon, u8 index)
+s16 trainerPokemonGetEffortValue(TrainerPokemon *pokemon, u8 statIndex)
 {
     if (pokemon == 0) {
         return -1;
     }
-    if (index >= TRAINER_POKEMON_STAT_COUNT) {
+    if (statIndex >= TRAINER_POKEMON_STAT_COUNT) {
         return -1;
     }
-    return pokemon->stats[index];
+    return pokemon->effortValues[statIndex];
 }
 
 s8 trainerPokemonGetIndividualValue(TrainerPokemon *pokemon, u8 index)
@@ -127,10 +251,10 @@ s8 trainerPokemonGetIndividualValue(TrainerPokemon *pokemon, u8 index)
     return pokemon->individualValues[index];
 }
 
-u32 trainerPokemonGetNameId(TrainerPokemon *pokemon)
+u32 trainerPokemonGetNicknameMessageId(TrainerPokemon *pokemon)
 {
     if (pokemon == 0) {
         return 0;
     }
-    return pokemon->nameId;
+    return pokemon->nicknameMessageId;
 }

@@ -1352,7 +1352,7 @@ int dbgMenuEditPokemon(Pokemon *pokemon, u8 updateTrainerData, u8 *appearanceCha
         if (templateIndex != 0 && updateTrainerData == 1) {
             value = battlePokemonGetValue(pokemon, BATTLE_POKEMON_SPECIES_FROM_DATA, BATTLE_POKEMON_VALUE_SPECIES, BATTLE_POKEMON_NO_INDEX);
             battleDataSetField(NULL, templateIndex, BATTLE_DISK_VALUE_TRAINER_POKEMON_SPECIES, BATTLE_DISK_NO_INDEX, value);
-            battleDataSetField(NULL, templateIndex, BATTLE_DISK_VALUE_TRAINER_POKEMON_NAME_ID, BATTLE_DISK_NO_INDEX, battlePokemonGetValue(NULL, value, BATTLE_POKEMON_VALUE_SPECIES_NAME_MESSAGE_ID, BATTLE_POKEMON_NO_INDEX));
+            battleDataSetField(NULL, templateIndex, BATTLE_DISK_VALUE_TRAINER_POKEMON_NICKNAME_MESSAGE_ID, BATTLE_DISK_NO_INDEX, battlePokemonGetValue(NULL, value, BATTLE_POKEMON_VALUE_SPECIES_NAME_MESSAGE_ID, BATTLE_POKEMON_NO_INDEX));
             battleDataSetField(NULL, templateIndex, BATTLE_DISK_VALUE_TRAINER_POKEMON_LEVEL, BATTLE_DISK_NO_INDEX, battlePokemonGetValue(pokemon, BATTLE_POKEMON_SPECIES_FROM_DATA, BATTLE_POKEMON_VALUE_LEVEL, BATTLE_POKEMON_NO_INDEX));
             {
                 int i;
@@ -1374,12 +1374,12 @@ int dbgMenuEditPokemon(Pokemon *pokemon, u8 updateTrainerData, u8 *appearanceCha
             {
                 int i;
 
-                for (i = 0; i < TRAINER_POKEMON_SUBRECORD_COUNT; i++) {
+                for (i = 0; i < MOVE_SLOT_COUNT; i++) {
                     battleDataSetField(NULL, templateIndex, BATTLE_DISK_VALUE_TRAINER_POKEMON_MOVE, i, battlePokemonGetValue(pokemon, BATTLE_POKEMON_SPECIES_FROM_DATA, BATTLE_POKEMON_VALUE_MOVE, i));
                     battleDataSetField(NULL, templateIndex, BATTLE_DISK_VALUE_TRAINER_POKEMON_MOVE_PP_UPS, i, battlePokemonGetValue(pokemon, BATTLE_POKEMON_SPECIES_FROM_DATA, BATTLE_POKEMON_VALUE_MOVE_PP_UPS, i));
                 }
             }
-            battleDataSetField(NULL, templateIndex, BATTLE_DISK_VALUE_TRAINER_POKEMON_SPECIAL_POKEMON_ID, BATTLE_DISK_NO_INDEX, battlePokemonGetValue(pokemon, BATTLE_POKEMON_SPECIES_FROM_DATA, BATTLE_POKEMON_VALUE_SHADOW_ID, BATTLE_POKEMON_NO_INDEX));
+            battleDataSetField(NULL, templateIndex, BATTLE_DISK_VALUE_TRAINER_POKEMON_SHADOW_ID, BATTLE_DISK_NO_INDEX, battlePokemonGetValue(pokemon, BATTLE_POKEMON_SPECIES_FROM_DATA, BATTLE_POKEMON_VALUE_SHADOW_ID, BATTLE_POKEMON_NO_INDEX));
         }
     }
     return 1;
