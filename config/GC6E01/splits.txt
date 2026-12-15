@@ -599,6 +599,10 @@ Runtime.PPCEABI.H/runtime.c:
 	.text       start:0x800C46B0 end:0x800C4D8C
 	.rodata     start:0x8026FE58 end:0x8026FE70
 
+Runtime.PPCEABI.H/GCN_mem_alloc.c:
+	.text       start:0x800C4D8C end:0x800C4E44
+	.rodata     start:0x8026FE70 end:0x8026FEE8
+
 ext/msl_c/abort_exit.c:
 	.text       start:0x800C4E44 end:0x800C4F34
 	.bss        start:0x803FFAB8 end:0x803FFBB8

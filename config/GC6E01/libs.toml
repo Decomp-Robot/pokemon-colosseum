@@ -648,7 +648,8 @@ completed = true
 [[lib]]
 name = "runtime_ppceabi_h"
 mw_version = "GC/2.6"
-cflags_preset = "runtime"
+cflags_preset = "game"
+cflags_extra = ["-use_lmw_stmw on", "-str reuse,readonly", "-gccinc", "-common off", "-inline auto"]
 progress_category = "sdk"
 [[lib.object]]
 name = "Runtime.PPCEABI.H/__mem.c"
@@ -660,6 +661,9 @@ completed = true
 [[lib.object]]
 name = "Runtime.PPCEABI.H/runtime.c"
 extra_cflags = ["-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc"]
+completed = true
+[[lib.object]]
+name = "Runtime.PPCEABI.H/GCN_mem_alloc.c"
 completed = true
 
 # Nothing from support.a survives in the retail DOL: all 6 HTable.o functions,
