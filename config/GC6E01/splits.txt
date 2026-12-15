@@ -1361,6 +1361,9 @@ ext/dolsdk2001/thp/THPAudio.c:
 app/pokemon/pokemonDB.c:
 	.text       start:0x801ED218 end:0x801ED388
 
+app/pokemon/pokemonEvolution.c:
+	.text       start:0x801F1588 end:0x801F1758
+
 app/pokemon/trainerPokemon.c:
 	.text       start:0x801FC6D4 end:0x801FCA2C
 

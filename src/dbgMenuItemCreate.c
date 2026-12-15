@@ -21,10 +21,10 @@ int dbgMenuEvolveItemCreate(MenuWindow *window)
 static inline u8 dbgMenuEvolveItemCheck(void)
 {
     if (pokemonEvolutionCheckAvailable(0) != 0) {
-        if (pokemonEvolutionCheckSubject(0) == 1 && evolutionGetRefreshStatus() == 1) {
+        if (battleHasCommandTimeLimit(0) == 1 && evolutionGetRefreshStatus() == 1) {
             return 1;
         }
-        if (battleGetEndStatus() == BATTLE_END_UNK1) {
+        if (battleGetEndStatus() == BATTLE_END_ABORTED) {
             return 1;
         }
     }

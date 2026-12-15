@@ -40,7 +40,7 @@ typedef enum BattleLookup {
 
 typedef enum BattleEndStatus {
     BATTLE_END_NONE,
-    BATTLE_END_UNK1,
+    BATTLE_END_ABORTED,
     BATTLE_END_WIN,
     BATTLE_END_LOSS,
     BATTLE_END_UNK4,
@@ -72,8 +72,8 @@ typedef enum BattleDataValue {
     BATTLE_DATA_VALUE_UNK19,
     BATTLE_DATA_VALUE_BATTLE_STYLE,
     BATTLE_DATA_VALUE_UNK21,
-    BATTLE_DATA_VALUE_UNK22,
-    BATTLE_DATA_VALUE_UNK23,
+    BATTLE_DATA_VALUE_TRAINERS_PER_SIDE,
+    BATTLE_DATA_VALUE_PARTY_POKEMON_PER_TRAINER,
     BATTLE_DATA_VALUE_UNK24,
     BATTLE_DATA_VALUE_UNK25,
     BATTLE_DATA_VALUE_BATTLE_TYPE,
@@ -102,7 +102,7 @@ typedef enum BattleDataValue {
     BATTLE_DATA_VALUE_UNK49,
     BATTLE_DATA_VALUE_UNK50,
     BATTLE_DATA_VALUE_UNK51,
-    BATTLE_DATA_VALUE_UNK52,
+    BATTLE_DATA_VALUE_RULE_MODE,
     BATTLE_DATA_VALUE_SIDE_POKEMON,
     BATTLE_DATA_VALUE_BATTLE_POKEMON,
     BATTLE_DATA_VALUE_UNK55,
@@ -151,6 +151,8 @@ typedef enum BattleEffectTargetSide {
     BATTLE_EFFECT_TARGET_ALLIES,
 } BattleEffectTargetSide;
 
+#define HP_PERCENT_SCALE 100
+#define BATTLE_RULE_MODE_USE_CURRENT_RULES 1
 #define BATTLE_EFFECT_TARGET_CAPACITY 8
 
 #ifdef __cplusplus
@@ -166,6 +168,10 @@ BattleDiskFieldData *battleFindPokemonTrainer(BattleData *battle, BattleDiskPoke
 u16 battleCollectEffectTargets(BattleData *battle, BattleDiskFieldData *trainer,
                                BattlePokemon *targets[BATTLE_EFFECT_TARGET_CAPACITY], u8 side, u8 usableOnly);
 void battleJudgeTimeout(BattleData *battle);
+u16 battleSideCountUsablePokemon(BattleTrainerList *side, u16 trainerCount, u16 partyPokemonCount);
+u32 battleSideSumMaxHp(BattleTrainerList *side, u16 trainerCount, u16 partyPokemonCount);
+u32 battleSideSumCurrentHp(BattleTrainerList *side, u16 trainerCount, u16 partyPokemonCount);
+u8 battleTrySetEndStatus(BattleData *battle, u16 result);
 void battleSetEndStatus(u16 status);
 u16 battleGetEndStatus(void);
 int battleHiddenFlagGet(void);
