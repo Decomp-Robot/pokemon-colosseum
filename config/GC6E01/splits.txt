@@ -1155,6 +1155,9 @@ app/floor/floorDataBios.c:
 floorManager.c:
 	.text       start:0x80183958 end:0x801839A0
 
+app/floor/floorStack.c:
+	.text       start:0x8018DA88 end:0x8018DB68
+
 ext/sysdolphin/baselib/wobj.c:
 	.text       start:0x801914F4 end:0x80191ECC
 	.rodata     start:0x80274468 end:0x802744A8

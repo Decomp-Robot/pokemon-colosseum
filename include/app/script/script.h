@@ -3,6 +3,7 @@
 
 #include "pokemon/types.h"
 
+struct GSthread;
 typedef struct ScriptState ScriptState;
 typedef s32 (*ScriptTaskCallback)(ScriptState *, s32);
 typedef s32 (*ScriptOpcode)(ScriptState *);
@@ -108,7 +109,7 @@ typedef struct ScriptState {
     u8 m_reserved;
     u16 m_taskSlot;
     u32 m_scriptId;
-    void *m_pTaskContext;
+    struct GSthread *m_pTaskThread;
     ScriptTaskCallback m_pCallback;
     u8 *m_pCode;
     ScriptValue *m_pVariables;
@@ -185,5 +186,15 @@ extern s32 scriptPrintOpcode(ScriptState *self);
 extern s32 scriptYield(ScriptState *self);
 extern s32 scriptCallStd(ScriptState *self);
 extern s32 scriptRun(ScriptState *self);
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+extern struct GSthread *scriptGetTaskThread(u16 taskHandle);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

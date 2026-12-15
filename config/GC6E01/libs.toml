@@ -5268,6 +5268,10 @@ completed = true
 extra_cflags = ["-lang=c++"]
 
 [[lib.object]]
+name = "app/floor/floorStack.c"
+completed = true
+
+[[lib.object]]
 name = "GSAPI/GSmodel/animation.c"
 completed = true
 extra_cflags = ["-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc"]
