@@ -28,6 +28,11 @@ typedef struct _HSD_PObjInfo {
     HSD_AObjUpdateCallback anim;
 } HSD_PObjInfo;
 
+struct _HSD_PObjAnim {
+    HSD_PObjAnim* next;
+    HSD_AObjDesc* aobj_desc;
+};
+
 struct _HSD_PObjAnimDesc {
     HSD_PObjAnimDesc* next;
     HSD_PObjAnim* data;
