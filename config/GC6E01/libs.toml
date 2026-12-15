@@ -655,6 +655,9 @@ name = "Runtime.PPCEABI.H/__mem.c"
 extra_cflags = ["-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc"]
 completed = true
 [[lib.object]]
+name = "Runtime.PPCEABI.H/global_destructor_chain.c"
+completed = true
+[[lib.object]]
 name = "Runtime.PPCEABI.H/runtime.c"
 extra_cflags = ["-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc"]
 completed = true

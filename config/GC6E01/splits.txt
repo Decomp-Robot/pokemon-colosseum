@@ -588,6 +588,10 @@ ext/metrotrk/CircleBuffer.c:
 menuDataBios.c:
 	.text       start:0x800C456C end:0x800C459C
 
+Runtime.PPCEABI.H/global_destructor_chain.c:
+	.text       start:0x800C4668 end:0x800C46B0
+	.sbss       start:0x8047A9F0 end:0x8047A9F8
+
 Runtime.PPCEABI.H/runtime.c:
 	.text       start:0x800C46B0 end:0x800C4D8C
 	.rodata     start:0x8026FE58 end:0x8026FE70
