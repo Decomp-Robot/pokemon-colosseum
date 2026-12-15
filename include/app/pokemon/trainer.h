@@ -3,7 +3,30 @@
 
 #include "app/pokemon/pokemon.h"
 
+#define TRAINER_PARTY_CAPACITY 6
+
 typedef struct Trainer Trainer;
+typedef struct TrainerParty TrainerParty;
+
+typedef enum TrainerDataKind {
+    TRAINER_DATA_SELF,
+    TRAINER_DATA_UNK_1,
+    TRAINER_DATA_PARTY,
+    TRAINER_DATA_UNK_3,
+    TRAINER_DATA_FLAGS_LEVEL_0,
+    TRAINER_DATA_FLAGS_LEVEL_1,
+    TRAINER_DATA_FLAGS_LEVEL_2,
+    TRAINER_DATA_FLAGS_LEVEL_0_WORD_COUNT,
+    TRAINER_DATA_FLAGS_LEVEL_1_WORD_COUNT,
+    TRAINER_DATA_FLAGS_LEVEL_2_WORD_COUNT,
+    TRAINER_DATA_UNK_10,
+    TRAINER_DATA_BATTLE_POKEMON_REPORT,
+    TRAINER_DATA_UNK_12,
+    TRAINER_DATA_UNK_13,
+    TRAINER_DATA_UNK_14,
+    TRAINER_DATA_UNK_15,
+    TRAINER_DATA_UNK_16,
+} TrainerDataKind;
 
 typedef enum PokemonTrainerReferenceField {
     POKEMON_TRAINER_REFERENCE_NONE,
@@ -53,6 +76,8 @@ const PokemonTrainerReference *pokemonTrainerReferenceGetValue(const PokemonTrai
 
 extern Trainer *selectedTrainer;
 
+void *trainerGetData(Trainer *trainer, u16 dataKind);
+Pokemon *trainerPartyGetPokemon(TrainerParty *party, u16 slot);
 u32 getTrainerValueAtIndex(Trainer *trainer, TrainerValueKind kind, int index);
 
 #ifdef __cplusplus

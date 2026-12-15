@@ -29,6 +29,8 @@ extern FlagListInfo *flagListInfo;
 extern FlagEntry *flagEntries;
 extern FlagEntryInfo *flagEntryInfoTable;
 
+void GSflagInit(u32 *level0, u32 level0WordCount, u32 *level1, u32 level1WordCount,
+                u32 *level2, u32 level2WordCount);
 u32 GSflagGet(u32 flagId);
 void GSflagSet(u32 flagId, u32 value);
 void GSflagOn(u32 flagId);

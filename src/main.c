@@ -23,6 +23,7 @@
 #include "app/floor/floorManager.h"
 #include "app/menu/fieldMenu.h"
 #include "app/pad/padInput.h"
+#include "app/pokemon/trainer.h"
 #include "gamedata/gsFlag.h"
 #include "GSAPI/GSdebug.h"
 #include "GSAPI/GSgfx/GSgfx.h"
@@ -106,8 +107,6 @@ extern void zz_801D0A30_(void);
 extern void zz_801128A0_(void);
 extern void *zz_800F9544_(u32 arg0, u32 arg1, u32 arg2, u32 arg3);
 extern void zz_800FF81C_(void *arg0, u32 arg1);
-extern void *zz_trainer_get_data_pointer(u32 arg0, u32 index);
-extern void zz_801909A8_(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, void *arg5);
 extern void zz_800D361C_(u8 arg0);
 extern void zz_800D30F0_(u32 arg0);
 extern void zz_80101B90_(u32 arg0);
@@ -365,9 +364,12 @@ void initGameThread(void)
     zz_80128E14_(zz_80128E2C_() + offset);
     zz_80128E38_(0, 0);
     zz_801EF5C0_();
-    zz_801909A8_(zz_trainer_get_data_pointer(0, 4), zz_trainer_get_data_pointer(0, 7),
-                 zz_trainer_get_data_pointer(0, 5), zz_trainer_get_data_pointer(0, 8),
-                 zz_trainer_get_data_pointer(0, 6), zz_trainer_get_data_pointer(0, 9));
+    GSflagInit(trainerGetData(NULL, TRAINER_DATA_FLAGS_LEVEL_0),
+               (u32)trainerGetData(NULL, TRAINER_DATA_FLAGS_LEVEL_0_WORD_COUNT),
+               trainerGetData(NULL, TRAINER_DATA_FLAGS_LEVEL_1),
+               (u32)trainerGetData(NULL, TRAINER_DATA_FLAGS_LEVEL_1_WORD_COUNT),
+               trainerGetData(NULL, TRAINER_DATA_FLAGS_LEVEL_2),
+               (u32)trainerGetData(NULL, TRAINER_DATA_FLAGS_LEVEL_2_WORD_COUNT));
     zz_801E1274_();
     zz_8010C220_();
     initSoundListener();

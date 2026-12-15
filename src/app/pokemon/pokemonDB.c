@@ -1,11 +1,6 @@
-/*
- * Accessors for the battle-result Pokemon report.
- *
- * A null report is fetched from the current trainer with
- * zz_trainer_get_data_pointer(0, 11): trainer data type 11 selects the
- * battle-result Pokemon report block.
- */
-#include "pokemon/types.h"
+#include <libc/stddef.h>
+
+#include "app/pokemon/trainer.h"
 
 typedef struct FightOutPokemonReport {
     u8 targetId;
@@ -15,28 +10,26 @@ typedef struct FightOutPokemonReport {
     u8 isHit[4];
 } FightOutPokemonReport;
 
-extern void *zz_trainer_get_data_pointer(void *trainer, u16 dataType);
-
 static inline FightOutPokemonReport *fightOutPokemon_GetReport(FightOutPokemonReport *report)
 {
-    if (report == 0) {
-        report = zz_trainer_get_data_pointer(0, 11);
+    if (report == NULL) {
+        report = trainerGetData(NULL, TRAINER_DATA_BATTLE_POKEMON_REPORT);
     }
     return report;
 }
 
 u8 fightOutPokemon_GetTargetId(FightOutPokemonReport *report)
 {
-    if (report == 0) {
-        report = zz_trainer_get_data_pointer(0, 11);
+    if (report == NULL) {
+        report = trainerGetData(NULL, TRAINER_DATA_BATTLE_POKEMON_REPORT);
     }
     return report->targetId;
 }
 
 s32 fightOutPokemon_GetIryoku(FightOutPokemonReport *report)
 {
-    if (report == 0) {
-        report = zz_trainer_get_data_pointer(0, 11);
+    if (report == NULL) {
+        report = trainerGetData(NULL, TRAINER_DATA_BATTLE_POKEMON_REPORT);
     }
     if (report->targetId != 0) {
         return report->iryoku;
@@ -46,8 +39,8 @@ s32 fightOutPokemon_GetIryoku(FightOutPokemonReport *report)
 
 u8 fightOutPokemon_GetDamage(FightOutPokemonReport *report)
 {
-    if (report == 0) {
-        report = zz_trainer_get_data_pointer(0, 11);
+    if (report == NULL) {
+        report = trainerGetData(NULL, TRAINER_DATA_BATTLE_POKEMON_REPORT);
     }
     if (report->targetId != 0) {
         return report->damage;
@@ -57,8 +50,8 @@ u8 fightOutPokemon_GetDamage(FightOutPokemonReport *report)
 
 u8 *fightOutPokemon_GetIsHit(FightOutPokemonReport *report)
 {
-    if (report == 0) {
-        report = zz_trainer_get_data_pointer(0, 11);
+    if (report == NULL) {
+        report = trainerGetData(NULL, TRAINER_DATA_BATTLE_POKEMON_REPORT);
     }
     return &report->isHit[0];
 }
@@ -68,11 +61,11 @@ void fightOutPokemon_GetJoutaiDataId(FightOutPokemonReport *report)
     FightOutPokemonReport *joutai;
 
     report = fightOutPokemon_GetReport(report);
-    if (report == 0) {
+    if (report == NULL) {
         return;
     }
     joutai = fightOutPokemon_GetReport(report);
-    if (joutai != 0) {
+    if (joutai != NULL) {
         joutai->joutaiDataId = 0;
     }
     report->damage = 0;

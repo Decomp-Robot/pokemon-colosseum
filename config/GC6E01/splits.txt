@@ -117,6 +117,9 @@ menuPdaMailList.c:
 menuCB_Rule.c:
 	.text       start:0x80089CA8 end:0x80089D98
 
+menuPdaDPMonitorList.c:
+	.text       start:0x80097BBC end:0x80097F08
+
 ext/dolsdk2001/base/PPCArch.c:
 	.text       start:0x80097FFC end:0x80098110
 

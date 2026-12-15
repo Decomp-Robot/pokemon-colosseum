@@ -5182,6 +5182,10 @@ name = "menuPokemon.c"
 completed = true
 
 [[lib.object]]
+name = "menuPdaDPMonitorList.c"
+completed = true
+
+[[lib.object]]
 name = "menuPdaMailList.c"
 completed = true
 extra_cflags = ["-lang=c++"]
