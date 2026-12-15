@@ -554,6 +554,15 @@ ext/metrotrk/support.c:
 	.text       start:0x800C05AC end:0x800C0CC0
 	.rodata     start:0x8026FA40 end:0x8026FAE8
 
+ext/metrotrk/mutex_TRK.c:
+	.text       start:0x800C0CC0 end:0x800C0CD8
+
+ext/metrotrk/notify.c:
+	.text       start:0x800C0CD8 end:0x800C0D70
+
+ext/metrotrk/flush_cache.c:
+	.text       start:0x800C0D70 end:0x800C0DA8
+
 ext/metrotrk/mem_TRK.c:
 	.init       start:0x80003458 end:0x800034AC
 	.text       start:0x800C0DA8 end:0x800C0E60

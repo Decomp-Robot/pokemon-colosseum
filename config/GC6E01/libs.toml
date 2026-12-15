@@ -4884,6 +4884,15 @@ completed = true
 name = "ext/metrotrk/support.c"
 completed = true
 [[lib.object]]
+name = "ext/metrotrk/mutex_TRK.c"
+completed = true
+[[lib.object]]
+name = "ext/metrotrk/notify.c"
+completed = true
+[[lib.object]]
+name = "ext/metrotrk/flush_cache.c"
+completed = true
+[[lib.object]]
 name = "ext/metrotrk/dolphin_trk.c"
 extra_cflags = ["-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc"]
 completed = true
