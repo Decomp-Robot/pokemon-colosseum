@@ -462,6 +462,10 @@ name = "ext/msl_c/file_pos.c"
 completed = true
 
 [[lib.object]]
+name = "ext/msl_c/mbstring.c"
+completed = true
+
+[[lib.object]]
 name = "ext/msl_c/printf.c"
 extra_cflags = ["-i src/ext/dolsdk2001/include", "-i src/ext/dolsdk2001/include/libc"]
 completed = true

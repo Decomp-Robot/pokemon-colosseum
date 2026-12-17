@@ -647,6 +647,10 @@ ext/msl_c/file_io.c:
 ext/msl_c/file_pos.c:
 	.text       start:0x800C7BF8 end:0x800C7FB8
 
+ext/msl_c/mbstring.c:
+	.text       start:0x800C7FB8 end:0x800C80D0
+	.sdata2     start:0x8047C408 end:0x8047C410
+
 MSL_C/mem.c:
 	.text       start:0x800C80D0 end:0x800C8240
 
